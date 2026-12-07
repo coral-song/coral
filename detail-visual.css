@@ -264,3 +264,69 @@ body.detail-page .d-row .d-panel { width: fit-content; max-width: min(560px, 42v
   body.detail-page .d-row .d-panel,
   body.detail-page .d-row.is-flip .d-panel { max-width: 100%; }
 }
+
+/* ==========================================================
+   [12] 매거진형 배치
+   · 글은 가운데 넓은 단(--d-col), 이미지는 그 사이에 크게
+   · 글 단 폭은 --d-col 값 하나로 조절합니다
+   ========================================================== */
+body.detail-page { --d-col: 1040px; }
+
+/* 제목·태그·본문 : 가운데 넓은 단 */
+body.detail-page .detail-bar,
+body.detail-page .detail-item > :not(.d-fig),
+body.detail-page .d-fig > .d-case,
+body.detail-page .d-fig > .d-tags,
+body.detail-page .d-row .d-text {
+  max-width: var(--d-col);
+  margin-left: auto;
+  margin-right: auto;
+}
+body.detail-page .detail-item > h1 { margin-bottom: 18px; font-size: clamp(28px, 3vw, 40px); }
+body.detail-page p { max-width: none; }
+
+/* 2단 → 한 줄 흐름 : 글 먼저, 이미지는 아래에 크게 */
+body.detail-page .d-row,
+body.detail-page .d-row.is-flip {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+  margin: 0 0 clamp(64px, 8vw, 112px);
+}
+body.detail-page .d-row .d-text,
+body.detail-page .d-row.is-flip .d-text { order: 1; width: 100%; }
+body.detail-page .d-row .d-panel,
+body.detail-page .d-row.is-flip .d-panel,
+body.detail-page .d-fig > .d-panel {
+  order: 2;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+body.detail-page .d-row .d-media img,
+body.detail-page .d-row .d-panel img,
+body.detail-page .d-fig > .d-panel img {
+  width: auto;
+  max-width: 100%;
+  max-height: 86vh;
+  display: block;
+}
+body.detail-page .d-fig > .d-panel { margin-bottom: clamp(24px, 3vw, 36px); }
+
+/* 섹션 제목 앞 달빛 선으로 문단 구분 */
+body.detail-page .d-row .d-text h2::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin-bottom: 16px;
+  background: var(--d-moon);
+}
+
+@media (max-width: 780px) {
+  body.detail-page .d-row .d-media img,
+  body.detail-page .d-row .d-panel img,
+  body.detail-page .d-fig > .d-panel img { max-height: none; }
+  body.detail-page .d-row .d-panel,
+  body.detail-page .d-row.is-flip .d-panel { width: 100%; }
+}
