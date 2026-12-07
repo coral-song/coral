@@ -157,7 +157,7 @@ a { color: inherit; text-decoration: none; }
 #about { opacity: 0; transform: translateY(40px); pointer-events: none;
   transition: opacity .6s ease-out, transform .6s ease-out; }
 #about.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-#work.section {padding-top: clamp(130px, 12vw, 240px);   /* 96px → 최대 190px */}
+
 
 /* [7] 소개 : 상단 문구 + 배너 + 2단 그리드 ------------------- */
 .intro-banner { display: block; width: 100%; max-height: 340px; object-fit: cover;
@@ -514,3 +514,64 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   z-index: 20;
 }
 .timeline li { position: relative; }
+
+
+/* ==========================================================
+   [20] 작품 중심 레이아웃 (밤하늘 유지)
+   · 히어로 → 한 줄 소개 → 작품 그리드 → 프로필 순서
+   · 포인트 색 : 달빛 노랑(--moon) + 기존 파랑(--muted)
+   ========================================================== */
+:root { --moon: #fcfdb3; --glass: rgba(20, 34, 54, .55); --radius: 16px; }
+
+/* 한 줄 소개 : 히어로 바로 아래 큰 문장 */
+.intro { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
+  padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
+.intro .intro-head { margin: 18px 0 14px; font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: #eef3f9;
+  word-break: keep-all; max-width: 18em; }
+.intro .intro-name { margin: 0; font-size: clamp(15px, 1.3vw, 18px); font-weight: 400;
+  color: rgba(198, 219, 245, .72); letter-spacing: .04em; text-align: left; }
+
+/* 섹션 제목 : 상세페이지의 CASE 라벨과 같은 형식 */
+.sec-label { display: inline-flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 600; letter-spacing: .28em; color: rgba(198, 219, 245, .72); }
+.sec-label b { color: var(--moon); font-weight: 600; }
+.sec-label::after { content: ""; width: 48px; height: 1px; background: rgba(198, 219, 245, .5); }
+.sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.section .sec-head h2 { margin: 12px 0 0; padding: 0; text-align: left;
+  font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.01em; color: #eef3f9; }
+
+.section.works, #about.section { max-width: 1200px; padding-top: clamp(72px, 9vw, 128px); }
+
+/* 작품 그리드 : 큰 카드 */
+.work-grid { display: grid; gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.work-card a { display: flex; flex-direction: column; height: 100%;
+  border-radius: var(--radius); overflow: hidden; background: var(--glass);
+  border: 1px solid rgba(191, 216, 255, .14);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .35s ease, border-color .35s, box-shadow .35s; }
+.work-card a:hover { transform: translateY(-6px); border-color: rgba(252, 253, 179, .45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(252, 253, 179, .12); }
+.work-thumb { aspect-ratio: 4 / 5; overflow: hidden; background: #16232f; }
+.work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .6s ease; }
+.work-card a:hover .work-thumb img { transform: scale(1.05); }
+.work-meta { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; }
+.work-tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+  font-weight: 500; color: var(--moon); border: 1px solid rgba(252, 253, 179, .35);
+  background: rgba(252, 253, 179, .06); }
+.work-meta strong { font-size: 19px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
+
+/* 프로필(소개) : 배너는 작게, 내용은 그대로 */
+#about .intro-banner { max-height: 280px; border-color: rgba(191, 216, 255, .2); border-radius: var(--radius); }
+#about .about-grid { --about-gap-x: 80px; }
+
+.footer { max-width: 1200px; margin-top: clamp(96px, 10vw, 160px); }
+
+@media (max-width: 767px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .work-meta { padding: 12px 12px 16px; }
+  .work-meta strong { font-size: 15px; }
+}
+.nav a { white-space: nowrap; }
