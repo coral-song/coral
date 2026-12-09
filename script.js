@@ -114,3 +114,13 @@
   handleHeaderScroll();
   markActiveMenu();
 })();
+/* 작업 필터 (전체 / 외주 / 개인) */
+(function () {
+  const buttons = document.querySelectorAll(".filter");
+  const cards = document.querySelectorAll(".work-card[data-cat]");
+  buttons.forEach((btn) => btn.addEventListener("click", () => {
+    buttons.forEach((b) => b.classList.toggle("on", b === btn));
+    const f = btn.dataset.filter;
+    cards.forEach((c) => c.classList.toggle("hide", f !== "all" && c.dataset.cat !== f));
+  }));
+})();

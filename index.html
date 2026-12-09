@@ -15,175 +15,147 @@
 
 <body>
 
-  <header class="header on" style="--x: 137.0078125px;">
-    <a class="logo" href="#"></a>
+  <a class="logo" href="#">SANHO SONG</a>
+  <header class="header">
     <nav class="nav">
-      <a href="#work" class="active">이력 및 수상</a>
-      <a href="#personal">개인작업</a>
+      <a href="#work" class="active">작업</a>
       <a href="#about">소개</a>
+      <a href="#contact" class="nav-cta">연락하기</a>
     </nav>
   </header>
 
+  <!-- ① 히어로 : 영상 위에 한 줄 소개와 이름 -->
   <section class="hero">
     <video class="hero-video" autoplay="" muted="" loop="" playsinline="" poster="./heromain/poster.jpg">
       <source src="./heromain/hero-loop.mp4" type="video/mp4">
     </video>
+    <div class="hero-copy">
+      <span class="sec-label">PORTFOLIO <b>2026</b></span>
+      <h1 class="intro-head">화려한 시안보다 현장에서 계속 쓰이는 결과물을 목표로 합니다.</h1>
+      <p class="hero-role">송산호 · 편집 디자인 / AI 영상</p>
+    </div>
+    <a class="hero-scroll" href="#featured" aria-label="아래로">SCROLL</a>
   </section>
 
   <main class="below">
 
-    <section class="intro">
-      <span class="sec-label">PORTFOLIO <b>2026</b></span>
-      <h1 class="intro-head">화려한 시안보다 현장에서 계속 쓰이는 결과물을 목표로 합니다.</h1>
-      <h2 class="intro-name">송산호 (SANHO-SONG)</h2>
+    <!-- ② 대표작 : 가장 강한 작업 하나를 크게 -->
+    <section class="section" id="featured">
+      <div class="sec-head">
+        <span class="sec-label">FEATURED <b>01</b></span>
+        <h2>대표작</h2>
+      </div>
+      <a class="feature" href="detail.html?id=1">
+        <div class="feature-media"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/b9f54eb1-5dec-4606-bf6a-b4fb0c221f06.webp" alt="국립생태원 AI 영상 공모전 대상작" loading="lazy" decoding="async"></div>
+        <div class="feature-text">
+          <span class="work-tag">공모전 · 대상</span>
+          <h3>국립생태원 AI 생태 이야기 영상 공모전</h3>
+          <p>환경보호라는 익숙한 주제를 클레이 애니메이션과 미술작품 같은 화면으로 다시 짠 세로 영상입니다. 기획부터 생성, 편집까지 혼자 맡았습니다.</p>
+          <ul class="feature-tools"><li>Google Flow</li><li>Premiere Pro</li><li>9:16 세로</li></ul>
+          <span class="feature-more">자세히 보기 →</span>
+        </div>
+      </a>
     </section>
 
+    <!-- ③ 작업 : 외주와 개인 작업을 한 그리드로, 필터로 구분 -->
     <section class="section works" id="work">
       <div class="sec-head">
-        <span class="sec-label">WORKS <b>01</b></span>
-        <h2>이력 및 수상</h2>
+        <span class="sec-label">WORKS <b>02</b></span>
+        <h2>작업</h2>
       </div>
-      <ul class="work-grid">
-        <li class="work-card">
-          <a href="detail.html?id=1" target="_blank" rel="noopener">
-            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/b9f54eb1-5dec-4606-bf6a-b4fb0c221f06.webp" alt="수상작 1" loading="lazy" decoding="async"></div>
-            <div class="work-meta">
-              <span class="work-tag">공모전-수상</span>
-              <strong>국립생태원 AI 영상 공모전</strong>
-            </div>
-          </a>
-        </li>
-        <li class="work-card">
-          <a href="detail.html?id=2" target="_blank" rel="noopener">
-            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/f57abf3e-4f46-4381-a436-aec54b2f6a80.webp" alt="출판" loading="lazy" decoding="async"></div>
-            <div class="work-meta">
-              <span class="work-tag">이력</span>
-              <strong>출판편집</strong>
-            </div>
-          </a>
-        </li>
-        <li class="work-card">
-          <a href="detail.html?id=3" target="_blank" rel="noopener">
-            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/48d2e97b-d347-4303-a8f9-89e0ed2d3bd2.webp" alt="웹툰" loading="lazy" decoding="async"></div>
-            <div class="work-meta">
-              <span class="work-tag">이력</span>
-              <strong>웹툰제작</strong>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section works" id="personal">
-      <div class="sec-head">
-        <span class="sec-label">PERSONAL <b>02</b></span>
-        <h2>개인작업</h2>
+      <div class="filters" role="tablist">
+        <button class="filter on" data-filter="all">전체</button>
+        <button class="filter" data-filter="client">외주</button>
+        <button class="filter" data-filter="personal">개인</button>
       </div>
-      <ul class="work-grid">
-        <li class="work-card">
-          <a href="detail.html?id=4">
-            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/4cbf39f6-2da9-4655-9d9d-d070ea270870.webp" alt="개인작업 1" loading="lazy" decoding="async"></div>
-            <div class="work-meta">
-              <span class="work-tag">2026</span>
-              <strong>브랜딩 작업</strong>
-            </div>
+      <ul class="work-grid two">
+        <li class="work-card" data-cat="client">
+          <a href="detail.html?id=2">
+            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/f57abf3e-4f46-4381-a436-aec54b2f6a80.webp" alt="출판편집" loading="lazy" decoding="async"></div>
+            <div class="work-meta"><span class="work-tag">외주 · 2019 —</span><strong>출판편집</strong><small>해외 만화 국내판 식자·편집 · 인디자인, 포토샵</small></div>
           </a>
         </li>
-        <li class="work-card">
+        <li class="work-card" data-cat="client">
+          <a href="detail.html?id=3">
+            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/48d2e97b-d347-4303-a8f9-89e0ed2d3bd2.webp" alt="웹툰제작" loading="lazy" decoding="async"></div>
+            <div class="work-meta"><span class="work-tag">외주 · 2021 —</span><strong>웹툰제작</strong><small>단행본 만화를 세로 스크롤 웹툰으로 재편집</small></div>
+          </a>
+        </li>
+        <li class="work-card" data-cat="personal">
           <a href="detail.html?id=5">
             <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/a8164baf-6ba8-43e1-8fe2-2ebe7e574810.webp" alt="해양안전 인형극" loading="lazy" decoding="async"></div>
-            <div class="work-meta">
-              <span class="work-tag">2026</span>
-              <strong>해양안전 인형극</strong>
-            </div>
+            <div class="work-meta"><span class="work-tag">공모전 · 2026</span><strong>해양안전 인형극</strong><small>아이들을 위한 구명조끼 착용 안내 AI 영상</small></div>
+          </a>
+        </li>
+        <li class="work-card" data-cat="personal">
+          <a href="detail.html?id=4">
+            <div class="work-thumb"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/4cbf39f6-2da9-4655-9d9d-d070ea270870.webp" alt="브랜딩 작업" loading="lazy" decoding="async"></div>
+            <div class="work-meta"><span class="work-tag">개인 · 2026</span><strong>브랜딩 작업</strong><small>로고와 브랜드 그래픽</small></div>
           </a>
         </li>
       </ul>
     </section>
 
+    <!-- ④ 할 수 있는 일 -->
+    <section class="section" id="services">
+      <div class="sec-head">
+        <span class="sec-label">WHAT I DO <b>03</b></span>
+        <h2>할 수 있는 일</h2>
+      </div>
+      <ul class="services">
+        <li><b>7년+</b><strong>출판 편집</strong><p>해외 만화 단행본의 국내 정식판 식자와 편집</p></li>
+        <li><b>5년+</b><strong>웹툰 재편집</strong><p>출판 만화를 모바일 세로 스크롤에 맞게 재구성</p></li>
+        <li><b>대상</b><strong>AI 영상</strong><p>기획부터 이미지·영상 생성, 편집까지 혼자 완성</p></li>
+      </ul>
+    </section>
+
+    <!-- ⑤ 소개 : 짧은 글 + 스킬 + 연도순 타임라인 하나 -->
     <section class="section" id="about">
       <div class="sec-head">
-        <span class="sec-label">PROFILE <b>03</b></span>
+        <span class="sec-label">PROFILE <b>04</b></span>
         <h2>소개</h2>
       </div>
-
-      <img class="intro-banner" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/9c60172f-559d-4522-a818-f8d19fd8dcf2.webp" width="1400" height="788" loading="lazy" decoding="async" alt="송산호 대표 작업물 그래픽">
-
-      <div class="about-grid">
-
+      <div class="about2">
         <div>
-
-          <article>
-            <h3 class="sub" style="--i: 0;">연락처</h3>
-            <ul class="timeline">
-              <li>
-                <span>Phone</span>
-                <strong>010-2385-7905</strong>
-              </li>
-              <li>
-                <span>E-mail</span>
-                <strong><a href="mailto:sansam314@naver.com">sansam314@naver.com</a></strong>
-              </li>
-            </ul>
-          </article>
-
-          <article>
-            <h3 class="sub" style="--i: 1;">학력</h3>
-            <ul class="timeline">
-              <li><span>2026 — 2027</span><strong>전주 이젠 컴퓨터 아트 <em>AI 뉴미디어 과정 수료</em></strong></li>
-              <li><span>2012 — 2016</span><strong>김제 폴리텍 V대학 <em>금형과 수료</em></strong></li>
-            </ul>
-          </article>
-
-          <article>
-            <h3 class="sub" style="--i: 2;">기술 및 AI</h3>
-            <ul class="skills" style="margin-top: 16px;">
-              <li><img src="./heromain/skill icons/PS.gif" alt="포토샵"><span>포토샵</span></li>
-              <li><img src="./heromain/skill icons/ID.gif" alt="인디자인"><span>인디자인</span></li>
-              <li><img src="./heromain/skill icons/AI.gif" alt="일러스트레이터"><span>일러스트<br>레이터</span></li>
-              <li><img src="./heromain/skill icons/PR.gif" alt="프리미어 프로"><span>프리미어 프로</span></li>
-              <li><img src="./heromain/skill icons/AE.gif" alt="애프터 이펙트"><span>애프터 이펙트</span></li>
-              <li><img src="./heromain/skill icons/FG.gif" alt="피그마"><span>피그마</span></li>
-              <li><img src="./heromain/skill icons/HF.gif" alt="Higgsfield AI"><span>힉스필드</span></li>
-              <li><img src="./heromain/skill icons/GM.gif" alt="제미나이"><span>제미나이</span></li>
-            </ul>
-          </article>
+          <p class="about-lead">금형 생산 현장에서 일을 시작해, 지금은 만화 편집과 AI 영상을 만듭니다. 마감과 규격이 있는 일에서 끝까지 쓰이는 결과물을 만드는 것을 가장 중요하게 생각합니다.</p>
+          <h3 class="sub" style="--i: 0;">기술 및 AI</h3>
+          <ul class="skills">
+            <li><img src="./heromain/skill icons/PS.gif" alt=""><span>포토샵</span></li>
+            <li><img src="./heromain/skill icons/ID.gif" alt=""><span>인디자인</span></li>
+            <li><img src="./heromain/skill icons/AI.gif" alt=""><span>일러스트</span></li>
+            <li><img src="./heromain/skill icons/PR.gif" alt=""><span>프리미어</span></li>
+            <li><img src="./heromain/skill icons/AE.gif" alt=""><span>애프터 이펙트</span></li>
+            <li><img src="./heromain/skill icons/FG.gif" alt=""><span>피그마</span></li>
+            <li><img src="./heromain/skill icons/HF.gif" alt=""><span>힉스필드</span></li>
+            <li><img src="./heromain/skill icons/GM.gif" alt=""><span>제미나이</span></li>
+          </ul>
         </div>
-
         <div>
+          <h3 class="sub" style="--i: 1;">이력</h3>
+          <ul class="timeline">
+            <li><span>2026</span><strong>(대상) AI 생태 이야기 공모전 <em>수상 · 국립생태원</em></strong></li>
+            <li><span>2026.10</span><strong>ACP 프리미어 프로 <em>자격증 · Adobe Certified Professional</em></strong></li>
+            <li><span>2026.09</span><strong>컴퓨터그래픽스기능사 <em>자격증 · 한국산업인력공단</em></strong></li>
+            <li><span>2026 — 2027</span><strong>전주 이젠 컴퓨터 아트 <em>학력 · AI 뉴미디어 과정</em></strong></li>
+            <li><span>2021 — 현재</span><strong>(외주) 웹툰제작 <em>경력 · 단행본 만화 웹툰 재편집</em></strong></li>
+            <li><span>2021.11</span><strong>GTQ 포토샵 1급 <em>자격증 · 한국생산성본부</em></strong></li>
+            <li><span>2019 — 현재</span><strong>(외주) 출판편집 <em>경력 · 해외 만화 국내판 편집</em></strong></li>
+            <li><span>2017 — 2019</span><strong>YG-1 금형생산과 <em>경력 · 금형 부품 생산</em></strong></li>
+            <li><span>2012 — 2016</span><strong>김제 폴리텍 V대학 <em>학력 · 금형과</em></strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-          <article>
-            <h3 class="sub" style="--i: 3;">자격증</h3>
-            <ul class="timeline">
-              <li><span><br></span><strong><br><em><br></em></strong></li>
-              <li><span>2026.09</span><strong>컴퓨터그래픽스기능사 <em>한국산업인력공단</em></strong></li>
-              <li><span>2026.10</span><strong>ACP 프리미어프로 <em>Adobe Certified Professional</em></strong></li>
-              <li><span>2021.11</span><strong>GTQ 포토샵 1급 <em>한국생산성본부(KPC)</em></strong></li>
-            </ul>
-          </article>
-
-          <article>
-            <h3 class="sub" style="--i: 4;">경력 및 수상</h3>
-            <ul class="timeline">
-              <li>
-                <span>2019 — 현재</span>
-                <strong>
-                  (외주)출판편집 <em>해외 만화를 국내 버전으로 편집</em>
-                </strong>
-                <span>2021 — 현재</span>
-                <strong>(외주)웹툰제작 <em>단행본 만화를 웹툰버전으로 재편집</em>
-                  </strong>
-              </li>
-              <li>
-                <span>2017 — 2019</span>
-                <strong>YG-1 금형생산과 근무 <em>금형 부품 생산 근무</em></strong>
-              </li>
-              <li>
-                <span>2026</span>
-                <strong>(대상)AI 생태이야기 공모전<em>국립생태원 공모전</em></strong>
-              </li>
-            </ul>
-          </article>
+    <!-- ⑥ 연락 -->
+    <section class="section" id="contact">
+      <div class="contact">
+        <span class="sec-label">CONTACT <b>05</b></span>
+        <h2>함께 일할 곳을 찾고 있습니다</h2>
+        <p>편집, 웹툰, AI 영상 작업 문의를 기다립니다.</p>
+        <div class="contact-btns">
+          <a class="btn primary" href="mailto:sansam314@naver.com">메일 보내기</a>
+          <a class="btn" href="tel:010-2385-7905">010-2385-7905</a>
         </div>
       </div>
     </section>
@@ -192,6 +164,8 @@
       <p>sanho_song ｜ sansam314@naver.com</p>
     </footer>
   </main>
+
+  <a class="m-cta" href="#contact">연락하기</a>
 
   <script src="script.js"></script>
 
