@@ -118,6 +118,7 @@ a{color:inherit}
 .clip small{display:block;font-size:.85em;opacity:.85;font-weight:300}
 .trk.tall{height:clamp(80px,9vw,120px)}
 .clip span{white-space:normal;right:4px}
+.scr .pimg{display:none}.tc b{font-weight:400}
 /* recipe cards */
 #recipe .head p{max-width:none}.nw{white-space:nowrap}
 @media(max-width:900px){.nw{white-space:normal}}
@@ -318,7 +319,7 @@ a{color:inherit}
  #recipe .head{margin-bottom:26px}
  .rgrid.v{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:30px 34px}
  .rc{break-inside:avoid}
- .nle{font-size:14px;margin-top:6px}.trk{height:44px}.trk.tall{height:150px}.scr{height:300px}.scr video{display:none}.scr .pimg{display:block}.lane span{font-size:13px}.ruler{font-size:12px}.insp h4{font-size:12px}.nle-bar b{font-size:15px}.nle-body{grid-template-columns:270px minmax(0,1fr)}
+ .nle{font-size:14px;margin-top:6px}.trk{height:44px}.trk.tall{height:150px}.scr{height:300px}.scr video{display:none!important}.scr .pimg{display:block!important}.lane span{font-size:13px}.ruler{font-size:12px}.insp h4{font-size:12px}.nle-bar b{font-size:15px}.nle-body{grid-template-columns:270px minmax(0,1fr)}
  .row,.plan figure,.scenes figure,.big div,.layers,.four figure,.head,.tl{break-inside:avoid}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -467,7 +468,7 @@ a{color:inherit}
      <h4>포인트</h4>
      <p>할머니 발이 멈추는 순간 BGM을 페이드 없이 뚝 끊고 정적 1초</p>
     </div>
-    <div class="mon"><div class="scr"><img class="pimg" src="img/endcard-full.jpg" alt="마지막 타이틀 장면"></div><div class="tc">00:00:22:19 <span>/ 00:00:23:11</span></div></div>
+    <div class="mon"><div class="scr"><video id="nleVid" src="final.mp4" poster="img/endcard-full.jpg" muted autoplay loop playsinline preload="auto" aria-label="완성 영상 무음 재생"></video><img class="pimg" src="img/endcard-full.jpg" alt="마지막 타이틀 장면"></div><div class="tc"><b id="nleTc">00:00:22:19</b> <span>/ 00:00:23:11</span></div></div>
     <div class="tlw">
      <div class="ruler"><i style="left:0.00%">0</i><i style="left:4.26%"></i><i style="left:8.51%"></i><i style="left:12.77%"></i><i style="left:17.02%"></i><i style="left:21.28%">5</i><i style="left:25.53%"></i><i style="left:29.79%"></i><i style="left:34.04%"></i><i style="left:38.30%"></i><i style="left:42.55%">10</i><i style="left:46.81%"></i><i style="left:51.06%"></i><i style="left:55.32%"></i><i style="left:59.57%"></i><i style="left:63.83%">15</i><i style="left:68.09%"></i><i style="left:72.34%"></i><i style="left:76.60%"></i><i style="left:80.85%"></i><i style="left:85.11%">20</i><i style="left:89.36%"></i><i style="left:93.62%"></i><i style="left:97.87%"></i></div>
      <div class="trk"><b>V3</b><div class="lane"><div class="g sub" style="left:79.15%;width:8.09%"><span>「앗, 들켰다…」</span></div></div></div>
@@ -475,7 +476,7 @@ a{color:inherit}
      <div class="trk tall"><b>V1</b><div class="lane"><div class="clip" style="left:0.00%;width:21.45%;--bg:url(img/scene-1.jpg)"><span>S1 찬장 열기<small>노끈이 풀리고 상자 문이 열림</small></span></div><div class="clip" style="left:21.45%;width:21.45%;--bg:url(img/scene-2.jpg)"><span>S2 뚜껑 개봉<small>손이 뚜껑을 열어 매실청이 드러남</small></span></div><div class="clip" style="left:42.89%;width:21.49%;--bg:url(img/scene-3.jpg)"><span>S3 근접 숏<small>카메라만 케이크 단면으로</small></span></div><div class="clip" style="left:64.38%;width:12.21%;--bg:url(img/scene-4.jpg)"><span>S4 완식<small>병 바닥을 박박 긁음</small></span></div><div class="clip" style="left:76.60%;width:10.64%;--bg:url(img/scene-5.jpg)"><span>S5 발각<small>할머니 발이 멈추고 정적</small></span></div><div class="clip" style="left:87.23%;width:12.77%;--bg:url(img/endcard.jpg)"><span>엔드 카드<small>타이틀 · 엠블럼 3초</small></span></div></div></div>
      <div class="trk"><b>A1</b><div class="lane"><div class="au fx" style="left:2.55%;width:17.02%"><span>종이 문 스침</span></div><div class="au fx" style="left:22.98%;width:17.87%"><span>노끈 · 종이 바스락</span></div><div class="au fx" style="left:65.11%;width:11.06%"><span>긁는 소리</span></div><div class="au fx" style="left:76.60%;width:6.38%"><span>발소리</span></div><div class="au fx" style="left:89.36%;width:5.96%"><span>마무리</span></div></div></div>
      <div class="trk"><b>A2</b><div class="lane"><div class="au bgm" style="left:0.00%;width:82.98%"><span>BGM · 토이 피아노 · 가야금 · 우드블록 · 90 BPM</span></div><div class="gap" style="left:82.98%;width:4.26%"><span>정적 1초</span></div></div></div>
-     <div class="ph" style="left:calc(44px + (100% - 44px) * 0.9702)"><span>00:00:22:19</span></div>
+     <div class="ph" id="nlePh" style="left:calc(44px + (100% - 44px) * 0.9702)"><span id="nleTc2">00:00:22:19</span></div>
     </div>
    </div>
   </div>
@@ -562,5 +563,16 @@ a{color:inherit}
  </div>
 </section>
 
+<script>
+(()=>{const v=document.getElementById('nleVid');if(!v)return;
+const ph=document.getElementById('nlePh'),tc=document.getElementById('nleTc'),tc2=document.getElementById('nleTc2'),T=23.5,F=30;
+const p=n=>String(n).padStart(2,'0');
+const fmt=t=>'00:00:'+p(Math.floor(t))+':'+p(Math.floor((t%1)*F));
+let raf;const tick=()=>{const t=v.currentTime||0;ph.style.left='calc(44px + (100% - 44px) * '+Math.min(t/T,1)+')';const s=fmt(t);tc.textContent=s;tc2.textContent=s;raf=requestAnimationFrame(tick)};
+v.addEventListener('play',()=>{cancelAnimationFrame(raf);tick()});
+v.addEventListener('pause',()=>cancelAnimationFrame(raf));
+if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)}
+})();
+</script>
 </body>
 </html>
