@@ -576,7 +576,7 @@ a{color:inherit}
 const ph=document.getElementById('nlePh'),tc=document.getElementById('nleTc'),tc2=document.getElementById('nleTc2'),tl=document.querySelector('.tlw'),lane=tl.querySelector('.trk .lane'),T=23.5,F=30,nle=document.querySelector('.nle');
 const p=n=>String(n).padStart(2,'0');
 const fmt=t=>'00:00:'+p(Math.floor(t))+':'+p(Math.floor((t%1)*F));
-const draw=()=>{const t=v.currentTime||0,lr=lane.getBoundingClientRect(),tr=tl.getBoundingClientRect();ph.style.left=(lr.left-tr.left+lr.width*Math.min(t/T,1))+'px';const s=fmt(t);tc.textContent=s;tc2.textContent=s};
+const draw=()=>{if(typeof printing!=='undefined'&&printing)return;const t=v.currentTime||0,lr=lane.getBoundingClientRect(),tr=tl.getBoundingClientRect();ph.style.left=(lr.left-tr.left+lr.width*Math.min(t/T,1))+'px';const s=fmt(t);tc.textContent=s;tc2.textContent=s};
 let raf;const tick=()=>{draw();raf=requestAnimationFrame(tick)};
 v.addEventListener('play',()=>{cancelAnimationFrame(raf);tick()});
 v.addEventListener('pause',()=>{cancelAnimationFrame(raf);draw()});
@@ -592,6 +592,7 @@ tl.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;user=true
 tl.addEventListener('pointermove',e=>{if(drag)seek(e.clientX)});
 const up=()=>{drag=false};tl.addEventListener('pointerup',up);tl.addEventListener('pointercancel',up);
 v.addEventListener('loadedmetadata',draw);draw();
+let printing=false;addEventListener('beforeprint',()=>{printing=true;cancelAnimationFrame(raf);ph.style.left='calc(44px + (100% - 54px) * '+(22.8/T)+')';tc.textContent=tc2.textContent='00:00:22:19'});addEventListener('afterprint',()=>{printing=false;draw()});
 })();
 </script>
 <script src="../../editor.js" defer></script>
