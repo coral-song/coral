@@ -121,6 +121,8 @@ a{color:inherit}
 .scr .pimg{display:none}.tc b{font-weight:400}
 .tlw{cursor:ew-resize;touch-action:none;user-select:none}.scr{cursor:pointer}
 .nle-bar .hint{margin-left:auto;color:#8f8f9a;font-size:11px}.nle-bar .hint+em{margin-left:14px}
+.hero{position:relative}.back-top{position:absolute;top:clamp(16px,2.4vw,32px);left:max(5vw,16px);color:#FFEBD6;text-decoration:none;font-family:BookkGothic,sans-serif;font-weight:700;font-size:17px;opacity:.85}.back-top:hover{opacity:1;text-decoration:underline}
+@media print{.back-top{display:none}}
 /* recipe cards */
 #recipe .head p{max-width:none}.nw{white-space:nowrap}
 @media(max-width:900px){.nw{white-space:normal}}
@@ -142,7 +144,7 @@ a{color:inherit}
 .rc h4{font-family:BookkGothic,sans-serif;font-weight:700;font-size:13px;color:#B9402A;margin:10px 0 6px;border-bottom:1.5px dashed #B9402A66;padding-bottom:2px}
 .ing{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
 .ing li{font-size:12.5px;background:#FCE7B0;border-radius:2px;padding:1px 8px}
-.how{font-size:13px;line-height:1.65;margin:0;color:#3A2818}
+.how{font-size:13px;line-height:1.65;margin:0;color:#3A2818;word-break:normal;line-break:strict;text-align:justify}
 .memo{margin-top:12px;font-family:"Nanum Pen Script",cursive;font-size:21px;line-height:1.25;color:#2E5AA8}
 .memo b{font-weight:400;color:#B9402A;margin-right:4px}
 .memo ul{list-style:none;margin:2px 0 0;padding:0}
@@ -330,6 +332,7 @@ a{color:inherit}
 <body>
 
 <header class="band hero">
+ <a class="back-top" href="../../index.html#personal">← 메인으로 돌아가기</a>
  <div class="in">
   <div>
    <span class="tag">봄날엔 4주년 기념 AI 공모전</span>
@@ -348,7 +351,6 @@ a{color:inherit}
   <a href="#video"><i>3</i>영상</a>
       <a href="#recipe"><i>4</i>레시피</a>
       <a href="#upload"><i>5</i>업로드</a>
-      <a href="../../index.html" class="back">← 포트폴리오</a>
  </div>
 </nav>
 
@@ -357,7 +359,7 @@ a{color:inherit}
   <div>
    <span class="tag">출품작</span>
    <h2 class="wt">할머니의 비밀 매실 케이크</h2>
-   <p class="sub">할머니 찬장에서 몰래 꺼내 먹는 매실청 단지 케이크. 겉은 매실청 병인데, 한 숟갈 뜨면 카스텔라와 생크림이 나오는 반전 디저트입니다.</p>
+   <p class="sub">할머니 찬장에서 몰래 꺼내 먹는 매실청 단지 케이크.<br>겉은 매실청 병인데, 한 숟갈 뜨면 카스텔라와 생크림이 나오는 반전 디저트입니다.</p>
    <div class="facts">
     <div><b>4장</b><span>이미지 1080×1350</span></div>
     <div><b>23초</b><span>영상 1080×1350</span></div>
@@ -395,7 +397,7 @@ a{color:inherit}
   </div>
   </div>
   <div class="layers">
-   <div class="pickcap"><b>확정</b>구체적인 내용물 구성까지 구상해 「떠먹는 매실청 케이크」라는 콘셉트를 구현했습니다.</div>
+   <div class="pickcap"><b>확정</b>구체적인 내용물 구성까지 구상해<br><span class="nw">「떠먹는 매실청 케이크」라는 콘셉트를 구현했습니다.</span></div>
    <div class="diag">
     <img src="img/jar-illust.png" alt="할머니의 비밀 매실 케이크 단면 일러스트" width="720" height="873" loading="lazy">
     <p class="lb" style="top:12%;--x:64%"><i></i><span><b>뚜껑</b> 크라프트지와 노끈</span></p>
