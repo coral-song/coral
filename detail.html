@@ -75,27 +75,20 @@
       .d-spec li { flex-direction: column; gap: 2px; font-size: 14px; }
       .d-spec span { flex: none; font-size: 12px; letter-spacing: .08em; }
     }
-    /* 키워드 칩 */
+    /* 키워드 : 가운뎃점으로 이은 평범한 글자 */
     body.detail-page .d-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       list-style: none;
-      margin: 0 0 clamp(18px, 2.4vw, 26px);
+      margin: 0 auto clamp(18px, 2.4vw, 26px);
       padding: 0;
-    }
-    body.detail-page .d-tags li {
-      padding: 5px 12px;
-      border: 1px solid rgba(191, 216, 255, .28);
-      border-radius: 999px;
-      background: rgba(191, 216, 255, .06);
-      font-size: 12.5px;
-      letter-spacing: .06em;
+      font-size: 14px;
+      line-height: 1.7;
       color: rgba(198, 219, 245, .92);
     }
+    body.detail-page .d-tags li { display: inline; }
+    body.detail-page .d-tags li + li::before { content: " · "; }
     /* 데스크톱 워드마크 (모바일은 detail-visual.css 규칙 유지) */
     @media (min-width: 781px) {
-      body.detail-page .d-fig:has(.d-row) .d-word {
+      body.detail-page .d-fig .d-word {
         position: absolute;
         right: 0;
         top: -.46em;
@@ -134,7 +127,6 @@
       </p>
 
       <section class="d-fig">
-        <p class="d-case">CASE 01</p>
         <p class="d-word" aria-hidden="true">CLAY</p>
 
         <div class="d-row">
@@ -312,7 +304,6 @@
       <h1>웹툰제작</h1>
 
       <section class="d-fig">
-        <p class="d-case">CASE 03</p>
         <p class="d-word" aria-hidden="true">RE-EDIT</p>
 
         <div class="d-panel">
@@ -337,7 +328,6 @@
       <h1>브랜딩 작업</h1>
 
       <section class="d-fig">
-        <p class="d-case">CASE 04</p>
         <p class="d-word" aria-hidden="true">BRAND</p>
 
         <div class="d-panel">
@@ -377,7 +367,6 @@
       </ul>
 
       <section class="d-fig">
-        <p class="d-case">CASE 05</p>
         <p class="d-word" aria-hidden="true">PUPPET</p>
 
         <div class="d-row">
