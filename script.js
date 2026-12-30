@@ -57,82 +57,6 @@
   const landing = document.querySelector(".landing");
   let covered = false;
 
-  /* 연필이 낙서 선을 따라 귤 열기구를 그림. 선 그림을 통째로 보이지 않고, 지나간 획 자리만 드러냄 */
-  const intro = document.querySelector(".intro");
-  let sketch = null;
-  if (intro && !calm) {
-    // 한 획씩 [x, y, x, y, ...]. 낙서 그림(1340x2170)에서 선의 가운데를 따라 딴 점
-    const strokes = [[415,145,406,146,393,159,310,198,251,239,234,253,182,305,144,356,101,432,83,474,64,534,48,598,39,683,40,705,47,763,62,832,74,877,105,957,131,1009,182,1089,247,1174,340,1280,376,1316,407,1342,505,1449],[934,148,948,150,958,166,1007,192,1042,215,1094,258,1133,302,1149,325,1166,345,1196,391,1236,466,1251,508,1264,558,1284,640,1288,716,1287,747,1273,830,1257,887,1229,958,1199,1010,1134,1111,1117,1127,1099,1153,1046,1216,1025,1232,1006,1254,976,1278,859,1391,820,1433,809,1449],[637,75,611,74,600,63,588,59,536,50,510,51,482,60,452,74,433,79,410,83,380,82,365,86,346,100,336,120,364,124,384,129,396,134,406,144,412,145,459,145,482,140,508,141,531,136,535,124],[681,85,676,81,648,84,634,76,611,74,596,82,570,88,550,97,541,106,537,115,534,137,550,174,561,193,570,198,584,199,590,195,620,155,667,126,684,109],[683,92,686,114,733,139,738,146,738,142,747,136,750,130,747,112,729,80,711,75],[711,75,728,77,756,67,807,56,835,59,870,70,906,86,979,109,999,122,1007,140,1018,149,1009,143,998,145,962,143,946,149,862,151,791,130,758,126],[641,70,645,54,653,38,662,32,674,31,684,36,696,54,699,67,695,73],[508,142,498,160,465,187,434,218,375,295,344,347,320,402,282,517,271,576,262,652,263,742,267,819,270,837,309,983,349,1101,435,1268,542,1439],[606,173,590,197,587,221,556,298,537,371,515,519,511,598,511,665,513,756,520,805,522,873,532,945,532,974,548,1065,550,1098,590,1308,611,1440],[739,149,743,160,776,213,792,248,814,309,830,374,847,497,846,542,850,600,847,653,849,751,846,771,847,799,839,869,812,1037,792,1131,758,1246,754,1268,741,1305,736,1330,721,1371,703,1439],[864,156,873,174,902,196,937,229,952,248,975,286,995,309,1024,361,1052,428,1078,512,1091,576,1098,687,1093,738,1093,772,1079,855,1069,896,1033,1010,1020,1034,997,1092,953,1172,890,1271,823,1366,801,1393,772,1441],[518,1479,520,1467,550,1458,584,1460,613,1455,662,1457,700,1454,739,1459,766,1457,796,1465,800,1472,798,1486,782,1500,758,1499,728,1502,659,1498,602,1502,566,1499,536,1501,519,1488],[535,1503,537,1583,542,1611,543,1705,555,1890],[604,1503,598,1578,599,1603,593,1647,595,1679,593,1711,594,1744,591,1767,590,1892,588,1903,583,1912],[727,1504,726,1592,731,1682,731,1765,739,1865,742,1873,749,1881],[783,1504,779,1627,775,1656,771,1742,768,1853,765,1871,760,1879],[528,1928,535,1919,552,1910,555,1904,558,1910,575,1915,589,1907,616,1911,717,1910,736,1907,754,1896,769,1908,791,1917,797,1924,799,1933,796,1942,788,1948,759,1945,743,1948,711,1946,669,1949,641,1945,598,1951,576,1945,552,1951,535,1951,528,1945,527,1936],[532,1950,538,2044,535,2087,538,2114,540,2121,546,2127,555,2133,564,2134,604,2132,638,2134,663,2132,712,2133,740,2130,761,2132,774,2129,782,2124,788,2115,791,2102,788,2086,786,1991,790,1949],[545,1995,577,2000,622,1997,664,2002,697,1998,745,1999,783,1992,786,1988],[537,2037,541,2045,582,2049,636,2044,682,2049,717,2043,750,2045,788,2035],[536,2081,536,2091,540,2094,598,2092,629,2094,668,2087,701,2090,754,2089,785,2086,789,2078]];
-    const steps = [];
-    let total = 0;
-    strokes.forEach((s, n) => {
-      const last = strokes[n - 1];
-      const add = (x0, y0, x1, y1, ink) => {
-        const size = Math.hypot(x1 - x0, y1 - y0) * (ink ? 1 : 0.5); // 획 사이는 연필만 빠르게 옮겨 감
-        steps.push({ x0, y0, x1, y1, ink, from: total, size });
-        total += size;
-      };
-      if (last) add(last.at(-2), last.at(-1), s[0], s[1], false);
-      for (let i = 2; i < s.length; i += 2) add(s[i - 2], s[i - 1], s[i], s[i + 1], true);
-    });
-    const box = intro.querySelector(".sketch");
-    const canvas = box.querySelector("canvas");
-    sketch = { box, canvas, ctx: canvas.getContext("2d"), pencil: box.querySelector(".sketch-pencil"),
-      line: new Image(), steps, total, drawn: -1 };
-    sketch.line.onload = () => { sketch.drawn = -1; queueDrift(); };
-    sketch.line.src = canvas.dataset.src;
-    intro.classList.add("draw");
-  }
-
-  const part = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-
-  function draw(vh) {
-    const rect = intro.getBoundingClientRect();
-    if (rect.top > vh * 1.5 || rect.bottom < -vh) return;
-    const early = vh * 0.12; // 화면이 다 멈추기 조금 전부터 그리기 시작
-    const t = part(early - rect.top, 0, rect.height - vh + early);
-    const { box, canvas, ctx, pencil, line, steps, total } = sketch;
-    const now = part(t, 0, 0.7) * total;
-    const step = steps.find((s) => now <= s.from + s.size) || steps.at(-1);
-    const k = part(now, step.from, step.from + step.size);
-    const x = step.x0 + (step.x1 - step.x0) * k;
-    const y = step.y0 + (step.y1 - step.y0) * k;
-
-    if (now !== sketch.drawn && line.complete) {
-      sketch.drawn = now;
-      const scale = canvas.width / 1340;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.scale(scale, scale);
-      ctx.lineWidth = 36;
-      ctx.lineCap = ctx.lineJoin = "round";
-      ctx.beginPath();
-      steps.forEach((s) => {
-        if (!s.ink || s.from >= now) return;
-        ctx.moveTo(s.x0, s.y0);
-        if (s === step) ctx.lineTo(x, y);
-        else ctx.lineTo(s.x1, s.y1);
-      });
-      ctx.stroke();
-      ctx.globalCompositeOperation = "source-in";
-      ctx.drawImage(line, 0, 0, 1340, 2170);
-    }
-
-    const fill = part(t, 0.72, 0.9);
-    const leave = part(t, 0.7, 0.8);
-    const lift = part(t, 0.86, 1);
-    const unit = box.offsetHeight / 2170;
-    const hop = step.ink ? 0 : Math.sin(k * Math.PI) * 60;
-    const come = 1 - part(t, 0, 0.03);
-    pencil.style.transform = `translate(${(x + (leave + come) * 500) * unit}px, ${(y - hop - (leave + come) * 400) * unit}px) rotate(${76 - 24 * Math.min(1, y / 900)}deg)`;
-    pencil.style.opacity = (1 - leave) * (1 - come);
-    canvas.style.opacity = 1 - part(fill, 0.55, 1);
-    box.style.setProperty("--fill", fill);
-    box.style.translate = `0 ${-lift * lift * (3 - 2 * lift) * vh * 0.035}px`;
-    box.classList.toggle("up", t === 1);
-  }
-
   function drift() {
     if (!hero) return;
     const y = window.scrollY;
@@ -150,7 +74,6 @@
       title.style.translate = `0 ${-y * 0.3}px`;
       title.style.opacity = Math.min(1, 1.6 - (y / hero.offsetHeight) * 3); // 구름 틈으로 글자 조각이 비치지 않게
     }
-    if (sketch) draw(vh);
     if (landing) {
       // 언덕이 다 올라올 때쯤 귤이 땅에 닿음
       const left = (landing.getBoundingClientRect().bottom - vh * 1.05) / Math.min(landing.offsetHeight, vh);
