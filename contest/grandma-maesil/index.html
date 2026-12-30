@@ -557,6 +557,20 @@ html body .rc small{font-size:22px!important}
  html body .rc h4{font-size:26px!important;margin:8px 0 4px!important}
  html body .rc small{font-size:20px!important}
 }
+/* 휴대폰: 돌아가기 버튼 자리 확보, 시안 카드는 한 줄씩, 병 설명은 그림 옆 목록으로 */
+@media(max-width:900px){.hero{padding-top:88px!important}}
+@media(max-width:700px){
+ #plan .plan.note{grid-template-columns:minmax(0,1fr)!important}
+ .plan.note figure{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start}
+ .plan.note figure .mk{right:calc(100% - 120px);top:-8px;z-index:1}
+ #plan .diag{width:100%;display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:16px;row-gap:10px;align-content:center}
+ #plan .diag img{grid-row:1/span 5;align-self:center}
+ #plan .diag .lb{position:relative;top:auto!important;left:auto;width:auto;transform:none;display:block;padding-left:18px}
+ #plan .diag .lb i{display:none}
+ #plan .diag .lb::after{left:0;top:.8em}
+ html body #plan .diag .lb span{position:static;width:auto;font-size:18px!important;line-height:1.3!important}
+ html body #plan .diag .lb b{display:block;font-size:22px!important}
+}
 </style>
 </head>
 <body>
