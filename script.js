@@ -76,8 +76,8 @@
     const tops = layers.map(({ el, shift }) => el.getBoundingClientRect().bottom - shift);
     layers.forEach((layer, i) => {
       if (tops[i] < -vh || tops[i] > vh * 2.5) return;
-      const shift = layer.speed === "hero"
-        ? Math.min(y, vh) * 0.22
+      const shift = layer.speed.startsWith("hero")
+        ? Math.min(y, vh) * (layer.speed === "hero" ? 0.22 : 0.11)
         : Math.max(0, Math.min(vh * 0.55, tops[i] - vh * 0.45)) * layer.speed;
       layer.shift = shift;
       layer.el.style.translate = `0 ${shift}px`;

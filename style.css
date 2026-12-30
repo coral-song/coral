@@ -80,9 +80,9 @@ h1, h2, h3, p, ul, strong{font-weight: 600;}
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 
-/* [3] 헤더 : 항상 보이는 작은 캡슐 --------------------------- */
+/* [3] 헤더 : 항상 보이는 작은 상자 --------------------------- */
 .header { position: fixed; top: 25px; left: 50%; z-index: 30;
-  display: flex; align-items: center; padding: 10px; border-radius: 999px;
+  display: flex; align-items: center; padding: 8px; border-radius: 14px;
   transform: translateX(-50%); overflow: hidden;
   /* 스크롤 전에도 옅게 깔아 메뉴가 묻히지 않게 */
   background: rgba(10, 18, 32, .35);
@@ -105,7 +105,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 14px; font-weight: 600; letter-spacing: .16em; color: #fff; }
 
 .nav { display: flex; gap: 15px; position: relative; z-index: 1; }
-.nav a { padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 400;
+.nav a { padding: 10px 20px; border-radius: 8px; font-size: 15px; font-weight: 400;
   color: rgba(232, 241, 247, .78); text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
   transition: color .2s, background .2s; }
 .nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
@@ -125,23 +125,25 @@ a { color: inherit; text-decoration: none; }
 .hero-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero-title { position: absolute; left: 52.4%; top: 44%; transform: translate(-50%, -50%);
   text-align: center; white-space: nowrap; }
-.hero-title h1 { margin: 0; font-size: calc(var(--w) * .082); font-weight: 800; line-height: 1.1;
-  letter-spacing: -.02em; color: #eef3f9; }
-.hero-title p { margin: .5em 0 0; font-size: calc(var(--w) * .0235); font-weight: 500; line-height: 1.3;
-  color: #d3e2f4; }
+.hero-title h1, .intro .intro-head { margin: 0; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; color: #eef3f9; }
+.hero-title h1 { font-size: calc(var(--w) * .056); }
 
 /* [5] 히어로 아래 : 밤(.night)에서 새벽(.dawn)으로 ----------- */
 .below { position: relative; z-index: 1; overflow-x: clip; }
 
-/* 구름 층 : 산산의 히어로 영상에서 오려낸 구름. 아래쪽이 다음 배경색으로 녹아듦 */
-.clouds { --cloud-w: max(100vw, 640px); position: absolute; z-index: 0; pointer-events: none;
+/* 구름 층 : 먼 구름, 중간, 앞 구름
+   --drop 다음 구간으로 내려오는 깊이. 이 깊이 안에서만 투명해져야 경계에 가로줄이 비치지 않음 */
+.clouds { --cloud-w: max(100vw, 640px); --drop: calc(var(--cloud-w) * .06); position: absolute; z-index: 0; pointer-events: none;
   left: 50%; margin-left: calc(var(--cloud-w) / -2); width: var(--cloud-w); max-width: none;
-  bottom: calc(100% - var(--cloud-w) * .052);
-  mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
-/* 옆으로 아주 긴 화면에서 구름이 이름을 가리지 않게 낮춤 */
-.night .clouds { bottom: calc(100% - max(var(--cloud-w) * .052, var(--cloud-w) * .2917 - 46svh)); }
-.night .clouds-back { bottom: calc(100% - max(var(--cloud-w) * -.03, var(--cloud-w) * .21 - 46svh)); }
-.dawn .clouds-back { bottom: calc(100% + 3vw); }
+  bottom: calc(100% - var(--drop)); --fade: linear-gradient(#000 calc(100% - max(var(--drop), 24px)), transparent);
+  mask-image: var(--fade); -webkit-mask-image: var(--fade); }
+.clouds-mid { --drop: calc(var(--cloud-w) * -.02); }
+.clouds-back { --drop: calc(var(--cloud-w) * -.085); }
+/* 밤 구름은 첫 화면에서 이름과 열기구를 가리지 않는 높이(--rise)까지만 올라옴. --h 는 그림 높이 비율 */
+.night .clouds { --h: .344; --rise: min(38svh, 34vw);
+  --drop: max(var(--cloud-w) * .06, var(--cloud-w) * var(--h) - var(--rise)); }
+.night .clouds-mid { --h: .277; --rise: min(35svh, 31vw); --drop: calc(var(--cloud-w) * var(--h) - var(--rise)); }
+.night .clouds-back { --h: .2155; --rise: min(31svh, 27vw); --drop: calc(var(--cloud-w) * var(--h) - var(--rise)); }
 [data-drift] { will-change: transform; }
 .night, .dawn { position: relative; isolation: isolate; }
 .night { --muted: #86b9e8; /* 작은 글자도 밤하늘에서 읽히게 밝은 파랑 */
@@ -179,13 +181,20 @@ a { color: inherit; text-decoration: none; }
 
 /* 떠 있는 열기구 */
 .float { display: none; place-items: center; pointer-events: none; }
-.float img { width: min(58%, 170px); filter: brightness(1.15); }
+.float img { width: min(58%, 170px); filter: brightness(.85); }
 @media (max-width: 767px) { .float-narrow { display: grid; } }
 @media (min-width: 960px) { .float-wide { display: grid; } }
-.dawn-sky { position: relative; z-index: 1; height: clamp(230px, 30vw, 440px); max-width: 1200px; margin: 0 auto; }
-.dawn-sky img { position: absolute; width: clamp(96px, 16vw, 210px); filter: brightness(1.55) saturate(1.05); }
+.dawn-sky { position: relative; z-index: 1; height: clamp(300px, 38vw + 70px, 580px); max-width: 1200px; margin: 0 auto; }
+.dawn-sky img { position: absolute; width: clamp(96px, 16vw, 210px); }
 .dawn-sky img:first-child { left: 24%; top: 0; }
 .dawn-sky img:last-child { right: 22%; top: 16%; }
+
+/* 바람에 떠 있는 움직임 : 두 열기구의 속도와 박자를 다르게. 스크롤 움직임(translate)과 겹치지 않게 transform 사용 */
+.float img, .dawn-sky img { transform-origin: 50% 20%; animation: hover 7s ease-in-out infinite alternate; }
+.dawn-sky img:last-child { animation-duration: 9s; animation-delay: -4s; animation-direction: alternate-reverse; }
+@keyframes hover {
+  from { transform: translateY(-5%) rotate(-1.6deg); }
+  to { transform: translateY(5%) rotate(1.6deg); }}
 
 /* [7] 소개 : 2단 그리드 ------------------- */
 /* 2단 그리드 : 간격과 폭은 여기서 조절 */
@@ -249,7 +258,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 
 /* 제목 위 상단 줄 */
 .detail-bar { display: flex; justify-content: space-between; margin-bottom: 70px; font-size: 8px; }
-.yt-btn { padding: 8px 12px; border-radius: 999px; color: #e8f1f7;
+.yt-btn { padding: 8px 12px; border-radius: 8px; color: #e8f1f7;
   border: 1px solid var(--muted); background: rgba(191, 216, 255, .1); }
 
 /* [15] 반응형 : 넓은 화면 (768px 이상) ---------------------- */
@@ -270,6 +279,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 /* [17] 모션 최소화 사용자 : 영상 대신 포스터 ------------------ */
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
+  .float img, .dawn-sky img { animation: none; }
   html { scroll-behavior: auto; }}
 
 
@@ -332,19 +342,11 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 /* 한 줄 소개 : 히어로 바로 아래 큰 문장 */
 .intro { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
   padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
-.intro .intro-head { margin: 18px 0 0; font-size: clamp(28px, 3.6vw, 52px);
-  font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: #eef3f9;
-  word-break: keep-all; max-width: 18em; }
+.intro .intro-head { font-size: clamp(34px, 5.6vw, 120px); text-align: center; word-break: keep-all; }
 
-/* 섹션 제목 : 상세페이지의 CASE 라벨과 같은 형식 */
-.sec-label { display: inline-flex; align-items: center; gap: 12px;
-  font-size: 12px; font-weight: 600; letter-spacing: .28em; color: rgba(198, 219, 245, .72); }
-.sec-label b { color: var(--moon); font-weight: 600; }
-.sec-label::after { content: ""; width: 48px; height: 1px; background: rgba(198, 219, 245, .5); }
 .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
-.section .sec-head h2 { margin: 12px 0 0; padding: 0; text-align: left;
+.section .sec-head h2 { margin: 0; padding: 0; text-align: left;
   font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.01em; color: #eef3f9; }
-.section.works .sec-label { color: #d3e2f4; }
 
 .section.works, #about.section { max-width: 1200px; padding-top: clamp(72px, 9vw, 128px); }
 #about.section { padding-top: clamp(40px, 5vw, 72px); }
@@ -366,9 +368,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   transition: transform .6s ease; }
 .work-card a:hover .work-thumb img { transform: scale(1.05); }
 .work-meta { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; }
-.work-tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px;
-  font-weight: 500; color: var(--moon); border: 1px solid rgba(252, 253, 179, .35);
-  background: rgba(252, 253, 179, .06); }
+.work-tag { font-size: 13px; font-weight: 500; color: var(--moon); }
 .work-meta strong { font-size: 19px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
 
 .footer { position: relative; z-index: 1; max-width: 1200px; margin-top: clamp(40px, 5vw, 72px); }

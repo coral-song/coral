@@ -47,7 +47,7 @@ body.detail-page .yt-btn {
   align-items: center;
   white-space: nowrap;
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--d-line);
   background: rgba(191, 216, 255, .08);
   color: var(--d-ink);
@@ -99,24 +99,6 @@ body.detail-page .d-fig {
   margin: 0 0 clamp(48px, 6vw, 88px);
 }
 
-/* ---------- [5] CASE 라벨 + 달빛 선 ---------------------- */
-body.detail-page .d-case {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: auto;
-  margin: 0 0 18px;
-  padding: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--d-ink);
-}
-
-body.detail-page .d-case::after { content: ""; width: 46px; height: 1px; background: var(--d-moon); flex: none;}
-
 /* ---------- [7] 유리 패널 -------------------------------- */
 body.detail-page .d-panel {
   border-radius: var(--d-radius);
@@ -146,25 +128,6 @@ body.detail-page .d-panel img {border: 0; background-color: transparent;}
     font-size: 48px;
     top: -1.2em;
   }
-
-  body.detail-page .d-case {
-    font-size: 11px;
-    letter-spacing: .18em;
-    gap: 10px;
-  }
-
-  body.detail-page .d-case::after {
-    width: 26px;
-  }
-
-  body.detail-page .d-tags {
-    font-size: 11px;
-    letter-spacing: .12em;
-  }
-
-  body.detail-page .d-tags li {
-    padding: 0 10px;
-  }
 }
 
 /* ---------- [11] 접근성 --------------------------------- */
@@ -188,7 +151,6 @@ body.detail-page .d-panel img {border: 0; background-color: transparent;}
     border-color: #ffffff;
   }
 
-  body.detail-page .d-case,
   body.detail-page .d-tags {
     color: #dbe7f7;
   }
@@ -270,7 +232,6 @@ body.detail-page { --d-col: 1040px; }
 /* 제목·태그·본문 : 가운데 넓은 단 */
 body.detail-page .detail-bar,
 body.detail-page .detail-item > :not(.d-fig),
-body.detail-page .d-fig > .d-case,
 body.detail-page .d-fig > .d-tags,
 body.detail-page .d-row .d-text {
   max-width: var(--d-col);
