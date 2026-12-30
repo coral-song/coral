@@ -259,3 +259,19 @@
     io.observe(box);
   });
 })();
+
+/* 웹툰 칸이 화면 가운데 오면 단행본에서 같은 칸만 또렷하게 남김 (detail.html 웹툰제작) */
+(function () {
+  "use strict";
+
+  const spot = document.querySelector(".d-toon-spot");
+  if (!spot || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const at = entry.target.dataset.at.split(" ");
+      ["--x", "--y", "--w", "--h"].forEach((name, i) => spot.style.setProperty(name, at[i] + "%"));
+    });
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  document.querySelectorAll(".d-toon-strip [data-at]").forEach((cut) => io.observe(cut));
+})();
