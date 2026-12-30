@@ -38,3 +38,21 @@ const NEXT=[
 {d:'4월 2일',p:'북미 개봉',t:'플레이 하우스',e:'Play House',s:'낡은 집을 고치던 남자가 방송된 적 없는 어린이 프로그램의 테이프를 찾는다.'},
 {d:'6월 11일',p:'북미 개봉',t:'포제션',e:'Possession',s:'1981년의 컬트 영화를 스마일의 파커 핀 감독이 다시 만든다.'},
 {d:'날짜 미정',p:'2027년 국내 목표',k:1,t:'곤지암 2: 자살의 숲',s:'폐병원 다음은 후지산 아래의 숲이다.'}];
+
+/* 공포 지도의 가로 자리. 0 서서히 조임, 9 갑자기 놀람. 세로는 GRADES. 초안 */
+const MAP={circle:1,drown:2,tallgrass:4,devil:7,deadend:8,pearl:0,triangle:2,talkshow:3,sinners:5,visit:6,residentevil:7,aliens:8,it:9,speaknoevil:0,platform:2,us:3,clayface:4,saw:5,hokum:6,mummy:7,romulus:8,conjuring:9,midsommar:0,bedevilled:1,rpoint:3,substance:4,obsession:5,backrooms:6,janedoe:8,wailing:1,hereditary:4,descent:9};
+/* 누구랑 보나요. 모든 단계에 두 편 이상 있어야 한다 */
+const WHO=[
+{n:'혼자',f:['tallgrass','drown','talkshow','triangle','pearl','platform','hokum','us','clayface','rpoint','janedoe','backrooms','bedevilled','hereditary','descent']},
+{n:'둘이서',f:['devil','deadend','drown','sinners','visit','triangle','conjuring','romulus','speaknoevil','us','substance','obsession','midsommar','janedoe','wailing','hereditary']},
+{n:'여럿이',f:['devil','circle','deadend','talkshow','sinners','aliens','it','residentevil','platform','conjuring','saw','romulus','mummy','substance','rpoint','bedevilled','wailing','descent']}];
+/* 보기 전, 보는 중, 본 뒤. 초안 */
+const WHEN={
+wailing:['해석은 검색하지 않고 시작한다.','의심하는 사람이 계속 바뀐다.','같이 본 사람과 범인이 다르다.'],
+hereditary:['가족과 볼 영화는 아니다.','화면 구석을 확인하게 된다.','방 불을 끄기 전에 천장을 본다.'],
+substance:['식사는 미리 끝내 둔다.','웃다가 눈을 가리게 된다.','거울 앞에 서는 시간이 달라진다.'],
+platform:['간식은 준비하지 않는 편이 낫다.','내가 몇 층일지 계산하게 된다.','남긴 음식을 다시 보게 된다.'],
+sinners:['스피커 소리부터 키워 둔다.','무섭기 전에 먼저 신이 난다.','사운드트랙을 찾게 된다.'],
+talkshow:['불을 끄고 옛날 텔레비전처럼 튼다.','광고 시간에도 쉴 수 없다.','생방송 자막이 예전 같지 않다.'],
+rpoint:['대원이 몇 명인지 세어 둔다.','한 번 더 세게 된다.','치직거리는 소리가 싫어진다.'],
+obsession:['달콤한 제목이라고 믿지 않는다.','사랑한다는 말이 들릴 때마다 긴장한다.','소원을 빌 때 조건을 붙이게 된다.']};

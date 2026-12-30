@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>점프스퀘어</title>
-<meta name="claude:search" content="공포영화만 다루는 디지털 매거진 콘셉트 디자인. 어두운 잡지 표지와 특집 기사 여덟 편, 주제별 추천 기획, 한국에 아직 들어오지 않은 해외 컬트 공포영화를 부치지 못한 편지로 소개하는 코너, 개봉 예정작이 있고, 별점 대신 겁쟁이 쉼터부터 새벽 극장 독차지까지 다섯 단계로 나눈 공포지수와 한국 OTT 정보로 영화 32편을 고르는 색인이 있다. 기사마다 직접 움직여 보는 삽화가 들어 있다. 키노라이츠나 레터박스에 영화 잡지를 더한 모습.">
+<meta name="claude:search" content="공포영화만 다루는 디지털 매거진 콘셉트 디자인. 어두운 잡지 표지와 특집 기사 여덟 편, 영화 32편을 놀라는 방식과 공포지수로 네모 칸에 놓은 공포 지도, 주제별 추천 기획, 한국에 아직 들어오지 않은 해외 컬트 공포영화를 부치지 못한 편지로 소개하는 코너, 개봉 예정작이 있고, 별점 대신 겁쟁이 쉼터부터 새벽 극장 독차지까지 다섯 단계로 나눈 공포지수와 한국 OTT 정보로 영화 32편을 고르는 색인이 있다. 기사마다 직접 움직여 보는 삽화가 들어 있다. 키노라이츠나 레터박스에 영화 잡지를 더한 모습.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Do+Hyeon&family=East+Sea+Dokdo&family=Gothic+A1:wght@500;700;800&family=Gowun+Batang:wght@700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600;900&family=Song+Myung&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top" id="top"><a href="#" class="mini">점프스<i>퀘</i>어</a><nav aria-label="차례"><a href="#" data-to="scale">공포지수</a><a href="#" data-to="special">특집</a><a href="#" data-to="far">미도착</a><a href="#" data-to="theme">기획</a><a href="#" data-to="next">예정</a><a href="#" data-to="index">색인</a></nav></header>
+<header class="top" id="top"><a href="#" class="mini">점프스<i>퀘</i>어</a><nav aria-label="차례"><a href="#" data-to="scale">공포지수</a><a href="#" data-to="map">지도</a><a href="#" data-to="special">특집</a><a href="#" data-to="far">미도착</a><a href="#" data-to="theme">기획</a><a href="#" data-to="next">예정</a><a href="#" data-to="index">색인</a></nav></header>
 <main>
 <div id="wall">
   <section class="cover" id="cover">
@@ -22,18 +22,20 @@
     <div class="lines" id="lines"></div>
   </section>
   <section class="sec" id="scale"><h2 class="big">불은 몇 개 켜 두고 볼까요?</h2><p class="why">점프스퀘어는 별점을 매기지 않습니다. 무서운 영화일수록 창문의 불이 하나씩 꺼집니다.</p>
-    <div id="wins" role="group" aria-label="공포지수 고르기"></div><div id="pick" aria-live="polite"></div></section>
-  <section class="sec" id="special"><h2 class="h">특집</h2><div class="mag" id="mag"></div></section>
+    <div id="wins" role="group" aria-label="공포지수 고르기"></div><div id="who" role="group" aria-labelledby="whoq"><h3 id="whoq">누구랑 보나요?</h3></div><div id="pick" aria-live="polite"></div></section>
+  <section class="sec" id="map"><h2 class="h">공포 지도<small><span class="wide">아래로 갈수록 불이 꺼지고, 오른쪽으로 갈수록 갑자기 놀랍니다.</span><span class="tall">오른쪽으로 갈수록 불이 꺼지고, 아래로 갈수록 갑자기 놀랍니다.</span></small></h2>
+    <p class="ax" aria-hidden="true"><span class="l">서서히 조임</span><span class="r">갑자기 놀람</span></p><div id="grid"></div><div id="here" aria-live="polite"></div></section>
+  <section class="sec" id="special"><h2 class="h">특집<small>여덟 편을 길게 읽습니다.</small></h2><div class="mag" id="mag"></div></section>
   <section class="sec" id="far"><h2 class="big">아직 건너오지 못한 영화</h2><p class="why">해외에는 이미 열광하는 팬이 있습니다. 그런데 한국에서는 정식 개봉 기록도, 볼 수 있는 OTT도 찾지 못했습니다. 도착하지 않은 네 편을 소개합니다.</p><div id="mail"></div></section>
-  <section class="paper" id="theme"><div class="sec"><h2 class="h">기획, 오늘 밤 고르는 법</h2><div id="themes"></div></div></section>
-  <section class="sec" id="next"><h2 class="h">개봉 예정, 2027년 1호</h2><ol id="soon"></ol><p class="chk">2026.12.30 기준입니다. 북미 날짜만 있는 영화는 국내 개봉일을 찾지 못했고, 일정은 바뀔 수 있습니다.</p></section>
-  <section class="sec" id="index"><h2 class="h">색인, 서른두 편</h2>
+  <section class="paper" id="theme"><div class="sec"><h2 class="h">기획<small>오늘 밤 고르는 법</small></h2><div id="themes"></div></div></section>
+  <section class="sec" id="next"><h2 class="h">개봉 예정<small>2027년 1호</small></h2><ol id="soon"></ol><p class="chk">2026.12.30 기준입니다. 북미 날짜만 있는 영화는 국내 개봉일을 찾지 못했고, 일정은 바뀔 수 있습니다.</p></section>
+  <section class="sec" id="index"><h2 class="h">색인<small>서른두 편</small></h2>
     <div class="ctl"><label for="fg">공포지수<select id="fg"></select></label><label for="fk">종류<select id="fk"></select></label><label for="fo">OTT<select id="fo"></select></label><p id="count" aria-live="polite"></p></div>
     <ol id="list"></ol></section>
 </div>
 <article id="film" hidden></article>
 </main>
-<footer><b>점프스퀘어</b><span>포트폴리오용 콘셉트 디자인입니다. 기사와 공포지수는 초안이에요.</span><span>OTT 정보는 JustWatch 한국 페이지 기준이고, 영화마다 확인한 날짜를 적었습니다.</span><span>삽화는 모두 새로 그렸습니다. 디자인 송산호</span></footer>
+<footer><b>점프스퀘어</b><span>포트폴리오용 콘셉트 디자인입니다. 기사, 공포지수, 지도의 자리는 초안이에요.</span><span>OTT 정보는 JustWatch 한국 페이지 기준이고, 영화마다 확인한 날짜를 적었습니다.</span><span>삽화는 모두 새로 그렸습니다. 디자인 송산호</span></footer>
 <div class="grain" id="grain" aria-hidden="true"></div>
 <div id="peek" aria-hidden="true"></div>
 <script src="films.js"></script>

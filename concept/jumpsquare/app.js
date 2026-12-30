@@ -39,12 +39,22 @@ const SCENE=[
 `<rect width="200" height="200" fill="#4a1e15"/><path d="M0 200L64 60H136L200 200Z" fill="#ff7a4c" opacity=".2"/><rect y="172" width="200" height="28" fill="#2a100b"/>${SOFA(['#6d2b1c','#551f14'])}${BODY2(76,120,25,56)}${HEAD(78,102)}${BODY2(122,116,27,60)}${HEAD(118,97,18)}${EY(78,102)}${EY(118,97)}<path d="M90 142Q104 154 118 142" stroke="#0a0808" stroke-width="9" fill="none"/><path d="M62 100Q64 84 80 84M102 94Q104 78 120 78" stroke="#ff7a4c" stroke-width="2.500" fill="none"/>`,
 `<rect width="200" height="200" fill="#1b1011"/><rect x="24" y="24" width="50" height="58" fill="#0e1319"/><path d="M49 24V82M24 53H74" stroke="#2c1c1b" stroke-width="4"/><circle cx="112" cy="140" r="78" fill="#ff5a36" opacity=".16"/><path d="M0 164H200V200H0Z" fill="#0d0708"/>${BODY2(128,112,28,54)}${HEAD(126,92,18)}<path d="M108 90a18 18 0 0 1 14-16" stroke="#ff7a4c" stroke-width="3" fill="none"/><path d="M110 92a18 18 0 0 0 6 14" stroke="#ff7a4c" stroke-width="3" fill="none"/><rect x="124" y="84" width="9" height="16" rx="4" fill="#5a3a34"/><path d="M112 76Q126 66 142 78" stroke="#5a3a34" stroke-width="4" fill="none"/><path d="M58 164L48 126H92L100 164Z" fill="#2c1c1b"/><path d="M96 160L88 130L92 126L101 164Z" fill="#ff8a5c"/>`,
 `<rect width="200" height="200" fill="#050506"/><path d="M34 26H166V92H34Z" fill="#ff5a36"/><path d="M34 26H166V92H34Z" fill="none" stroke="#7a2413" stroke-width="3"/><path d="M34 92H166L200 200H0Z" fill="#ff5a36" opacity=".1"/>${[118,140,166].map((y,r)=>Array.from({length:9-r*2},(_,i)=>{const w=[17,22,30][r],x=100+(i-(8-r*2)/2)*(w+4);return `<path d="M${x-w/2} ${y+w*1.2}V${y+5}Q${x-w/2} ${y} ${x-w/2+5} ${y}H${x+w/2-5}Q${x+w/2} ${y} ${x+w/2} ${y+5}V${y+w*1.2}Z" fill="${['#2a100c','#1d0b09','#130808'][r]}"/>`}).join('')+(r===1?HEAD(100,136,9)+'<path d="M91 134a9 9 0 0 1 18 0" stroke="#ff7a4c" stroke-width="2" fill="none"/>':'')).join('')}`];
-let cur=1;
+let cur=1,who=-1;
+$('#who').insertAdjacentHTML('beforeend',WHO.map(w=>`<button>${w.n}</button>`).join(''));
+$('#who').onclick=e=>{const b=e.target.closest('button');if(b){const i=[...$('#who').querySelectorAll('button')].indexOf(b);who=who===i?-1:i;pick()}};
 $('#wins').innerHTML=GRADES.map((g,i)=>`<button data-g="${i}"><svg viewBox="0 0 200 200" aria-hidden="true">${SCENE[i]}</svg><b>${g.n}</b></button>`).join('');
 document.querySelectorAll('#wins button').forEach((b,i)=>b.setAttribute('aria-label',GRADES[i].n+', '+GRADES[i].s));
 function pick(){const g=GRADES[cur];$('#scale').style.setProperty('--lit',[1,.62,.34,.14,0][cur]);document.querySelectorAll('#wins button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
-  $('#pick').innerHTML=`<div><h3>${g.n}</h3><p>${g.s} 볼 수 있는 분에게 권하는 ${g.f.length}편입니다.</p></div><ul>${g.f.map(by).map(f=>`<li><a href="#${f.id}">${roomOf(f)}<b>${f.t}</b><span>${ott(f)}</span></a></li>`).join('')}</ul>`}
+  document.querySelectorAll('#who button').forEach((b,i)=>b.setAttribute('aria-pressed',i===who));
+  const w=WHO[who],l=g.f.filter(i=>!w||w.f.includes(i));
+  $('#pick').innerHTML=`<div><h3>${g.n}${w?', '+w.n:''}</h3><p>${g.s} 볼 수 있는 분이 ${w?w.n+' 볼 때 권하는 '+l.length+'편입니다.':'볼 만한 '+l.length+'편입니다. 누구랑 볼지 고르면 더 좁혀 드려요.'}${cur===2&&who===0?' 옆에 앉힐 사람이 없다면 인형이라도 앉혀 두세요.':''}</p></div><ul>${l.map(by).map(f=>`<li><a href="#${f.id}">${roomOf(f)}<b>${f.t}</b><span>${ott(f)}</span></a></li>`).join('')}</ul>`}
 $('#wins').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.g;pick()}};
+
+/* 공포 지도: 네모 칸 다섯 줄 열 칸. 가리키면 그 칸이 튀어나온다 */
+$('#grid').innerHTML=GRADES.map((g,i)=>`<div class="row" style="--r:${i+1};--dim:${[1,.72,.46,.24,.06][i]}"><h3>${win(i)}<span>${g.n}</span></h3>${[...g.f].sort((a,b)=>MAP[a]-MAP[b]).map(by).map(f=>`<a href="#${f.id}" style="--x:${MAP[f.id]+1}" title="${f.t}">${roomOf(f)}<b>${f.t}</b></a>`).join('')}</div>`).join('');
+const here=f=>{document.querySelectorAll('#grid a').forEach(a=>a.classList.toggle('on',a.hash==='#'+f.id));$('#here').innerHTML=`<a href="#${f.id}"><b>${f.t}</b><span>${gr(f).n}, ${ott(f)}</span><i>영화 보기</i></a>`};
+$('#grid').onclick=e=>{const a=e.target.closest('a');if(a&&matchMedia('(max-width:640px)').matches){e.preventDefault();here(by(a.hash.slice(1)))}};
+here(by('wailing'));
 
 /* 색인 */
 const opt=(id,l)=>$(id).innerHTML=l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
@@ -68,6 +78,7 @@ function film(f){
   const info=`<div class="info"><h1 tabindex="-1">${f.t}</h1><p class="lead">${f.s}</p><dl><dt>감독</dt><dd>${f.by}</dd><dt>연도</dt><dd>${f.y}</dd><dt>길이</dt><dd>${f.m}분</dd><dt>종류</dt><dd>${KINDS[f.k]}</dd></dl>${a?'':box}</div>`;
   el.innerHTML=(a?`<div class="head"><h2>${a.h}</h2><p>${a.d}</p></div>`:'')+`<div class="body">${st?st.html():`<div class="stage">${roomOf(f)}</div>`}${info}</div>`+
   (a?`<div class="story"><div class="txt">${a.p.map((p,i)=>(i===2?`<blockquote>${a.q}</blockquote>`:'')+`<p>${p}</p>`).join('')}</div>${box}</div>`:'')+
+  (a?`<ol class="when">${['보기 전','보는 중','본 뒤'].map((t,i)=>`<li><b>${t}</b><p>${WHEN[f.id][i]}</p></li>`).join('')}</ol>`:'')+
   `<a class="next" href="#${n.id}">다음 ${a?'기사':'영화'}<b>${a?STORY[n.id].h:n.t}</b></a>`;
   if(st)st.run()}
 /* 표지로 돌아올 때마다 그 사람이 한 걸음 다가온다 */
