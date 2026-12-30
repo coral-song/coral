@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점프스퀘어 와이어프레임</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.6 'Gothic A1',sans-serif;color:#222;background:#fff;word-break:keep-all}
+h1,h2,h3,b{font-weight:700;line-height:1.3}ul{list-style:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:1px solid #999}nav ul{display:flex;gap:32px}nav b{font-size:20px}nav [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+main{padding:48px;display:grid;gap:56px}
+/* 그림 자리: 회색 바탕에 대각선. 타이포 자리: 점선 */
+.pic,.typ{display:grid;place-content:center;text-align:center;font-size:15px;line-height:1.45;min-width:0;overflow:hidden}
+.pic{background:linear-gradient(to top right,#0000 calc(50% - .7px),#aaa,#0000 calc(50% + .7px)),linear-gradient(to bottom right,#0000 calc(50% - .7px),#aaa,#0000 calc(50% + .7px)),#ddd}
+.typ{border:2px dashed #777;background:#fff}
+.pic span,.typ span{background:#fff;padding:5px 10px;justify-self:center}.pic i,.typ i{font-style:normal;display:block}
+.memo{font-size:15px;color:#555;border-left:0;background:#f1f1f1;padding:10px 14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.btn{border:1px solid #555;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}.btn.on{background:#444;color:#fff}
+.lv{display:inline-flex;gap:4px;vertical-align:-2px;margin-right:8px}.lv i{width:15px;height:15px;border:1.500px solid #444}.lv i.l{background:#444}
+h1{font-size:44px}h2{font-size:30px}h3{font-size:21px}
+.g{display:grid;gap:32px}.line{border-top:1px solid #999;padding-top:16px}
+.cover{grid-template-columns:250px 1fr 250px;align-items:stretch}.cover .side{display:flex;flex-direction:column;justify-content:space-between;gap:28px}.cover .side .typ{flex:1}
+.map{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.grid{display:grid;grid-template-columns:150px repeat(10,minmax(0,1fr));gap:6px}.grid .c{aspect-ratio:1;border:1px solid #ddd}.grid .f{background:#ddd;border-color:#999;font-size:13px;line-height:1.25;display:grid;place-content:center;text-align:center;padding:3px}.grid .f.on{background:#444;color:#fff}.grid .h{align-self:center;font-size:15px;line-height:1.35}
+.axis{display:flex;justify-content:space-between;margin-left:156px}
+.body{columns:2;column-gap:32px}.body p{margin-bottom:1em}
+.art{grid-template-columns:1fr 320px;align-items:start}.info>*{margin-bottom:18px}.info{border:1px solid #999;padding:24px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #bbb;padding:9px 8px 9px 0}
+@media(max-width:600px){nav{padding:14px 20px;flex-wrap:wrap;gap:8px}nav ul{width:100%;justify-content:space-between;gap:0}main{padding:24px 20px;gap:36px}h1{font-size:32px}h2{font-size:25px}
+.cover,.map,.art,.g2,.g3,.g4{grid-template-columns:1fr!important}.body{columns:1}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.grid .h{font-size:13px;text-align:center;align-self:end}.grid .f{font-size:12px;padding:0;letter-spacing:-.06em}.grid .h .lv{gap:2px;margin:0}.grid .h .lv i{width:10px;height:10px}.sw .pic{font-size:13px}.sw .pic span{padding:3px 6px}.axis{margin:0;font-size:15px;justify-content:center;text-align:center}.pcs{display:none}.sw{grid-template-columns:1fr 1fr!important}}
+@media(min-width:601px){.mos{display:none}}
+</style>
+</head>
+<body><nav></nav><main></main>
+<script src="films.js"></script><script src="stories.js"></script>
+<script>
+const M=innerWidth<=600,q=new URLSearchParams(location.search).get('s')||'cover',F=id=>FILMS.find(f=>f.id===id);
+const gi=id=>GRADES.findIndex(g=>g.f.includes(id));
+const E=t=>t.replace(/"/g,"&quot;");
+const pic=(t,s='')=>`<div class="pic" data-k="그림" data-t="${E(t)}" style="${s}"></div>`,typ=(t,s='')=>`<div class="typ" data-k="타이포" data-t="${E(t)}" style="${s}"></div>`;
+const lv=i=>`<span class="lv">${[0,1,2,3,4].map(j=>`<i class="${j<5-i?'l':''}"></i>`).join('')}</span>`;
+const grade=id=>lv(gi(id))+GRADES[gi(id)].n,ott=f=>f.o?[...f.o].map(c=>OTT[c]).join(', '):f.r?'웨이브 대여':'OTT 없음';
+const memo=t=>`<p class="memo">메모: ${t}</p>`;
+const S={
+cover:()=>`${typ('제호 "점프스퀘어"',M?'height:110px':'height:210px')}
+ <div class="g cover"><div class="side">${typ('특집 제목 "의심하는 순간, 이미 물었다"',M?'min-height:120px':'')}${typ('공포 지도 문구 "불은 몇 개 켜 두고 볼까요?"',M?'min-height:100px':'')}</div>
+ ${pic('표지 주인공 그림',`aspect-ratio:${M?'4/5':'8/9'};${M?'order:-1':''}`)}
+ <div class="side">${typ('특집 제목 한 편 더',M?'min-height:100px':'')}${typ('미도착 문구 "아직 건너오지 못한 영화"',M?'min-height:100px':'')}</div></div>
+ ${memo('표지 문구는 모두 해당 화면으로 가는 링크예요. 네모 구멍은 표지 그림 안에, 불 끄기 스위치는 메뉴 오른쪽 끝에 넣을 수 있어요. 둘 다 아이디어로만 남겨 둡니다.')}`,
+map:()=>{const by=(g,x)=>GRADES[g].f.find(id=>MAP[id]===x),cell=(g,x)=>{const id=by(g,x);return id?`<div class="c f ${id==='wailing'?'on':''}">${F(id).t}</div>`:'<div class="c"></div>'},ten=[...Array(10).keys()];
+ const h=GRADES.map((g,i)=>`<div class="h">${lv(i)}${M?'<br>':'<br>'}<b>${g.n}</b></div>`);
+ return `<div class="g g2" style="grid-template-columns:1fr 1fr;align-items:end">${typ('제목 "불은 몇 개 켜 두고 볼까요?"',M?'height:110px':'height:150px')}<div><h3 style="margin-bottom:12px">누구랑 보나요?</h3><div class="row"><span class="btn on">혼자</span><span class="btn">둘이서</span><span class="btn">여럿이</span></div></div></div>
+ <div class="g map"><div><div class="axis"><span>${M?'위로 갈수록 서서히 조이고, 아래로 갈수록 갑자기 놀라요':'서서히 조임'}</span><span class="pcs">갑자기 놀람</span></div>
+ <div class="grid" style="margin-top:12px">${M?h.join('')+ten.map(x=>GRADES.map((_,g)=>cell(g,x)).join('')).join(''):GRADES.map((_,g)=>h[g]+ten.map(x=>cell(g,x)).join('')).join('')}</div></div>
+ <aside class="info">${pic('고른 영화 그림','aspect-ratio:16/9')}<h3>곡성</h3><p>${F('wailing').s}</p><p><b>공포지수</b><br>${grade('wailing')}</p><p><b>볼 수 있는 곳</b><br>${ott(F('wailing'))}</p><span class="btn">특집 읽기</span></aside></div>
+ ${memo(`영화 32편이 네모 한 칸씩이에요. 칸 안은 제목 글자만 두거나 작은 그림으로 채울 수 있어요. 공포지수는 켜진 불의 수로 보여 주고, 이 표시도 그림 자리예요.${M?' 고른 영화의 정보는 화면 아래에 붙어 따라옵니다.':''}`)}`},
+story:()=>{const s=STORY.wailing,w=WHEN.wailing,f=F('wailing');return `${typ(`특집 제목 "${s.h}"`,M?'height:150px':'height:230px')}
+ ${pic('특집 대표 그림',M?'aspect-ratio:4/5':'aspect-ratio:21/9')}
+ <div class="g art"><div class="g"><p style="font-size:${M?19:24}px;line-height:1.5">${s.d}</p><div class="body">${s.p.slice(0,2).map(p=>`<p>${p}</p>`).join('')}</div>
+ <div class="g g2" style="grid-template-columns:1fr 1fr">${pic('본문 그림','aspect-ratio:1')}${typ(`인용 문장 "${s.q}"`,M?'height:150px':'')}</div><div class="body">${s.p.slice(2).map(p=>`<p>${p}</p>`).join('')}</div></div>
+ <aside class="info" style="${M?'order:-1':''}"><h3>곡성</h3><p>${f.by}, ${f.y}년, ${f.m}분</p><p><b>공포지수</b><br>${grade('wailing')}<br>${GRADES[4].s}</p><p><b>볼 수 있는 곳</b><br>${ott(f)}<br>${f.d} 확인</p></aside></div>
+ <div class="g g3" style="grid-template-columns:repeat(3,1fr)">${['보기 전','보는 중','본 뒤'].map((t,i)=>`<div class="line"><h3>${t}</h3><p>${w[i]}</p></div>`).join('')}</div>
+ <section><h2 style="margin-bottom:18px">다른 특집</h2><div class="g g4 sw" style="grid-template-columns:repeat(4,1fr);gap:20px">${Object.keys(STORY).filter(k=>k!=='wailing').slice(0,7).map(k=>`<div>${pic('특집 그림','aspect-ratio:1;margin-bottom:10px')}<b>${F(k).t}</b></div>`).join('')}</div></section>
+ ${memo('특집 여덟 편은 이 뼈대를 함께 쓰고, 제목 타이포와 대표 그림으로 영화마다 다른 느낌을 냅니다.')}`},
+far:()=>{const c=(f,r)=>`<article><div>${pic(`${f.t} 그림`,`aspect-ratio:${r};margin-bottom:16px`)}</div><h2>${f.t}</h2><p>${f.n}, ${f.y}년</p><p style="margin:10px 0">${f.s}</p><p>${f.w}</p><p class="line" style="margin-top:14px"><b>국내 상태</b><br>OTT 없음, ${f.d} 확인</p></article>`;
+ return `${typ('제목 "아직 건너오지 못한 영화"',M?'height:120px':'height:170px')}<div class="g g2" style="grid-template-columns:7fr 5fr;column-gap:48px;row-gap:56px;align-items:start">${c(FAR[0],M?'4/3':'3/2')}<div${M?'':' style="padding-top:140px"'}>${c(FAR[1],'4/3')}</div></div>
+ <div class="g g2" style="grid-template-columns:5fr 7fr;column-gap:48px;align-items:start">${c(FAR[2],'4/3')}<div${M?'':' style="padding-top:140px"'}>${c(FAR[3],M?'4/3':'3/2')}</div></div>`},
+index:()=>{const L=[...FILMS].sort((a,b)=>a.t.localeCompare(b.t,'ko'));const sel=(t,a)=>`<div><b>${t}</b><div class="row" style="margin-top:8px">${a.map((x,i)=>`<span class="btn ${i?'':'on'}">${x}</span>`).join('')}</div></div>`;
+ return `${typ('제목 "색인"',M?'height:90px':'height:130px')}<div class="g" style="gap:20px">${sel('공포지수',['전체',...GRADES.map(g=>g.n)])}${sel('종류',['전체',...KINDS])}${sel('OTT',['전체',...Object.values(OTT)])}</div>
+ <div class="g art">${M?`<ul>${L.map(f=>`<li class="line" style="padding:12px 0"><b>${f.t}</b> ${f.y}<br>${grade(f.id)}<br>${ott(f)}</li>`).join('')}</ul>`:`<table><tr><th>제목<th>연도<th>공포지수<th>볼 수 있는 곳</tr>${L.map(f=>`<tr><td><b>${f.t}</b><td>${f.y}<td>${grade(f.id)}<td>${ott(f)}</tr>`).join('')}</table>`}
+ <div class="pcs">${pic('마우스를 올린 영화 그림','aspect-ratio:4/5')}</div></div>${M?'':memo('오른쪽 그림은 목록을 내려도 따라옵니다. 휴대폰에서는 그림 없이 글자만 보여 줘요.')}`}};
+const N={cover:'표지',story:'특집',map:'공포 지도',far:'미도착',index:'색인'};
+document.querySelector('nav').innerHTML=`<b>점프스퀘어</b><ul>${['story','map','far','index'].map(k=>`<li${k===q?' aria-current="page"':''}>${N[k]}</li>`).join('')}</ul>`;
+document.querySelector('main').innerHTML=S[q]();
+/* 크기와 비율은 실제로 그려진 값을 적는다 */
+document.fonts.ready.then(()=>document.querySelectorAll('.pic,.typ').forEach(e=>{const w=Math.round(e.offsetWidth),h=Math.round(e.offsetHeight),r=e.style.aspectRatio.replace(/ /g,'').replace('/',':');
+ e.innerHTML=`<span>${e.dataset.k} 자리<i>${e.dataset.t.replace(/&/g,"&amp;")}</i><i>${w} × ${h}px${r?`, 비율 ${r==='1'?'1:1':r.replace(/:1$/,m=>r==='1:1'?m:'')}`:''}</i></span>`}));
+</script>
+</body>
+</html>
