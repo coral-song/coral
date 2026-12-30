@@ -59,9 +59,9 @@
 
 /* [1] 색과 기준값 : 여기 값만 바꾸면 전체 톤이 바뀝니다 --------- */
 :root {
-  --top: #14202e;              /* 히어로 바로 아래 색 */
-  --mid: #0b1626;              /* 중간 밤색 */
+  --top: #0f1d31;              /* 히어로 바로 아래 색 */
   --low: #0a1220;              /* 페이지 바닥색 */
+  --daybreak: #40638b;         /* 새벽 구름 뒤의 하늘색 */
   --ink: #cfcfcf;              /* 기본 글자 */
   --muted: #1d7ac2;            /* 소제목·보조 글자 */
   --line: rgba(232, 241, 247, .16);   /* 구분선 */
@@ -113,29 +113,62 @@ a { color: inherit; text-decoration: none; }
   box-shadow: inset 0 0 0 1px rgba(191, 216, 255, .3); }
 
 /* [4] 히어로 : 배경 영상 ------------------------------------- */
-.hero { position: relative; height: 82vh; min-height: 440px; overflow: hidden;
-  background: var(--top); display: flex; align-items: flex-end; }
-.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 하늘은 제자리에 있고(sticky) 아래에서 구름이 올라와 덮음
+   높이의 94vw 제한 : 세로로 긴 화면에서도 두 열기구가 함께 보이게 */
+.hero { position: sticky; top: 0; height: min(max(100svh, 440px), 94vw); overflow: hidden;
+  background: var(--top); container-type: size; }
+/* 영상이 화면을 꽉 채우는 폭(--w). 글자도 이 폭을 기준으로 놓여 열기구와 겹치지 않음 */
+.hero-stage { --w: max(100cqw, 177.78cqh); position: absolute;
+  width: var(--w); height: calc(var(--w) * .5625);
+  left: calc((100cqw - var(--w)) * .54); top: calc((100cqh - var(--w) * .5625) * .5);
+  background: url("./heromain/poster.jpg") center / cover no-repeat; }
+.hero-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-title { position: absolute; left: 52.4%; top: 44%; transform: translate(-50%, -50%);
+  text-align: center; white-space: nowrap; }
+.hero-title h1 { margin: 0; font-size: calc(var(--w) * .082); font-weight: 800; line-height: 1.1;
+  letter-spacing: -.02em; color: #eef3f9; }
+.hero-title p { margin: .5em 0 0; font-size: calc(var(--w) * .0235); font-weight: 500; line-height: 1.3;
+  color: #d3e2f4; }
 
-/* 히어로 아래쪽을 다음 섹션 색과 이어지게 */
-.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 180px;
-  z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 32, 46, 0) 0%, var(--top) 100%); }
+/* [5] 히어로 아래 : 밤(.night)에서 새벽(.dawn)으로 ----------- */
+.below { position: relative; z-index: 1; overflow-x: clip; }
 
-/* [5] 히어로 아래 : 이어지는 그라데이션 + 구름/별 ------------ */
-.below { position: relative; isolation: isolate; overflow: hidden;
-  background: linear-gradient(180deg, var(--top) 0%, #101e30 18%, var(--mid) 44%,
-    var(--low) 68%, #08131f 86%, #06101c 100%); }
-.below::before, .below::after { content: ""; position: absolute; left: 0; right: 0;
+/* 구름 층 : 산산의 히어로 영상에서 오려낸 구름. 아래쪽이 다음 배경색으로 녹아듦 */
+.clouds { --cloud-w: max(100vw, 640px); position: absolute; z-index: 0; pointer-events: none;
+  left: 50%; margin-left: calc(var(--cloud-w) / -2); width: var(--cloud-w); max-width: none;
+  bottom: calc(100% - var(--cloud-w) * .052);
+  mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
+/* 옆으로 아주 긴 화면에서 구름이 이름을 가리지 않게 낮춤 */
+.night .clouds { bottom: calc(100% - max(var(--cloud-w) * .052, var(--cloud-w) * .2917 - 46svh)); }
+.night .clouds-back { bottom: calc(100% - max(var(--cloud-w) * -.03, var(--cloud-w) * .21 - 46svh)); }
+.dawn .clouds-back { bottom: calc(100% + 3vw); }
+[data-drift] { will-change: transform; }
+.night, .dawn { position: relative; isolation: isolate; }
+.night { background: linear-gradient(180deg, var(--top) 0%, #12243a 24%, #1b3553 58%,
+    #2b4c70 82%, var(--daybreak) 100%); }
+.night::before, .night::after { content: ""; position: absolute; left: 0; right: 0;
   z-index: -1; pointer-events: none; }
-.below::before { top: 0; height: 75vh; opacity: .85;
+.night::before { top: 0; height: 75vh; opacity: .85;
   background: url("./heromain/bg-cloudfloor.jpg") center top / cover no-repeat;
   mask-image: linear-gradient(180deg, transparent 0%, #000 15%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, transparent 100%); }
-.below::after { bottom: 0; height: 85vh; opacity: .9;
-  background: url("./heromain/bg-stars.jpg") center bottom / cover no-repeat;
-  mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%); }
+/* 별은 밤 구간에만 : 새벽이 오기 전에 사라짐 */
+.night::after { top: 0; height: 60%; opacity: .9; mix-blend-mode: screen;
+  background: url("./heromain/bg-stars.jpg") center top / cover no-repeat;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, transparent 100%); }
+
+/* 새벽 : 밝은 하늘이라 글자와 선을 어두운 남색으로 바꿈 */
+.dawn { --ink: #1a2a3f; --muted: #1d5480; --line: rgba(26, 42, 63, .22);
+  background: linear-gradient(180deg, #dbe5ee 0, #dbe5ee 240px, #e9ecef 38%, #f9e6da 76%, #fdd3b6 100%);
+  color: var(--ink); }
+.dawn .timeline a, .footer a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.dawn .sec-label, .dawn .sec-label b { color: #2b4c70; }
+.dawn .sec-label::after { background: rgba(26, 42, 63, .5); }
+.dawn .sub::before { background: rgba(26, 42, 63, .3); }
+.dawn .sub::after { background: #c4501c; }
+/* 아이콘 글자가 밝은색이라 밤색 바탕을 깔아 줌 */
+.dawn .skills img { width: 58px; height: 58px; padding: 7px; border-radius: 12px; background: var(--top); }
 
 /* [6] 섹션 공통 ---------------------------------------------- */
 .section { position: relative; z-index: 1; max-width: var(--max);
@@ -143,16 +176,23 @@ a { color: inherit; text-decoration: none; }
 .section h2 { padding-bottom: 14px; font-size: 40px; color: var(--ink); text-align: center; }
 
 
-/* 소개 섹션은 스크롤하면 서서히 나타남 (script.js 가 show 클래스 부여) */
-#about { opacity: 0; transform: translateY(40px); pointer-events: none;
-  transition: opacity .6s ease-out, transform .6s ease-out; }
-#about.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+/* 스크롤하면 하나씩 나타남 (script.js 가 reveal, in 클래스 부여) */
+.reveal { opacity: 0; transform: translateY(32px); filter: blur(6px);
+  transition: opacity .8s, transform .9s, filter .8s; transition-delay: calc(var(--n, 0) * 110ms);
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1); }
+.reveal.in { opacity: 1; transform: none; filter: none; }
 
+/* 떠 있는 열기구 */
+.float { display: none; place-items: center; pointer-events: none; }
+.float img { width: min(58%, 170px); }
+@media (max-width: 767px) { .float-narrow { display: grid; } }
+@media (min-width: 960px) { .float-wide { display: grid; } }
+.dawn .sec-head { position: relative; min-height: clamp(190px, 26vw, 330px); }
+.dawn-sky img { position: absolute; width: clamp(84px, 14vw, 180px); filter: brightness(1.22) saturate(1.05); }
+.dawn-sky img:first-child { right: clamp(26%, 34vw - 100px, 34%); top: 0; }
+.dawn-sky img:last-child { right: 6%; top: 18%; }
 
-/* [7] 소개 : 상단 문구 + 배너 + 2단 그리드 ------------------- */
-.intro-banner { display: block; width: 100%; max-height: 340px; object-fit: cover;
-  margin-bottom: 48px; border: 1px solid var(--ink); border-radius: 12px; }
-
+/* [7] 소개 : 2단 그리드 ------------------- */
 /* 2단 그리드 : 간격과 폭은 여기서 조절 */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); 
   column-gap: 80px; row-gap: 40px; 
@@ -186,7 +226,7 @@ a { color: inherit; text-decoration: none; }
 /* [9] 기술 아이콘 ------------------------------------------- */
 .skills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 16px; }
 .skills li { display: flex; flex-direction: column; align-items: center;
-  gap: 20px; font-size: 15px; font-weight: 400; text-align: center; line-height: 1.3; }
+  gap: 20px; font-size: 15px; font-weight: 400; text-align: center; line-height: 1.3; word-break: keep-all; }
 .skills img {width: 50px; height: 50px;}
 
 /* [10] 타임라인 (연락처·학력·자격증·경력) -------------------- */
@@ -198,7 +238,7 @@ a { color: inherit; text-decoration: none; }
 
 /* [12] 푸터 ------------------------------------------------- */
 .footer { max-width: var(--max); margin: 96px auto 0; padding: 32px var(--pad) 72px;
-  border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 /* [13] 상세 페이지 : 메인과 같은 밤 배경 */
 body.detail-page {margin: 0; background:
@@ -235,7 +275,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 /* [17] 모션 최소화 사용자 : 영상 대신 포스터 ------------------ */
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
-  .hero { background: url("./heromain/poster.jpg") center / cover no-repeat; }}
+  html { scroll-behavior: auto; }}
 
 
 
@@ -292,16 +332,14 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
    · 히어로 → 한 줄 소개 → 작품 그리드 → 프로필 순서
    · 포인트 색 : 달빛 노랑(--moon) + 기존 파랑(--muted)
    ========================================================== */
-:root { --moon: #fcfdb3; --glass: rgba(20, 34, 54, .55); --radius: 16px; }
+:root { --moon: #fcfdb3; --glass: rgba(16, 29, 47, .88); --radius: 16px; }
 
 /* 한 줄 소개 : 히어로 바로 아래 큰 문장 */
 .intro { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
   padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
-.intro .intro-head { margin: 18px 0 14px; font-size: clamp(28px, 3.6vw, 52px);
+.intro .intro-head { margin: 18px 0 0; font-size: clamp(28px, 3.6vw, 52px);
   font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: #eef3f9;
   word-break: keep-all; max-width: 18em; }
-.intro .intro-name { margin: 0; font-size: clamp(15px, 1.3vw, 18px); font-weight: 400;
-  color: rgba(198, 219, 245, .72); letter-spacing: .04em; text-align: left; }
 
 /* 섹션 제목 : 상세페이지의 CASE 라벨과 같은 형식 */
 .sec-label { display: inline-flex; align-items: center; gap: 12px;
@@ -311,8 +349,13 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
 .section .sec-head h2 { margin: 12px 0 0; padding: 0; text-align: left;
   font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.01em; color: #eef3f9; }
+.section.works .sec-label { color: #d3e2f4; }
+.dawn .section .sec-head h2 { color: var(--ink); }
 
 .section.works, #about.section { max-width: 1200px; padding-top: clamp(72px, 9vw, 128px); }
+#about.section { padding-top: clamp(40px, 5vw, 72px); }
+/* 새벽 구름이 올라올 자리 */
+.night { padding-bottom: max(34vw, 260px); }
 
 /* 작품 그리드 : 큰 카드 */
 .work-grid { display: grid; gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0;
@@ -333,9 +376,6 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   font-weight: 500; color: var(--moon); border: 1px solid rgba(252, 253, 179, .35);
   background: rgba(252, 253, 179, .06); }
 .work-meta strong { font-size: 19px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
-
-/* 프로필(소개) : 배너는 작게, 내용은 그대로 */
-#about .intro-banner { max-height: 280px; border-color: rgba(191, 216, 255, .2); border-radius: var(--radius); }
 
 .footer { max-width: 1200px; margin-top: clamp(96px, 10vw, 160px); }
 
