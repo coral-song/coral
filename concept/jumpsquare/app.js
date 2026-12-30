@@ -19,9 +19,15 @@ const roomOf=f=>`<div class="room" style="--c:${f.c[0]}">${room(f.g)}</div>`;
  const hair='M150 22C182 22 194 48 192 82C192 118 200 150 196 186C184 172 178 160 172 150H128C122 160 114 174 104 188C100 150 108 118 108 82C106 48 118 22 150 22Z';
  $('#figure').innerHTML=`<path d="${coat}" fill="#ff7a4c" transform="translate(3 -2)"/><path d="${coat}" fill="#050506"/><path d="M150 140V700M118 330Q112 520 104 700M182 330Q188 520 196 700" stroke="#190a07" stroke-width="3" fill="none"/><g transform="rotate(9 150 130)"><path d="${hair}" fill="#ff7a4c" transform="translate(3 -2)"/><path d="${hair}" fill="#050506"/><circle cx="138" cy="86" r="2.6" fill="#f6efd0"/><circle cx="163" cy="86" r="2.6" fill="#f6efd0"/></g>`}
 const LEAD=['wailing','hereditary','substance','platform','sinners','talkshow','rpoint','obsession'];
-$('#lines').innerHTML=['wailing','platform','hereditary','substance'].map(i=>`<a href="#${i}"><b>${STORY[i].h}</b><span>${by(i).t}</span></a>`).join('');
+$('#lines').innerHTML=['wailing','platform','hereditary'].map(i=>`<a href="#${i}"><b>${STORY[i].h}</b><span>${by(i).t}</span></a>`).join('')+'<a href="#" data-to="far"><b>아직 건너오지 못한 영화</b><span>해외 컬트 네 편</span></a>';
 $('#mag').innerHTML=LEAD.map(i=>`<a href="#${i}"><div class="im"><img src="img/${i}.jpg" alt="" loading="lazy"></div><div><h3>${STORY[i].h}</h3><p>${STORY[i].d}</p><p class="by">${by(i).t} ${tag(by(i))}</p></div></a>`).join('');
 $('#themes').innerHTML=THEMES.map(t=>`<div class="th"><div><h3>${t.t}</h3><p>${t.d}</p></div><ul>${t.f.map(by).map(f=>`<li><a href="#${f.id}">${roomOf(f)}<div><b>${f.t}</b><p>${f.s}</p></div><span class="o">${ott(f)}</span></a></li>`).join('')}</ul></div>`).join('');
+
+/* 도착하지 않은 편지: 우표가 삽화, 소인이 확인 날짜 */
+$('#mail').innerHTML=FAR.map((f,i)=>`<article class="env"><div class="to"><p class="from">보낸 곳 ${f.n}<br>받는 곳 대한민국</p><h3>${f.t}<small lang="${f.n==='일본'?'ja':'en'}">${f.e}</small></h3></div>
+<div class="post"><div class="stamp"><div><svg viewBox="0 0 100 100" aria-hidden="true">${f.g}</svg><p>${f.n}<b>${f.y}</b></p></div></div><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><path id="arc${i}" d="M60 60m-43 0a43 43 0 0 1 86 0" fill="none"/><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="35"/><text class="a"><textPath href="#arc${i}" startOffset="50%" text-anchor="middle">대한민국</textPath></text><text x="60" y="67" text-anchor="middle">미도착</text><path d="M34 96Q60 112 86 96"/></svg></div>
+<div class="let"><p class="s">${f.s}</p><p>${f.w}</p><p class="st">${f.by} 감독, ${f.m}분. ${f.f||''} <a href="${f.u}" target="_blank" rel="noopener">OTT에 없음</a> (${f.d} 확인)</p></div></article>`).join('');
+$('#soon').innerHTML=NEXT.map(f=>`<li${f.k?' class="kr"':''}><p class="day"><b>${f.d}</b>${f.p}</p><div><h3>${f.t}${f.e?`<small lang="en">${f.e}</small>`:''}</h3><p>${f.s}</p></div><p class="un"><span class="m" aria-hidden="true">${'<i></i>'.repeat(5)}</span>불 켜짐 미정</p></li>`).join('');
 
 /* 공포지수 다섯 장면. 창문 안의 관객 */
 const HEAD=(x,y,r=17)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0a0808"/>`,BODY2=(x,y,w,h)=>`<path d="M${x-w} ${y+h}V${y+w*.8}Q${x-w} ${y} ${x} ${y}T${x+w} ${y+w*.8}V${y+h}Z" fill="#0a0808"/>`;
@@ -72,7 +78,7 @@ function route(e){
   pk.style.opacity=0;$('#wall').hidden=!!f;$('#film').hidden=!f;document.title=f?`${f.t} | ${NAME}`:NAME;
   if(f)film(f);else{$('#film').innerHTML='';if(e&&!was)$('#cover').style.setProperty('--near',1+Math.min(4,++back)*.13)}
   if(e&&(f||!was)){scrollTo(0,f?0:pos);(f?$('#film h1'):$('#logo')).focus({preventScroll:true})}}
-$('#top').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const id=a.dataset.to;pos=0;if(location.hash.length>1){if(id)addEventListener('hashchange',()=>setTimeout(to,0,id),{once:true});location.hash=''}else id?to(id):scrollTo(0,0)};
+$('#top').onclick=$('#lines').onclick=e=>{const a=e.target.closest('a');if(!a||a.hash)return;e.preventDefault();const id=a.dataset.to;pos=0;if(location.hash.length>1){if(id)addEventListener('hashchange',()=>setTimeout(to,0,id),{once:true});location.hash=''}else id?to(id):scrollTo(0,0)};
 {const n=document.createElement('canvas');n.width=n.height=160;const c=n.getContext('2d'),d=c.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}c.putImageData(d,0,0);$('#grain').style.backgroundImage=`url(${n.toDataURL()})`}
 addEventListener('hashchange',route);pick();list();route();
 }
