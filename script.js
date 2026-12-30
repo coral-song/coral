@@ -24,10 +24,9 @@
 
   function markActiveMenu() {
     if (!navLinks.length || !sections.length) return;
-    const line = window.scrollY + 120;
     let current = "";
     sections.forEach((section) => {
-      if (section.offsetTop <= line) current = section.id;
+      if (section.getBoundingClientRect().top <= 120) current = section.id;
     });
     navLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === "#" + current);
