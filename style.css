@@ -144,7 +144,8 @@ a { color: inherit; text-decoration: none; }
 .dawn .clouds-back { bottom: calc(100% + 3vw); }
 [data-drift] { will-change: transform; }
 .night, .dawn { position: relative; isolation: isolate; }
-.night { background: linear-gradient(180deg, var(--top) 0%, #12243a 24%, #1b3553 58%,
+.night { --muted: #86b9e8; /* 작은 글자도 밤하늘에서 읽히게 밝은 파랑 */
+  background: linear-gradient(180deg, var(--top) 0%, #12243a 24%, #1b3553 58%,
     #2b4c70 82%, var(--daybreak) 100%); }
 .night::before, .night::after { content: ""; position: absolute; left: 0; right: 0;
   z-index: -1; pointer-events: none; }
@@ -160,15 +161,9 @@ a { color: inherit; text-decoration: none; }
 
 /* 새벽 : 밝은 하늘이라 글자와 선을 어두운 남색으로 바꿈 */
 .dawn { --ink: #1a2a3f; --muted: #1d5480; --line: rgba(26, 42, 63, .22);
-  background: linear-gradient(180deg, #dbe5ee 0, #dbe5ee 240px, #e9ecef 38%, #f9e6da 76%, #fdd3b6 100%);
+  background: linear-gradient(180deg, #dbe5ee 0, #dbe5ee 25%, #f3e8e2 65%, #fdd3b6 100%);
   color: var(--ink); }
-.dawn .timeline a, .footer a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.dawn .sec-label, .dawn .sec-label b { color: #2b4c70; }
-.dawn .sec-label::after { background: rgba(26, 42, 63, .5); }
-.dawn .sub::before { background: rgba(26, 42, 63, .3); }
-.dawn .sub::after { background: #c4501c; }
-/* 아이콘 글자가 밝은색이라 밤색 바탕을 깔아 줌 */
-.dawn .skills img { width: 58px; height: 58px; padding: 7px; border-radius: 12px; background: var(--top); }
+.timeline a, .footer a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* [6] 섹션 공통 ---------------------------------------------- */
 .section { position: relative; z-index: 1; max-width: var(--max);
@@ -184,13 +179,13 @@ a { color: inherit; text-decoration: none; }
 
 /* 떠 있는 열기구 */
 .float { display: none; place-items: center; pointer-events: none; }
-.float img { width: min(58%, 170px); }
+.float img { width: min(58%, 170px); filter: brightness(1.15); }
 @media (max-width: 767px) { .float-narrow { display: grid; } }
 @media (min-width: 960px) { .float-wide { display: grid; } }
-.dawn .sec-head { position: relative; min-height: clamp(190px, 26vw, 330px); }
-.dawn-sky img { position: absolute; width: clamp(84px, 14vw, 180px); filter: brightness(1.22) saturate(1.05); }
-.dawn-sky img:first-child { right: clamp(26%, 34vw - 100px, 34%); top: 0; }
-.dawn-sky img:last-child { right: 6%; top: 18%; }
+.dawn-sky { position: relative; z-index: 1; height: clamp(230px, 30vw, 440px); max-width: 1200px; margin: 0 auto; }
+.dawn-sky img { position: absolute; width: clamp(96px, 16vw, 210px); filter: brightness(1.55) saturate(1.05); }
+.dawn-sky img:first-child { left: 24%; top: 0; }
+.dawn-sky img:last-child { right: 22%; top: 16%; }
 
 /* [7] 소개 : 2단 그리드 ------------------- */
 /* 2단 그리드 : 간격과 폭은 여기서 조절 */
@@ -329,7 +324,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 
 /* ==========================================================
    [20] 작품 중심 레이아웃 (밤하늘 유지)
-   · 히어로 → 한 줄 소개 → 작품 그리드 → 프로필 순서
+   · 히어로 → 한 줄 소개 → 소개와 연락처 → 작품 그리드 순서
    · 포인트 색 : 달빛 노랑(--moon) + 기존 파랑(--muted)
    ========================================================== */
 :root { --moon: #fcfdb3; --glass: rgba(16, 29, 47, .88); --radius: 16px; }
@@ -350,7 +345,6 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 .section .sec-head h2 { margin: 12px 0 0; padding: 0; text-align: left;
   font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.01em; color: #eef3f9; }
 .section.works .sec-label { color: #d3e2f4; }
-.dawn .section .sec-head h2 { color: var(--ink); }
 
 .section.works, #about.section { max-width: 1200px; padding-top: clamp(72px, 9vw, 128px); }
 #about.section { padding-top: clamp(40px, 5vw, 72px); }
@@ -377,7 +371,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   background: rgba(252, 253, 179, .06); }
 .work-meta strong { font-size: 19px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
 
-.footer { max-width: 1200px; margin-top: clamp(96px, 10vw, 160px); }
+.footer { position: relative; z-index: 1; max-width: 1200px; margin-top: clamp(40px, 5vw, 72px); }
 
 @media (max-width: 767px) {
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
