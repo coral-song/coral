@@ -197,61 +197,69 @@
     </div>
 
     <!-- 출판편집 : 그림을 바꾸려면 detail/publishing/ 폴더의 파일을 같은 이름으로 덮어쓰세요.
-         원본과 한글판은 같은 칸을 같은 크기로 잘라야 겹칩니다. 3:2가 아니면 width, height 숫자도 바꾸세요. -->
+         sfx는 2400x1280, restore와 lettering은 1400x1280. 칸에 맞춰 가장자리가 잘리니 바뀐 글자는 가운데에 두세요. -->
     <div id="item2" class="detail-item">
       <h1>해외 만화를 한글판 책으로 만드는 일을 합니다.</h1>
       <p class="d-cmp-tag">출판편집, 작품명 자리</p>
 
-      <figure class="d-cmp-item">
-        <figcaption>
-          <h2>영어를 지운 자리에 그림을 다시 채웠어요.</h2>
-          <p class="d-cmp-tag">그림 복원</p>
-        </figcaption>
-        <div class="d-cmp">
-          <img src="detail/publishing/restore-korean.jpg" width="1800" height="1200" alt="그림 복원 한글판" draggable="false">
-          <b class="d-cmp-r">한글판</b>
-          <div class="d-cmp-before">
-            <img src="detail/publishing/restore-original.jpg" width="1800" height="1200" alt="그림 복원 원본" draggable="false">
-            <b>원본</b>
-          </div>
-          <input type="range" min="0" max="100" value="50" aria-label="그림 복원 원본과 한글판 비교">
-          <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+      <div class="d-comic">
+        <div class="d-comic-page">
+          <figure class="d-cut is-sfx">
+            <div class="d-cut-ink">
+              <div class="d-cmp">
+                <img src="detail/publishing/sfx-korean.jpg" width="2400" height="1280" alt="효과음 한글판" draggable="false">
+                <b class="d-cmp-r">한글판</b>
+                <div class="d-cmp-before">
+                  <img src="detail/publishing/sfx-original.jpg" width="2400" height="1280" alt="효과음 원본" draggable="false">
+                  <b>원본</b>
+                </div>
+                <input type="range" min="0" max="100" value="50" aria-label="효과음 원본과 한글판 비교">
+                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              </div>
+            </div>
+            <figcaption>
+              <h2>“BOOM” 자리에 “쾅!”을 그림에 어울리게 그려 넣었어요.</h2>
+              <p>효과음</p>
+            </figcaption>
+          </figure>
+          <figure class="d-cut is-restore">
+            <div class="d-cut-ink">
+              <div class="d-cmp">
+                <img src="detail/publishing/restore-korean.jpg" width="1400" height="1280" alt="그림 복원 한글판" draggable="false">
+                <b class="d-cmp-r">한글판</b>
+                <div class="d-cmp-before">
+                  <img src="detail/publishing/restore-original.jpg" width="1400" height="1280" alt="그림 복원 원본" draggable="false">
+                  <b>원본</b>
+                </div>
+                <input type="range" min="0" max="100" value="50" aria-label="그림 복원 원본과 한글판 비교">
+                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              </div>
+            </div>
+            <figcaption>
+              <h2>영어를 지운 자리에 그림을 다시 채웠어요.</h2>
+              <p>그림 복원</p>
+            </figcaption>
+          </figure>
+          <figure class="d-cut is-lettering">
+            <div class="d-cut-ink">
+              <div class="d-cmp">
+                <img src="detail/publishing/lettering-korean.jpg" width="1400" height="1280" alt="대사 배치 한글판" draggable="false">
+                <b class="d-cmp-r">한글판</b>
+                <div class="d-cmp-before">
+                  <img src="detail/publishing/lettering-original.jpg" width="1400" height="1280" alt="대사 배치 원본" draggable="false">
+                  <b>원본</b>
+                </div>
+                <input type="range" min="0" max="100" value="50" aria-label="대사 배치 원본과 한글판 비교">
+                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              </div>
+            </div>
+            <figcaption>
+              <h2>말풍선 크기에 맞춰 한글 대사를 넣었어요.</h2>
+              <p>대사 배치</p>
+            </figcaption>
+          </figure>
         </div>
-      </figure>
-
-      <figure class="d-cmp-item">
-        <figcaption>
-          <h2>“BOOM” 자리에 “쾅!”을 그림에 어울리게 그려 넣었어요.</h2>
-          <p class="d-cmp-tag">효과음</p>
-        </figcaption>
-        <div class="d-cmp">
-          <img src="detail/publishing/sfx-korean.jpg" width="1800" height="1200" alt="효과음 한글판" draggable="false">
-          <b class="d-cmp-r">한글판</b>
-          <div class="d-cmp-before">
-            <img src="detail/publishing/sfx-original.jpg" width="1800" height="1200" alt="효과음 원본" draggable="false">
-            <b>원본</b>
-          </div>
-          <input type="range" min="0" max="100" value="50" aria-label="효과음 원본과 한글판 비교">
-          <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-        </div>
-      </figure>
-
-      <figure class="d-cmp-item">
-        <figcaption>
-          <h2>말풍선 크기에 맞춰 한글 대사를 넣었어요.</h2>
-          <p class="d-cmp-tag">대사 배치</p>
-        </figcaption>
-        <div class="d-cmp">
-          <img src="detail/publishing/lettering-korean.jpg" width="1800" height="1200" alt="대사 배치 한글판" draggable="false">
-          <b class="d-cmp-r">한글판</b>
-          <div class="d-cmp-before">
-            <img src="detail/publishing/lettering-original.jpg" width="1800" height="1200" alt="대사 배치 원본" draggable="false">
-            <b>원본</b>
-          </div>
-          <input type="range" min="0" max="100" value="50" aria-label="대사 배치 원본과 한글판 비교">
-          <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-        </div>
-      </figure>
+      </div>
 
       <p class="d-cmp-tag d-cmp-credit">마블 코믹스 한글 정발판 편집, 2019 — 현재. 포토샵, 일러스트레이터, 인디자인 사용. 번역은 다른 담당자. 저작권 표기 자리</p>
     </div>

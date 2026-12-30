@@ -327,32 +327,65 @@ body.detail-page .d-row .d-text h2::before {
 }
 
 /* ==========================================================
-   [13] 원본과 한글판을 끌어서 비교하는 칸 (출판편집)
+   [13] 원본과 한글판을 끌어서 비교하는 만화 컷 (출판편집)
+   · 흰 종이 한 장(1200 x 1180) 위에 세 칸이 맞물립니다
+   · --shape : 칸 모양. 옆 칸과 기울기가 이어지니 함께 바꾸세요
    · --cut : 경계선 위치. script.js가 바꿉니다
    ========================================================== */
-body.detail-page .d-cmp-tag { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--d-sub); }
 body.detail-page #item2 { word-break: keep-all; }
-body.detail-page .d-cmp-item { margin-top: clamp(48px, 6vw, 80px); }
-body.detail-page .d-cmp-item h2 { margin-top: 0; }
-body.detail-page .d-cmp-credit { margin-top: 32px; }
-.d-cmp { --cut: 50%; position: relative; width: fit-content; max-width: 100%; margin: 18px auto 0;
-  overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-body.detail-page .d-cmp img { display: block; width: auto; max-width: 100%; max-height: 86vh;
+body.detail-page .d-cmp-tag { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--d-sub); }
+body.detail-page .d-cmp-credit { margin-top: 24px; }
+
+body.detail-page #item2 > .d-comic { max-width: 1232px; margin-top: 36px; padding: 16px; background: #fff; }
+.d-comic-page { position: relative; aspect-ratio: 1200 / 1180; }
+.d-cut { position: absolute; margin: 0; }
+.d-cut.is-sfx { --shape: polygon(0 0, 100% 0, 100% 90.3%, 0 100%); left: 0; top: 0; width: 100%; height: 52.54%; }
+.d-cut.is-restore { --shape: polygon(0 5.5%, 100% 0, 87.3% 100%, 0 100%); left: 0; top: 51.2%; width: 52.67%; height: 48.8%; }
+.d-cut.is-lettering { --shape: polygon(12.7% 4.6%, 100% 0, 100% 100%, 0 100%); left: 47.33%; top: 48.8%; width: 52.67%; height: 51.2%; }
+
+/* 검은 잉크 테두리 : 같은 모양을 두 겹으로 잘라 만듦 */
+.d-cut-ink { height: 100%; padding: 7px; background: #0b0b0b; clip-path: var(--shape); }
+.d-cmp { --cut: 50%; position: relative; height: 100%; clip-path: var(--shape);
+  cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+body.detail-page .d-cmp img { display: block; width: 100%; height: 100%; object-fit: cover;
   border: 0; border-radius: 0; pointer-events: none; }
 .d-cmp-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
-body.detail-page .d-cmp-before img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .d-cmp b { position: absolute; top: 0; left: 0; padding: 6px 13px; font-size: 16px; font-weight: 600;
-  color: var(--d-ink); background: #0a1220; }
+  color: #fff; background: #0b0b0b; }
 .d-cmp .d-cmp-r { left: auto; right: 0; }
+.is-restore .d-cmp-r { right: 1%; }
+.is-restore .d-cmp-before b { top: 5.5%; }
+.is-lettering .d-cmp-before b { left: 12.4%; top: 4%; }
 .d-cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
-.d-cmp-line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px;
-  background: #0a1220; pointer-events: none; }
-.d-cmp-line svg { position: absolute; left: 50%; bottom: 8%; width: 52px; height: 52px; margin-left: -26px; padding: 13px;
-  border-radius: 50%; background: #0a1220; fill: none; stroke: var(--d-moon); stroke-width: 2;
+.d-cmp-line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px;
+  background: #0b0b0b; pointer-events: none; }
+.d-cmp-line svg { position: absolute; left: 50%; top: 72%; width: 52px; height: 52px; margin-left: -26px; padding: 13px;
+  border-radius: 50%; background: #0b0b0b; fill: none; stroke: #fff; stroke-width: 2.5;
   stroke-linecap: round; stroke-linejoin: round; }
-.d-cmp input:focus-visible + .d-cmp-line svg { outline: 3px solid var(--d-moon); outline-offset: 3px; }
-@media (max-width: 780px) {
-  .d-cmp { width: auto; max-width: none; margin-left: -20px; margin-right: -20px; }
-  body.detail-page .d-cmp > img { width: 100%; max-height: none; }
-  .d-cmp-line svg { width: 44px; height: 44px; margin-left: -22px; padding: 11px; }
+.d-cmp input:focus-visible + .d-cmp-line svg { outline: 3px solid #fff; outline-offset: -8px; }
+
+/* 내레이션 상자 */
+.d-cut figcaption { position: absolute; left: -6px; bottom: -6px; max-width: 82%; padding: 10px 16px 11px;
+  background: #fff; border: 4px solid #0b0b0b; pointer-events: none; }
+.is-sfx figcaption { bottom: 5%; }
+body.detail-page .d-cut h2 { margin: 0; font-size: 18px; line-height: 1.4; letter-spacing: 0; color: #0b0b0b; }
+body.detail-page .d-cut p { margin: 1px 0 0; font-size: 14px; line-height: 1.4; color: #4a4a4a; }
+
+/* 좁은 화면 : 세로로 쌓고 기울기는 약하게, 손잡이는 설명 상자를 피해 위로 */
+@media (max-width: 1000px) {
+  body.detail-page #item2 > .d-comic { margin: 28px -20px 0; padding: 10px; }
+  .d-comic-page { aspect-ratio: auto; display: grid; }
+  .d-cut.is-sfx, .d-cut.is-restore, .d-cut.is-lettering { position: relative; inset: auto; width: 100%; height: auto; }
+  .d-cut.is-sfx { --shape: polygon(0 0, 100% 0, 100% 96%, 0 100%); aspect-ratio: 8 / 9; }
+  .d-cut.is-restore { --shape: polygon(0 4.5%, 100% 0, 100% 100%, 0 95.5%); aspect-ratio: 11 / 10; margin-top: -1.2%; }
+  .d-cut.is-lettering { --shape: polygon(0 0, 100% 4.5%, 100% 100%, 0 100%); aspect-ratio: 11 / 10; margin-top: -1.2%; }
+  .d-cut-ink { padding: 5px; }
+  .is-lettering .d-cmp-before b { left: 0; top: 0; }
+  .is-lettering .d-cmp-r { top: 4%; }
+  .d-cmp-line svg { width: 44px; height: 44px; margin-left: -22px; padding: 11px; top: 7%; }
+  .is-restore .d-cmp-r { right: 0; }
+  .d-cut figcaption { left: -4px; bottom: -3px; max-width: 90%; padding: 7px 11px 8px; border-width: 3px; }
+  .d-cut.is-sfx figcaption, .d-cut.is-restore figcaption { bottom: 6%; }
+  body.detail-page .d-cut h2 { font-size: 16px; }
+  body.detail-page .d-cut p { font-size: 13px; }
 }
