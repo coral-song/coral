@@ -3,9 +3,9 @@
    ------------------------------------------------------------
    [1] 색 기준값   [2] 기본   [3] 헤더   [4] 히어로
    [5] 아래 배경   [6] 섹션   [7] 소개 그리드   [8] 소제목
-   [9] 기술 아이콘 [10] 타임라인   [11] 슬라이더
-   [12] 푸터   [13] 상세 페이지   [14] 간격 편집 패널
-   [15] 반응형   [16] 모션 최소화
+   [9] 기술 아이콘 [10] 타임라인   [12] 푸터   [13] 상세 페이지
+   [15] 넓은 화면   [16] 좁은 화면   [17] 모션 최소화
+   [18] 소개 영역 간격   [20] 작품 중심 레이아웃
    ============================================================ */
 
 @font-face {
@@ -57,16 +57,6 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: 'SweetVariable';
-    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030107@font-variable-1150/variable-1150/SUITE-Variable.woff2') format('woff2');
-    font-weight: 300 900;
-    font-display: swap;
-}
-
-/* 가변: font-family: 'SweetVariable'; font-variation-settings: "wght" 300; */
-
-
 /* [1] 색과 기준값 : 여기 값만 바꾸면 전체 톤이 바뀝니다 --------- */
 :root {
   --top: #14202e;              /* 히어로 바로 아래 색 */
@@ -86,7 +76,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--low); color: var(--ink);
   font-family: 'Sweet', "LxgwLiteracy", system-ui, sans-serif;
   font-weight: 400; font-synthesis: none;}
-h1, h2, h3, h4, p, ul, strong{font-weight: 600;}
+h1, h2, h3, p, ul, strong{font-weight: 600;}
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 
@@ -163,12 +153,11 @@ a { color: inherit; text-decoration: none; }
 .intro-banner { display: block; width: 100%; max-height: 340px; object-fit: cover;
   margin-bottom: 48px; border: 1px solid var(--ink); border-radius: 12px; }
 
-/* 2단 그리드 : 간격과 폭은 위 [1] 변수로 조절 */
+/* 2단 그리드 : 간격과 폭은 여기서 조절 */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); 
-  column-gap: var(--about-gap-x); row-gap: var(--about-gap-y); 
-  max-width: var(--about-width); margin: 0 auto; align-items: start; text-align: left; }
+  column-gap: 80px; row-gap: 40px; 
+  max-width: 1400px; margin: 0 auto; align-items: start; text-align: left; }
 
-/* [8] 소제목 (연락처·학력·기술·자격증·경력) ------------------ */
 /* [8] 소제목 : 별이 지나가는 밑줄 ------------------------------ */
 .sub { position: relative; display: block; width: 100%; max-width: 300px; margin-bottom: 10px; 
   padding-bottom: 14px; font-size: 25px; font-weight: 600; color: var(--ink); border-bottom: 0;}
@@ -193,10 +182,6 @@ a { color: inherit; text-decoration: none; }
   0%        { left: -14px; opacity: 0; }
   10%, 90%  { opacity: 1; }
   100%      { left: 100%;  opacity: 0; }}
-.sub:nth-of-type(2)::after { animation-delay: -1.6s; }
-.sub:nth-of-type(3)::after { animation-delay: -3.2s; }
-.sub:nth-of-type(4)::after { animation-delay: -4.8s; }
-.sub:nth-of-type(5)::after { animation-delay: -6.4s; }
 
 /* [9] 기술 아이콘 ------------------------------------------- */
 .skills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 16px; }
@@ -210,28 +195,6 @@ a { color: inherit; text-decoration: none; }
 .timeline strong { font-size: 20px; font-weight: 400; line-height: 1.5; }
 .timeline em { display: block; font-style: normal; font-size: 13.5px;
   color: var(--muted); margin-bottom: 6px; }
-
-/* [11] 슬라이더 (이력 및 수상 / 개인작업) -------------------- */
-.slider-container { position: relative; display: flex; align-items: center; margin-top: 24px; }
-.slider-track { display: flex; gap: 24px; overflow-x: auto; scroll-behavior: smooth;
-  width: 100%; padding: 10px 0; scrollbar-width: none; }
-.slider-track::-webkit-scrollbar { display: none; }
-.slider-track.center-track { justify-content: center; }   /* 항목이 적을 때 가운데로 */
-.slider-item { flex: 0 0 210px; cursor: pointer; text-align: center; }
-.slider-item a { display: block; }
-.thumb { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
-  border: 1px solid var(--line); background: #16232f; border-radius: 8px;
-  transition: transform .3s; }
-.slider-item:hover .thumb { transform: scale(1.04); }
-.slider-item strong { display: block; margin-top: 10px; font-size: 18px; font-weight: 400; }
-.slider-item span { font-size: 15px; color: var(--muted); }
-.slider-btn { width: 40px; height: 40px; flex-shrink: 0; z-index: 10; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; font-size: 18px;
-  color: var(--ink); border: 1px solid var(--line); border-radius: 50%;
-  background: rgba(10, 18, 32, .8); transition: background .2s, border-color .2s; }
-.slider-btn:hover { background: rgba(232, 241, 247, .15); border-color: #fff; }
-.prev-btn { margin-right: 12px; }
-.next-btn { margin-left: 12px; }
 
 /* [12] 푸터 ------------------------------------------------- */
 .footer { max-width: var(--max); margin: 96px auto 0; padding: 32px var(--pad) 72px;
@@ -267,9 +230,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   .nav { gap: 2px; }
   .nav a { padding: 7px 11px; font-size: 12px; }
   .about-grid { grid-template-columns: 1fr; row-gap: 36px; max-width: 100%; }
-  .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .slider-track.center-track { justify-content: flex-start; }
-  .grid-editor { right: 12px; bottom: 12px; }}
+  .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }}
 
 /* [17] 모션 최소화 사용자 : 영상 대신 포스터 ------------------ */
 @media (prefers-reduced-motion: reduce) {
@@ -312,209 +273,19 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   margin-bottom: 0;    /* 6px → 0 */
 }
 
-/* ==========================================================
-   [19] 글자 간격 연동 변수 및 통합 편집기·간격 조절 패널 스타일
-   ========================================================== */
-
-/* 간격 조절 패널과 연동되는 글자 사이 여백 */
-.slider-item strong {
-  margin-top: var(--thumb-title-top, 12px);
-  margin-bottom: var(--thumb-text-gap, 8px);
-}
-.slider-item span {
-  display: inline-block;
-}
 .timeline strong em {
-  margin-top: var(--tl-sub-gap, 4px);
+  margin-top: 4px;
 }
 .timeline li {
   position: relative;
-  padding: var(--tl-row-gap, 6px) 0;
+  padding: 6px 0;
 }
 .about-grid article + article {
-  margin-top: var(--article-gap, 24px);
+  margin-top: 24px;
 }
 .skills li {
   position: relative;
 }
-
-/* 우측 하단 간격 조절 패널 */
-.grid-editor {
-  position: fixed;
-  bottom: 76px;
-  right: 24px;
-  z-index: 9998;
-  font-size: 13px;
-}
-
-.ge-toggle, .ed-btn {
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(191, 216, 255, .28);
-  background: rgba(10, 18, 32, .9);
-  color: #fff;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
-  transition: background .2s, border-color .2s;
-}
-.ge-toggle:hover, .ed-btn:hover { background: #162a45; border-color: #fff; }
-.ed-save { background: #1d7ac2; border-color: #1d7ac2; }
-
-.ge-panel {
-  margin-top: 8px;
-  padding: 16px;
-  width: 290px;
-  max-height: 70vh;
-  overflow-y: auto;
-  border-radius: 14px;
-  background: rgba(10, 18, 32, .95);
-  border: 1px solid rgba(191, 216, 255, .25);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
-}
-.ge-title { margin: 10px 0 8px; font-size: 13px; color: #fcfdb3; font-weight: 700; }
-.ge-title:first-child { margin-top: 0; }
-.ge-row { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
-.ge-btns { display: flex; gap: 8px; margin-top: 12px; }
-.ge-btn { flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: #14202e; color: #fff; cursor: pointer; font-size: 12px; }
-.ge-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); text-align: center; }
-
-/* 하단 편집 모드 바 */
-#admin-edit-bar {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* 상단 선택 글자 개별 간격 미니 조절바 */
-#text-space-bar {
-  position: fixed;
-  top: 84px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(10, 18, 32, .95);
-  border: 1px solid #fcfdb3;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
-  font-size: 12px;
-  color: #fff;
-  white-space: nowrap;
-}
-#text-space-bar label { display: inline-flex; align-items: center; gap: 6px; }
-#text-space-bar input[type="number"] {
-  width: 54px; padding: 4px 6px; border-radius: 6px;
-  border: 1px solid rgba(191, 216, 255, .3); background: #14202e; color: #fff; font-size: 12px;
-}
-
-/* 편집 모드 하이라이트 및 추가/삭제 버튼 */
-.ed-editable-highlight { outline: 1px dashed rgba(29, 122, 194, .75) !important; outline-offset: 2px; border-radius: 4px; }
-.ed-editable-highlight:focus { outline: 2px solid #fcfdb3 !important; background: rgba(29, 122, 194, .15); }
-.ed-img-highlight { outline: 2px dashed #fcfdb3 !important; cursor: pointer !important; }
-
-.ed-add-inline {
-  display: inline-block; margin-top: 10px; margin-right: 6px; padding: 6px 12px;
-  border-radius: 6px; border: 1px dashed var(--muted);
-  background: rgba(29, 122, 194, .15); color: #bfd8ff; font-size: 12px; cursor: pointer;
-}
-.ed-add-inline:hover { background: rgba(29, 122, 194, .3); color: #fff; }
-
-.ed-del-btn {
-  position: absolute; top: 2px; right: 2px; width: 20px; height: 20px;
-  border-radius: 50%; border: none; background: #e03131; color: #fff;
-  font-weight: 700; font-size: 12px; line-height: 1; cursor: pointer; z-index: 20;
-}
-  border-color: #fff;
-}
-
-.ed-save {
-  background: #1d7ac2;
-  border-color: #1d7ac2;
-}
-
-.ge-panel {
-  margin-top: 8px;
-  padding: 16px;
-  width: 260px;
-  border-radius: 14px;
-  background: rgba(10, 18, 32, .94);
-  border: 1px solid rgba(191, 216, 255, .25);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
-}
-
-.ge-title { margin: 0 0 12px; font-size: 14px; color: #fff; }
-.ge-row { display: grid; grid-template-columns: 72px 1fr 48px; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
-.ge-btns { display: flex; gap: 8px; margin-top: 12px; }
-.ge-btn { flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: #14202e; color: #fff; cursor: pointer; font-size: 12px; }
-.ge-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); text-align: center; }
-
-#admin-edit-bar {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* 편집 모드 활성화 시 점선 표시 */
-.ed-editable-highlight {
-  outline: 1px dashed rgba(29, 122, 194, .75) !important;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-.ed-editable-highlight:focus {
-  outline: 2px solid #fcfdb3 !important;
-  background: rgba(29, 122, 194, .15);
-}
-.ed-img-highlight {
-  outline: 2px dashed #fcfdb3 !important;
-  cursor: pointer !important;
-}
-
-/* 항목 추가 / 삭제 버튼 */
-.ed-add-inline {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px dashed var(--muted);
-  background: rgba(29, 122, 194, .15);
-  color: #bfd8ff;
-  font-size: 13px;
-  cursor: pointer;
-}
-.ed-add-inline:hover { background: rgba(29, 122, 194, .3); color: #fff; }
-
-.ed-del-btn {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: none;
-  background: #e03131;
-  color: #fff;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  z-index: 20;
-}
-.timeline li { position: relative; }
-
 
 /* ==========================================================
    [20] 작품 중심 레이아웃 (밤하늘 유지)
@@ -565,7 +336,6 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 
 /* 프로필(소개) : 배너는 작게, 내용은 그대로 */
 #about .intro-banner { max-height: 280px; border-color: rgba(191, 216, 255, .2); border-radius: var(--radius); }
-#about .about-grid { --about-gap-x: 80px; }
 
 .footer { max-width: 1200px; margin-top: clamp(96px, 10vw, 160px); }
 
