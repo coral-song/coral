@@ -1,5 +1,5 @@
 /* ============================================================
-   script.js — 사이트 동작 (헤더 스크롤, 메뉴 하이라이트, 소개 등장 효과, 원본 비교)
+   script.js — 사이트 동작 (헤더 스크롤, 메뉴 하이라이트, 등장 효과, 구름과 열기구 층 움직임, 원본 비교)
    ============================================================ */
 
 (function () {
@@ -32,30 +32,74 @@
     });
   }
 
-  const about = document.getElementById("about");
-  if (about) {
-    if (!("IntersectionObserver" in window)) {
-      about.classList.add("show");
-    } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("show");
-            io.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.15 }
-      );
-      io.observe(about);
-    }
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 글과 카드가 화면에 들어오면 하나씩 나타남 */
+  if (!calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry, n) => {
+        entry.target.style.setProperty("--n", n);
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".below .intro-head, .below .sec-head, .below .work-card, .about-grid article").forEach((el) => {
+      el.classList.add("reveal");
+      io.observe(el);
+    });
   }
+
+  /* 층마다 다른 속도로 움직여 깊이를 만듦 */
+  const hero = document.querySelector(".hero");
+  const title = document.querySelector(".hero-title");
+  const video = document.querySelector(".hero-video");
+  const layers = [...document.querySelectorAll("[data-drift]")].map((el) => ({ el, speed: el.dataset.drift, shift: 0 }));
+  let covered = false;
+
+  function drift() {
+    if (!hero) return;
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    // 구름이 하늘을 다 덮은 뒤에는 영상을 쉬게 함
+    const now = y > hero.offsetHeight + vh * 0.2;
+    if (now !== covered) {
+      covered = now;
+      hero.style.visibility = covered ? "hidden" : "";
+      if (covered) video.pause();
+      else video.play().catch(() => {});
+    }
+    if (calm) return;
+    if (!covered) {
+      title.style.translate = `0 ${-y * 0.3}px`;
+      title.style.opacity = Math.min(1, 1.6 - (y / hero.offsetHeight) * 3); // 구름 틈으로 글자 조각이 비치지 않게
+    }
+    const tops = layers.map(({ el, shift }) => el.getBoundingClientRect().bottom - shift);
+    layers.forEach((layer, i) => {
+      if (tops[i] < -vh || tops[i] > vh * 2.5) return;
+      const shift = layer.speed === "hero"
+        ? Math.min(y, vh) * 0.22
+        : Math.max(0, Math.min(vh * 0.55, tops[i] - vh * 0.45)) * layer.speed;
+      layer.shift = shift;
+      layer.el.style.translate = `0 ${shift}px`;
+    });
+  }
+
+  let queued = false;
+  function queueDrift() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; drift(); });
+  }
+  window.addEventListener("resize", queueDrift);
+  window.addEventListener("load", drift);
+  drift();
 
   window.addEventListener(
     "scroll",
     () => {
       handleHeaderScroll();
       markActiveMenu();
+      queueDrift();
     },
     { passive: true }
   );
