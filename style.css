@@ -331,30 +331,9 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 @media (min-width: 768px) { :root { --pad: clamp(40px, 5vw, 80px); } }
 
 /* 한 줄 소개 : 히어로 바로 아래 큰 문장 */
-.intro { position: relative; z-index: 1; }
-.intro-stage { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 7svh, 72px);
-  padding: clamp(88px, 13svh, 120px) var(--pad) 0; }
+.intro { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
+  padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
 .intro .intro-head { font-size: clamp(34px, 5.6vw, 120px); text-align: center; word-break: keep-all; }
-
-/* 연필이 귤 열기구를 그리는 장면. 낙서와 완성된 귤이 같은 자리에 겹침 (비율은 낙서 그림 기준) */
-.sketch { --sh: min(58svh, 130vw); position: relative; flex: none; height: var(--sh); aspect-ratio: 1340 / 2170; }
-.sketch-done { position: absolute; left: 2.985%; top: 1.52%; width: 93.73%; height: 96.82%; }
-.sketch-line { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sketch-pencil { position: absolute; left: 0; top: 0; height: calc(var(--sh) * .34); width: auto; max-width: none;
-  margin: calc(var(--sh) * -.34) 0 0 calc(var(--sh) * -.022); transform-origin: 50% 100%; will-change: transform; }
-.intro:not(.draw) :is(.sketch-line, .sketch-pencil) { display: none; }
-/* 고정해 두고 그리는 거리 : 휴대폰 한 화면, 넓은 화면 한 화면 반 */
-.intro.draw { height: 200svh; }
-.draw .intro-stage { position: sticky; top: 0; height: 100svh; box-sizing: border-box; }
-.draw .sketch-done { --edge: calc(var(--fill, 0) * 125%); mask-image: linear-gradient(to top, #000 calc(var(--edge) - 25%), transparent var(--edge));
-  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--edge) - 25%), transparent var(--edge)); }
-.sketch.up { animation: bob 7s ease-in-out infinite; transform-origin: 50% 20%; }
-@keyframes bob { 50% { transform: translateY(-2.5%) rotate(1.4deg); }}
-@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
-  .intro-stage { flex-direction: row; justify-content: center; gap: clamp(48px, 9vw, 190px); padding-top: clamp(72px, 9svh, 96px); }
-  .intro.draw { height: 250svh; }
-  .sketch { --sh: min(78svh, 60vw); }
-}
 
 .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
 .section .sec-head h2 { margin: 0; padding: 0; text-align: left;
