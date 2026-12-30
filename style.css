@@ -137,8 +137,10 @@ a { color: inherit; text-decoration: none; }
   left: 50%; margin-left: calc(var(--cloud-w) / -2); width: var(--cloud-w); max-width: none;
   bottom: calc(100% - var(--drop)); --fade: linear-gradient(#000 calc(100% - max(var(--drop), 24px)), transparent);
   mask-image: var(--fade); -webkit-mask-image: var(--fade); }
-.clouds-mid { --drop: calc(var(--cloud-w) * -.02); }
-.clouds-back { --drop: calc(var(--cloud-w) * -.085); }
+/* 새벽 앞 구름은 아래쪽이 그림 안에서 이미 흩어져 있음 */
+.dawn .clouds:not(.clouds-mid, .clouds-back) { --drop: calc(var(--cloud-w) * .2); mask-image: none; -webkit-mask-image: none; }
+.dawn .clouds-mid { --drop: calc(var(--cloud-w) * .12); }
+.dawn .clouds-back { --drop: calc(var(--cloud-w) * .055); }
 /* 밤 구름은 첫 화면에서 이름과 열기구를 가리지 않는 높이(--rise)까지만 올라옴. --h 는 그림 높이 비율 */
 .night .clouds { --h: .344; --rise: min(38svh, 34vw);
   --drop: max(var(--cloud-w) * .06, var(--cloud-w) * var(--h) - var(--rise)); }
@@ -184,14 +186,26 @@ a { color: inherit; text-decoration: none; }
 .float img { width: min(58%, 170px); filter: brightness(.85); }
 @media (max-width: 767px) { .float-narrow { display: grid; } }
 @media (min-width: 960px) { .float-wide { display: grid; } }
-.dawn-sky { position: relative; z-index: 1; height: clamp(300px, 38vw + 70px, 580px); max-width: 1200px; margin: 0 auto; }
-.dawn-sky img { position: absolute; width: clamp(96px, 16vw, 210px); }
-.dawn-sky img:first-child { left: 24%; top: 0; }
-.dawn-sky img:last-child { right: 22%; top: 16%; }
+/* 아침 언덕 : 위치는 언덕 그림의 폭(--g) 기준. 열기구 크기(--b)는 낮고 넓은 화면에서 위가 잘리지 않게 화면 높이로도 제한
+   --air 는 1이면 공중, 0이면 도착 (script.js 가 스크롤에 맞춰 바꿈) */
+.landing { --g: max(100vw, 900px); --b: min(var(--g), 172svh); --air: 0; position: relative; overflow-x: clip; height: calc(var(--g) * .5 + clamp(90px, 11vw, 200px)); }
+.landing > img { position: absolute; max-width: none; }
+.hill { width: var(--g); left: calc(50% - var(--g) / 2); bottom: 0; }
+.land-orange, .shade-orange { width: calc(var(--b) * .132); left: calc(50% - var(--g) * .134 - var(--b) * .066); }
+.land-yellow, .shade-yellow { width: calc(var(--b) * .112); left: calc(50% + var(--g) * .111 - var(--b) * .056); }
+.land-orange { bottom: calc(var(--g) * .166); transform-origin: 50% 100%; rotate: calc(var(--air) * -5deg);
+  translate: calc(var(--air) * var(--g) * -.05) calc(var(--air) * var(--g) * -.17); }
+.land-yellow { bottom: calc(var(--g) * .212); translate: calc(var(--air) * var(--g) * .03) calc(var(--air) * var(--g) * -.09); }
+/* 왼쪽에서 낮게 드는 햇빛 : 열기구 모양 그대로 오른쪽으로 길게 눕힌 그림자. 내려올수록 가까워지고 진해짐 */
+.shade { mix-blend-mode: multiply; transform-origin: 50% 100%; mask-image: var(--body); -webkit-mask-image: var(--body); }
+.shade-orange { --body: linear-gradient(transparent, #000 70%); filter: brightness(0) blur(calc(var(--g) * .0025)); opacity: calc(.42 - var(--air) * .34);
+  bottom: calc(var(--g) * .168); transform: matrix(.06, .2, -1.5, -.19, 0, 0); translate: calc(var(--air) * var(--g) * .2) calc(var(--air) * var(--g) * .025); }
+/* 떠 있는 쪽은 몸통 그림자만 떨어져 있음 */
+.shade-yellow { --body: linear-gradient(transparent, #000 45%, transparent 78%); filter: brightness(0) blur(calc(var(--g) * .005)); opacity: calc(.3 - var(--air) * .2);
+  bottom: calc(var(--g) * .158); transform: matrix(.06, .2, -1.5, -.13, 0, 0); translate: calc(var(--g) * -.025 + var(--air) * var(--g) * .1) 0; }
 
 /* 바람에 떠 있는 움직임 : 두 열기구의 속도와 박자를 다르게. 스크롤 움직임(translate)과 겹치지 않게 transform 사용 */
-.float img, .dawn-sky img { transform-origin: 50% 20%; animation: hover 7s ease-in-out infinite alternate; }
-.dawn-sky img:last-child { animation-duration: 9s; animation-delay: -4s; animation-direction: alternate-reverse; }
+.float img, .land-yellow { transform-origin: 50% 20%; animation: hover 7s ease-in-out infinite alternate; }
 @keyframes hover {
   from { transform: translateY(-5%) rotate(-1.6deg); }
   to { transform: translateY(5%) rotate(1.6deg); }}
@@ -279,7 +293,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 /* [17] 모션 최소화 사용자 : 영상 대신 포스터 ------------------ */
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
-  .float img, .dawn-sky img { animation: none; }
+  .float img, .land-yellow { animation: none; }
   html { scroll-behavior: auto; }}
 
 
@@ -351,7 +365,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 .section.works, #about.section { max-width: 1200px; padding-top: clamp(72px, 9vw, 128px); }
 #about.section { padding-top: clamp(40px, 5vw, 72px); }
 /* 새벽 구름이 올라올 자리 */
-.night { padding-bottom: max(34vw, 260px); }
+.night { padding-bottom: max(25vw, 200px); }
 
 /* 작품 그리드 : 큰 카드 */
 .work-grid { display: grid; gap: clamp(16px, 2vw, 28px); margin: 0; padding: 0;
@@ -371,7 +385,9 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 .work-tag { font-size: 13px; font-weight: 500; color: var(--moon); }
 .work-meta strong { font-size: 19px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
 
-.footer { position: relative; z-index: 1; max-width: 1200px; margin-top: clamp(40px, 5vw, 72px); }
+.landing .footer { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: 1200px; margin: 0 auto;
+  padding: 0 var(--pad) clamp(24px, 3.2vw, 52px); border: 0; color: #0f1c2e; font-size: clamp(16px, 1.4vw, 20px); text-align: left; }
+.landing .footer p { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 6px 0 0; }
 
 @media (max-width: 767px) {
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

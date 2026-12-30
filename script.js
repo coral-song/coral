@@ -54,6 +54,7 @@
   const title = document.querySelector(".hero-title");
   const video = document.querySelector(".hero-video");
   const layers = [...document.querySelectorAll("[data-drift]")].map((el) => ({ el, speed: el.dataset.drift, shift: 0 }));
+  const landing = document.querySelector(".landing");
   let covered = false;
 
   function drift() {
@@ -73,12 +74,17 @@
       title.style.translate = `0 ${-y * 0.3}px`;
       title.style.opacity = Math.min(1, 1.6 - (y / hero.offsetHeight) * 3); // 구름 틈으로 글자 조각이 비치지 않게
     }
+    if (landing) {
+      // 언덕이 다 올라올 때쯤 귤이 땅에 닿음
+      const left = (landing.getBoundingClientRect().bottom - vh * 1.05) / Math.min(landing.offsetHeight, vh);
+      landing.style.setProperty("--air", Math.max(0, Math.min(1, left)) ** 1.6);
+    }
     const tops = layers.map(({ el, shift }) => el.getBoundingClientRect().bottom - shift);
     layers.forEach((layer, i) => {
       if (tops[i] < -vh || tops[i] > vh * 2.5) return;
       const shift = layer.speed.startsWith("hero")
         ? Math.min(y, vh) * (layer.speed === "hero" ? 0.22 : 0.11)
-        : Math.max(0, Math.min(vh * 0.55, tops[i] - vh * 0.45)) * layer.speed;
+        : Math.max(0, Math.min(vh * 0.55, Math.max(window.innerWidth, 640) * 0.35, tops[i] - vh * 0.45)) * layer.speed;
       layer.shift = shift;
       layer.el.style.translate = `0 ${shift}px`;
     });
