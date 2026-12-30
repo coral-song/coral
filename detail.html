@@ -189,13 +189,49 @@
     </div>
 
     <!-- 출판편집 : 그림을 바꾸려면 detail/publishing/ 폴더의 파일을 같은 이름으로 덮어쓰세요.
-         sfx는 2400x1280, restore와 lettering은 1400x1280. 칸에 맞춰 가장자리가 잘리니 바뀐 글자는 가운데에 두세요. -->
+         restore는 2495x897, lettering은 1400x1241, sfx는 1400x1180. 칸에 맞춰 가장자리가 잘리니 바뀐 글자는 가운데에 두세요. -->
     <div id="item2" class="detail-item">
       <h1>해외 만화를 한글판 책으로 만드는 일을 합니다.</h1>
-      <p class="d-cmp-tag">출판편집, 작품명 자리</p>
+      <p class="d-cmp-tag">출판편집, 마블 코믹스 한글판</p>
 
       <div class="d-comic">
         <div class="d-comic-page">
+          <figure class="d-cut is-restore">
+            <div class="d-cut-ink">
+              <div class="d-cmp">
+                <img src="detail/publishing/restore-korean.jpg" width="2495" height="897" loading="lazy" alt="데어데블 한글판. 뒷모습 위에 겹친 글자가 ‘검은색 추리닝’, ‘빨간 부츠’, ‘지금 추적 중이다’로 바뀐 칸" draggable="false">
+                <b class="d-cmp-r">한글판</b>
+                <div class="d-cmp-before">
+                  <img src="detail/publishing/restore-original.jpg" width="2495" height="897" loading="lazy" alt="데어데블 원본. 뒷모습 위에 ‘BLACK SWEATPANTS’, ‘RED BOOTS’, ‘I’M IN PURSUIT’이 겹친 칸" draggable="false">
+                  <b>원본</b>
+                </div>
+                <input type="range" min="0" max="100" value="50" aria-label="그림 복원 원본과 한글판 비교">
+                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              </div>
+            </div>
+            <figcaption>
+              <h2>영어를 지운 자리에 그림을 다시 채웠어요.</h2>
+              <p>그림 복원, 데어데블</p>
+            </figcaption>
+          </figure>
+          <figure class="d-cut is-lettering">
+            <div class="d-cut-ink">
+              <div class="d-cmp">
+                <img src="detail/publishing/lettering-korean.jpg" width="1400" height="1241" loading="lazy" alt="어벤저스 한글판. 방패를 든 캡틴 아메리카의 말풍선이 한글인 칸" draggable="false">
+                <b class="d-cmp-r">한글판</b>
+                <div class="d-cmp-before">
+                  <img src="detail/publishing/lettering-original.jpg" width="1400" height="1241" loading="lazy" alt="어벤저스 원본. 방패를 든 캡틴 아메리카의 말풍선이 영어인 칸" draggable="false">
+                  <b>원본</b>
+                </div>
+                <input type="range" min="0" max="100" value="50" aria-label="대사 배치 원본과 한글판 비교">
+                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              </div>
+            </div>
+            <figcaption>
+              <h2>말풍선 크기에 맞춰 한글 대사를 넣었어요.</h2>
+              <p>대사 배치, 어벤저스 임파서블 시티</p>
+            </figcaption>
+          </figure>
           <figure class="d-cut is-sfx">
             <div class="d-cut-ink">
               <div class="d-cmp">
@@ -212,42 +248,6 @@
             <figcaption>
               <h2>“BOOM” 자리에 “쾅!”을 그림에 어울리게 그려 넣었어요.</h2>
               <p>효과음</p>
-            </figcaption>
-          </figure>
-          <figure class="d-cut is-restore">
-            <div class="d-cut-ink">
-              <div class="d-cmp">
-                <img src="detail/publishing/restore-korean.jpg" width="1400" height="1280" alt="그림 복원 한글판" draggable="false">
-                <b class="d-cmp-r">한글판</b>
-                <div class="d-cmp-before">
-                  <img src="detail/publishing/restore-original.jpg" width="1400" height="1280" alt="그림 복원 원본" draggable="false">
-                  <b>원본</b>
-                </div>
-                <input type="range" min="0" max="100" value="50" aria-label="그림 복원 원본과 한글판 비교">
-                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-              </div>
-            </div>
-            <figcaption>
-              <h2>영어를 지운 자리에 그림을 다시 채웠어요.</h2>
-              <p>그림 복원</p>
-            </figcaption>
-          </figure>
-          <figure class="d-cut is-lettering">
-            <div class="d-cut-ink">
-              <div class="d-cmp">
-                <img src="detail/publishing/lettering-korean.jpg" width="1400" height="1280" alt="대사 배치 한글판" draggable="false">
-                <b class="d-cmp-r">한글판</b>
-                <div class="d-cmp-before">
-                  <img src="detail/publishing/lettering-original.jpg" width="1400" height="1280" alt="대사 배치 원본" draggable="false">
-                  <b>원본</b>
-                </div>
-                <input type="range" min="0" max="100" value="50" aria-label="대사 배치 원본과 한글판 비교">
-                <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-              </div>
-            </div>
-            <figcaption>
-              <h2>말풍선 크기에 맞춰 한글 대사를 넣었어요.</h2>
-              <p>대사 배치</p>
             </figcaption>
           </figure>
         </div>
@@ -297,53 +297,53 @@
         </ul>
       </section>
 
-      <p class="d-cmp-tag d-cmp-credit">마블 코믹스 한글 정발판 편집, 2019 — 현재. 포토샵, 일러스트레이터, 인디자인 사용. 번역은 다른 담당자. 저작권 표기 자리</p>
+      <p class="d-cmp-tag d-cmp-credit">마블 코믹스 한글 정발판 편집, 2019 — 현재. 포토샵, 일러스트레이터, 인디자인 사용. 번역은 다른 담당자. © MARVEL</p>
     </div>
 
-    <!-- 웹툰제작 : 회색 칸은 그림이 들어갈 자리입니다.
+    <!-- 웹툰제작 : 그림은 detail/webtoon/ 폴더에 있습니다. cut-1부터 이어 붙이면 웹툰 한 줄이 됩니다.
          data-at은 단행본 한 페이지 안에서 그 칸의 위치(왼쪽 위 너비 높이, %)입니다. 웹툰 칸이 화면 가운데 오면 그 자리만 또렷해집니다. -->
     <div id="item3" class="detail-item">
       <h1>만화책을 웹툰으로 다시 편집하는 일을 합니다.</h1>
-      <p class="d-cmp-tag">웹툰제작, 작품명 자리</p>
+      <p class="d-cmp-tag">웹툰제작, 슈피리어 스파이더맨</p>
 
       <div class="d-toon">
         <figure class="d-toon-book">
           <figcaption>단행본 한 페이지</figcaption>
           <div class="d-toon-page">
-            <div class="is-city" style="left:0;top:0;width:100%;height:27%">도시 전경</div>
-            <div class="is-talk" style="left:0;top:29%;width:57%;height:31%"><i>대사</i>대화</div>
-            <div class="is-face" style="left:60%;top:29%;width:40%;height:31%">놀란 얼굴</div>
-            <div class="is-fist" style="left:0;top:62%;width:34%;height:38%">주먹</div>
-            <div class="is-boom" style="left:37%;top:62%;width:63%;height:38%"><strong>쾅!</strong>충돌 장면</div>
+            <img src="detail/webtoon/book.jpg" width="1200" height="1847" loading="lazy" alt="슈피리어 스파이더맨 단행본 한 페이지. 큰 충돌 장면 아래에 작은 칸 네 개가 두 줄로 놓여 있음">
             <span class="d-toon-spot" aria-hidden="true"></span>
           </div>
         </figure>
 
         <div class="d-toon-strip">
           <p class="d-toon-label">웹툰</p>
-          <figure class="is-city" data-at="0 0 100 27" style="aspect-ratio:4/5">
-            <div>도시 전경</div>
+          <figure data-at="0 0 100 59.8">
+            <img src="detail/webtoon/cut-1.jpg" width="960" height="1472" loading="lazy" alt="비행선이 부서지는 큰 장면. 효과음은 콰아아앙">
             <figcaption>
-              <h2>가로로 넓은 칸을 세로 화면에 맞게 다시 잡았어요.</h2>
+              <h2>큰 장면을 화면 폭에 맞게 다시 잡았어요.</h2>
               <p>화면 구성</p>
             </figcaption>
           </figure>
-          <figure class="is-talk" data-at="0 29 57 31" style="aspect-ratio:1/1"><div><i>대사</i>대화</div></figure>
-          <figure class="is-face" data-at="60 29 40 31" style="aspect-ratio:1/1">
-            <div>놀란 얼굴</div>
+          <figure data-at="3.6 59.8 45.7 18.6">
+            <img src="detail/webtoon/cut-2.jpg" width="960" height="1331" loading="lazy" alt="건물 사이에서 내려다보는 스파이더맨">
+          </figure>
+          <figure data-at="50.5 59.8 45.8 18.6">
+            <img src="detail/webtoon/cut-3.jpg" width="960" height="1331" loading="lazy" alt="하늘을 나는 파란 자동차와 스파이더맨">
             <figcaption>
               <h2>나란히 있던 칸을 읽는 순서대로 세로로 놓았어요.</h2>
               <p>칸 순서</p>
             </figcaption>
           </figure>
-          <figure class="is-fist" data-at="0 62 34 38" style="aspect-ratio:1/1">
-            <div>주먹</div>
+          <figure data-at="3.4 79 45.6 18.8">
+            <img src="detail/webtoon/cut-4.jpg" width="960" height="1440" loading="lazy" alt="어두운 하늘에서 자동차로 뛰어드는 스파이더맨의 그림자">
             <figcaption>
               <h2>작은 칸도 화면 폭에 꽉 차게 키웠어요.</h2>
               <p>칸 크기</p>
             </figcaption>
           </figure>
-          <figure class="is-boom" data-at="37 62 63 38" style="aspect-ratio:3/4"><div><strong>쾅!</strong>충돌 장면</div></figure>
+          <figure data-at="50.3 79 45.9 18.8">
+            <img src="detail/webtoon/cut-5.jpg" width="960" height="1446" loading="lazy" alt="마주 보는 남자와 스파이더맨">
+          </figure>
         </div>
       </div>
 
@@ -356,7 +356,7 @@
         </ul>
       </section>
 
-      <p class="d-cmp-tag d-cmp-credit">마블 만화책 웹툰 재편집, 2021 — 현재. 저작권 표기 자리</p>
+      <p class="d-cmp-tag d-cmp-credit">마블 만화책 웹툰 재편집, 2021 — 현재. © MARVEL</p>
     </div>
 
     <!-- 브랜딩 작업: 완성 전까지 숨김. 다시 켜려면 이 줄과 아래 닫는 표시를 지우세요 (index.html, detail.html 두 곳)
