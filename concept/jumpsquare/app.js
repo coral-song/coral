@@ -36,7 +36,7 @@ const SCENE=[
 let cur=1;
 $('#wins').innerHTML=GRADES.map((g,i)=>`<button data-g="${i}"><svg viewBox="0 0 200 200" aria-hidden="true">${SCENE[i]}</svg><b>${g.n}</b></button>`).join('');
 document.querySelectorAll('#wins button').forEach((b,i)=>b.setAttribute('aria-label',GRADES[i].n+', '+GRADES[i].s));
-function pick(){const g=GRADES[cur];document.querySelectorAll('#wins button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+function pick(){const g=GRADES[cur];$('#scale').style.setProperty('--lit',[1,.62,.34,.14,0][cur]);document.querySelectorAll('#wins button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
   $('#pick').innerHTML=`<div><h3>${g.n}</h3><p>${g.s} 볼 수 있는 분에게 권하는 ${g.f.length}편입니다.</p></div><ul>${g.f.map(by).map(f=>`<li><a href="#${f.id}">${roomOf(f)}<b>${f.t}</b><span>${ott(f)}</span></a></li>`).join('')}</ul>`}
 $('#wins').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.g;pick()}};
 
