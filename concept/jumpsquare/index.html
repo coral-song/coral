@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점프스퀘어</title>
+<meta name="claude:search" content="공포영화만 소개하고 한국의 어느 OTT에 있는지 알려 주는 영화 안내 사이트 콘셉트 디자인. 하얀 타일 벽에서 무서운 영화일수록 네모가 높이 튀어나오고, 종류와 무서운 정도, OTT로 고를 수 있다. 여덟 편은 화면마다 디자인과 조작이 다르다. 키노라이츠나 레터박스 같은 영화 탐색 서비스의 공포 전용판.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Do+Hyeon&family=East+Sea+Dokdo&family=Gothic+A1:wght@500;700;800&family=Gowun+Batang:wght@700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="wall">
+  <h1 class="logo" id="logo" tabindex="-1"></h1>
+  <div class="pick">
+    <div role="group" aria-labelledby="g1"><h2 id="g1">어떤 공포</h2><div id="fk"></div></div>
+    <div role="group" aria-labelledby="g2"><h2 id="g2">어느 정도까지</h2><div id="fl"></div></div>
+    <div role="group" aria-labelledby="g3"><h2 id="g3">어디서 볼까</h2><div id="fo"></div></div>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div>
+<article id="film" hidden></article>
+</main>
+<footer><span>포트폴리오용 콘셉트 디자인입니다. 무서운 정도는 만든 사람이 매긴 값이에요.</span><span>OTT 정보는 JustWatch 한국 페이지 기준이고, 영화마다 확인한 날짜를 적었습니다.</span><span>그림은 모두 새로 그렸습니다. 디자인 송산호</span></footer>
+<script src="films.js"></script>
+<script src="stages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
