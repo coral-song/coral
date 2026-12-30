@@ -113,81 +113,6 @@
       <a class="back" href="index.html#work">← 메인으로 돌아가기</a>
     </div>
 
-    <div id="item1" class="detail-item">
-      <h1>2026 · AI 생태 이야기 영상 공모전</h1>
-
-      <ul class="d-tags">
-        <li>국립생태원 대상</li>
-        <li>9:16 세로</li>
-        <li>1인 제작</li>
-      </ul>
-
-      <p class="d-actions">
-        <a class="yt-btn" href="https://www.youtube.com/shorts/c4yfzRvDUHg" target="_blank" rel="noopener">▶ 완성 영상 보기</a>
-      </p>
-
-      <section class="d-fig">
-        <p class="d-word" aria-hidden="true">CLAY</p>
-
-        <div class="d-row">
-          <div class="d-panel">
-            <div class="d-media is-tinted">
-              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/01917b52-149d-46ee-81e9-b58d56c66b99.webp" width="1400" height="788" loading="lazy" decoding="async" alt="국립생태원 AI 생태 이야기 영상 공모전 포스터">
-            </div>
-          </div>
-          <div class="d-text">
-            <h2>개요</h2>
-            <p class="d-lead">환경보호라는 익숙한 주제를 클레이 애니메이션과 미술작품 같은 화면으로 다시 짜서,
-              국립생태원 공모전에서 대상을 받은 세로 영상입니다.</p>
-            <ul class="d-spec">
-              <li><span>역할</span><strong>기획 · 이미지 생성 · 영상 생성 · 편집 (1인)</strong></li>
-              <li><span>규격</span><strong>9:16 세로, 원본 캐릭터 응용</strong></li>
-              <li><span>도구</span><strong>Google Flow, Premiere Pro</strong></li>
-              <li><span>결과</span><strong>국립생태원 AI 생태 이야기 영상 공모전 대상</strong></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="d-row is-flip">
-          <div class="d-panel">
-            <div class="d-media is-tinted">
-              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/00bb1a4f-76a4-4731-99f8-1200a7317dc6.webp" width="1400" height="788" loading="lazy" decoding="async" alt="클레이 애니메이션 스타일 장면">
-            </div>
-          </div>
-          <div class="d-text">
-            <h2>접근</h2>
-            <p>환경보호는 이미 많이 다뤄진 주제라, 같은 이야기를 반복하기보다 보는 방식을 바꾸는 쪽을 택했습니다.
-              어릴 때 즐겨 본 클레이 애니메이션의 질감과, 한 장면이 그림처럼 읽히는 미술작품의 구도를 겹쳤습니다.</p>
-            <p>메시지를 설명으로 붙이는 대신 장면 자체가 그림처럼 남게 하는 것이 목표였습니다.</p>
-          </div>
-        </div>
-
-        <div class="d-row">
-          <div class="d-panel">
-            <div class="d-media is-tinted">
-              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J4gjsbIKxI0K3m3dt8fyhrW8C3/0a682001-de25-4e32-a46a-e96f2137a089.webp" width="1400" height="788" loading="lazy" decoding="async" alt="영상 제작 과정 화면">
-            </div>
-          </div>
-          <div class="d-text">
-            <h2>제작</h2>
-            <p>주제를 장면 단위로 쪼개 컷마다 그림을 잡고, Google Flow로 클레이 질감의 이미지와 영상 클립을
-              만들었습니다. 마지막으로 Premiere Pro에서 컷 길이와 리듬을 정리했습니다.</p>
-            <ul class="d-spec">
-              <li><span>요구사항</span><strong>원본 캐릭터 응용, 9:16 세로</strong></li>
-              <li><span>아트 스타일</span><strong>클레이 애니메이션, 미술작품 구도</strong></li>
-              <li><span>사용 AI</span><strong>Google Flow</strong></li>
-              <li><span>편집</span><strong>Premiere Pro</strong></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <h2>결과</h2>
-      <p>국립생태원 AI 생태 이야기 영상 공모전에서 대상을 받았습니다. 기획부터 이미지·영상 생성, 편집까지
-        혼자 맡아 끝까지 마무리한 작품입니다.</p>
-      <p>같은 방식으로 만든 두 번째 작품이 <a class="d-inline-link" href="detail.html?id=5">해양안전 인형극</a>입니다.</p>
-    </div>
-
     <!-- 출판편집 : 그림을 바꾸려면 detail/publishing/ 폴더의 파일을 같은 이름으로 덮어쓰세요.
          sfx는 2400x1280, restore와 lettering은 1400x1280. 칸에 맞춰 가장자리가 잘리니 바뀐 글자는 가운데에 두세요. -->
     <div id="item2" class="detail-item">
@@ -509,9 +434,10 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || "1";
+    if (id === "1") window.location.replace("contest/clay-museum/index.html"); // 생태이야기는 따로 만든 페이지로
     const target = document.getElementById("item" + id);
     if (target) target.style.display = "block";
-    else window.location.replace("index.html#work"); // 숨긴 작업이나 없는 번호는 메인으로
+    else if (id !== "1") window.location.replace("index.html#work"); // 숨긴 작업이나 없는 번호는 메인으로
   </script>
 
   <script src="script.js"></script>
