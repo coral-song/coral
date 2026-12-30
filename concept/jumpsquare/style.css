@@ -149,3 +149,5 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:0;backg
   .face b{padding:0 7px 7px}.roll .s{aspect-ratio:1/1.35}.where li{width:100px;height:100px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important}}
+/* 왼쪽의 더 높은 네모가 덮는 폭만큼 제목을 안으로 민다 */
+.grid .on:not(.big) .face b{padding-left:calc(var(--h) + 5px)}
