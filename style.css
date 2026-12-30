@@ -137,9 +137,9 @@ a { color: inherit; text-decoration: none; }
   left: 50%; margin-left: calc(var(--cloud-w) / -2); width: var(--cloud-w); max-width: none;
   bottom: calc(100% - var(--drop)); --fade: linear-gradient(#000 calc(100% - max(var(--drop), 24px)), transparent);
   mask-image: var(--fade); -webkit-mask-image: var(--fade); }
-/* 새벽 앞 구름은 아래쪽이 그림 안에서 이미 흩어져 있음 */
-.dawn .clouds:not(.clouds-mid, .clouds-back) { --drop: calc(var(--cloud-w) * .2); mask-image: none; -webkit-mask-image: none; }
-.dawn .clouds-mid { --drop: calc(var(--cloud-w) * .12); }
+/* 새벽 앞 구름은 아랫면까지 모양이 온전해서 흐리게 지우지 않음 */
+.dawn .clouds:not(.clouds-mid, .clouds-back) { --drop: calc(var(--cloud-w) * .393); mask-image: none; -webkit-mask-image: none; }
+.dawn .clouds-mid { --drop: calc(var(--cloud-w) * .12); --fade: linear-gradient(#000 calc(100% - var(--cloud-w) * .05), transparent); }
 .dawn .clouds-back { --drop: calc(var(--cloud-w) * .055); }
 /* 밤 구름은 첫 화면에서 이름과 열기구를 가리지 않는 높이(--rise)까지만 올라옴. --h 는 그림 높이 비율 */
 .night .clouds { --h: .344; --rise: min(38svh, 34vw);
@@ -165,7 +165,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 새벽 : 밝은 하늘이라 글자와 선을 어두운 남색으로 바꿈 */
 .dawn { --ink: #1a2a3f; --muted: #1d5480; --line: rgba(26, 42, 63, .22);
-  background: linear-gradient(180deg, #dbe5ee 0, #dbe5ee 25%, #f3e8e2 65%, #fdd3b6 100%);
+  background: linear-gradient(180deg, #f4dccf 0, #efe0da 18%, #dfe6ec 42%, #f3e8e2 68%, #fdd3b6 100%);
   color: var(--ink); }
 .timeline a, .footer a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
@@ -188,9 +188,11 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 960px) { .float-wide { display: grid; } }
 /* 아침 언덕 : 위치는 언덕 그림의 폭(--g) 기준. 열기구 크기(--b)는 낮고 넓은 화면에서 위가 잘리지 않게 화면 높이로도 제한
    --air 는 1이면 공중, 0이면 도착 (script.js 가 스크롤에 맞춰 바꿈) */
-.landing { --g: max(100vw, 900px); --b: min(var(--g), 172svh); --air: 0; position: relative; overflow-x: clip; height: calc(var(--g) * .5 + clamp(90px, 11vw, 200px)); }
+.landing { --g: max(100vw, 900px); --b: min(var(--g), 172svh); --air: 0; position: relative; overflow-x: clip; height: calc(var(--g) * .43 + max(100vw, 640px) * .3 + clamp(90px, 11vw, 200px)); }
 .landing > img { position: absolute; max-width: none; }
 .hill { width: var(--g); left: calc(50% - var(--g) / 2); bottom: 0; }
+.puff { width: calc(var(--b) * .19); left: calc(50% - var(--g) * .43); bottom: calc(var(--g) * .37); }
+.puff-small { width: calc(var(--b) * .115); left: calc(50% + var(--g) * .29); bottom: calc(var(--g) * .33); }
 .land-orange, .shade-orange { width: calc(var(--b) * .132); left: calc(50% - var(--g) * .134 - var(--b) * .066); }
 .land-yellow, .shade-yellow { width: calc(var(--b) * .112); left: calc(50% + var(--g) * .111 - var(--b) * .056); }
 .land-orange { bottom: calc(var(--g) * .166); transform-origin: 50% 100%; rotate: calc(var(--air) * -5deg);
