@@ -125,10 +125,8 @@ a { color: inherit; text-decoration: none; }
 .hero-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero-title { position: absolute; left: 52.4%; top: 44%; transform: translate(-50%, -50%);
   text-align: center; white-space: nowrap; }
-.hero-title h1 { margin: 0; font-size: calc(var(--w) * .082); font-weight: 800; line-height: 1.1;
-  letter-spacing: -.02em; color: #eef3f9; }
-.hero-title p { margin: .5em 0 0; font-size: calc(var(--w) * .0235); font-weight: 500; line-height: 1.3;
-  color: #d3e2f4; }
+.hero-title h1, .intro .intro-head { margin: 0; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; color: #eef3f9; }
+.hero-title h1 { font-size: calc(var(--w) * .056); }
 
 /* [5] 히어로 아래 : 밤(.night)에서 새벽(.dawn)으로 ----------- */
 .below { position: relative; z-index: 1; overflow-x: clip; }
@@ -140,12 +138,12 @@ a { color: inherit; text-decoration: none; }
   bottom: calc(100% - var(--drop)); --fade: linear-gradient(#000 calc(100% - max(var(--drop), 24px)), transparent);
   mask-image: var(--fade); -webkit-mask-image: var(--fade); }
 .clouds-mid { --drop: calc(var(--cloud-w) * -.02); }
-.clouds-back { --drop: calc(var(--cloud-w) * -.13); }
+.clouds-back { --drop: calc(var(--cloud-w) * -.085); }
 /* 밤 구름은 첫 화면에서 이름과 열기구를 가리지 않는 높이(--rise)까지만 올라옴. --h 는 그림 높이 비율 */
-.night .clouds { --h: .345; --rise: min(38svh, 34vw);
+.night .clouds { --h: .344; --rise: min(38svh, 34vw);
   --drop: max(var(--cloud-w) * .06, var(--cloud-w) * var(--h) - var(--rise)); }
-.night .clouds-mid { --h: .2775; --rise: min(35svh, 31vw); --drop: calc(var(--cloud-w) * var(--h) - var(--rise)); }
-.night .clouds-back { --h: .154; --rise: min(31svh, 27vw); --drop: calc(var(--cloud-w) * var(--h) - var(--rise)); }
+.night .clouds-mid { --h: .277; --rise: min(35svh, 31vw); --drop: calc(var(--cloud-w) * var(--h) - var(--rise)); }
+.night .clouds-back { --h: .2155; --rise: min(31svh, 27vw); --drop: calc(var(--cloud-w) * var(--h) - var(--rise)); }
 [data-drift] { will-change: transform; }
 .night, .dawn { position: relative; isolation: isolate; }
 .night { --muted: #86b9e8; /* 작은 글자도 밤하늘에서 읽히게 밝은 파랑 */
@@ -344,9 +342,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 /* 한 줄 소개 : 히어로 바로 아래 큰 문장 */
 .intro { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
   padding: clamp(56px, 8vw, 120px) var(--pad) 0; }
-.intro .intro-head { margin: 0; font-size: clamp(28px, 3.6vw, 52px);
-  font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: #eef3f9;
-  word-break: keep-all; max-width: 18em; }
+.intro .intro-head { font-size: clamp(34px, 5.6vw, 120px); text-align: center; word-break: keep-all; }
 
 .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
 .section .sec-head h2 { margin: 0; padding: 0; text-align: left;

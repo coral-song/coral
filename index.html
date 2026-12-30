@@ -30,8 +30,8 @@
         <source src="./heromain/hero-loop.mp4" type="video/mp4">
       </video>
       <div class="hero-title">
-        <h1>송산호</h1>
-        <p>편집 디자인 / AI 영상</p>
+        <!-- 첫 화면과 구름 아래(#line-2)가 한 문장. 화면 낭독기는 여기서 이어서 읽음 -->
+        <h1 aria-labelledby="line-1 line-2"><span id="line-1">떠오르는 <br>생각을</span></h1>
       </div>
     </div>
   </section>
@@ -45,7 +45,7 @@
     <img class="clouds" src="./heromain/cloud-night.webp" alt="" aria-hidden="true">
 
     <section class="intro">
-      <h2 class="intro-head">화려한 시안보다 현장에서 계속 쓰이는 결과물을 목표로 합니다.</h2>
+      <p class="intro-head" id="line-2" aria-hidden="true">눈에 보이는 결과물로.</p>
     </section>
 
     <section class="section" id="about">
