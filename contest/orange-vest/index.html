@@ -77,6 +77,16 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
 .row ol li{color:#bcd6e8;transition:color .15s}
 .row ol .now{color:var(--yellow)}
 
+/* 공모전 소개 */
+.notice{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:center;padding:clamp(48px,6vw,88px) var(--pad) clamp(24px,3vw,40px)}
+.notice img{width:100%;height:auto;border-radius:6px;box-shadow:0 24px 44px -18px rgba(0,12,30,.7)}
+.notice h2{font-size:clamp(32px,4.2vw,64px)}
+.notice dl{display:grid;grid-template-columns:max-content 1fr;gap:12px clamp(20px,2.4vw,36px);margin:clamp(24px,3vw,40px) 0;font-size:20px}
+.notice dt{color:#bcd6e8}
+.notice dd{margin:0;font-weight:700}
+.notice a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;transition:background .2s}
+.notice a:hover{background:#fff}
+
 /* 손인형 */
 .cast{padding:clamp(56px,7vw,104px) 0 clamp(48px,6vw,88px);background:var(--cream);color:var(--ink)}
 .cast h2{padding-inline:var(--pad);font-size:clamp(32px,4.2vw,64px)}
@@ -96,6 +106,10 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
  .tv{position:relative;right:auto;bottom:auto;--k:76px;width:min(88vw,400px);margin:20px auto 0;padding-bottom:26px}
  .duo{left:-14vw}
  .near .wave{left:-14vw}
+ .notice{grid-template-columns:1fr;padding-top:32px}
+ .notice img{max-width:340px;margin-inline:auto}
+ .notice h2 br{display:none}
+ .notice dl{font-size:18px}
  .stages>p{font-size:18px}
  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
  .row>li{flex:0 0 78vw;scroll-snap-align:center}
@@ -126,6 +140,21 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
 </header>
 
 <main>
+<section class="notice">
+  <img src="m/poster.webp" width="600" height="827" loading="lazy" alt="2026 해양안전 콘텐츠 공모전 공고 포스터">
+  <div>
+    <h2>해양안전 콘텐츠 공모전에 <br>낸 영상이에요.</h2>
+    <dl>
+      <dt>부문</dt><dd>AI 콘텐츠 숏폼 영상</dd>
+      <dt>주제</dt><dd>구명조끼 착용 생활화</dd>
+      <dt>규격</dt><dd>90초 이내, 세로 9:16</dd>
+      <dt>접수</dt><dd>2026년 8월 24일부터 10월 22일까지</dd>
+      <dt>주최</dt><dd>해양수산부, 해양경찰청, 해양안전실천본부</dd>
+      <dt>주관</dt><dd>한국해양교통안전공단</dd>
+    </dl>
+    <a href="https://www.xn--ob0bv3xdjilia71ica881v.com/bbs/board.php?bo_table=notice&amp;wr_id=37" target="_blank" rel="noopener">공고 원문 보기</a>
+  </div>
+</section>
 <section class="stages">
   <h2>버클 잠기는 소리 <em>‘딸깍’</em>을 <br>후렴으로 만들었어요.</h2>
   <p>따라 부르다 보면 구명조끼 입는 순서가 떠올라요.</p>
@@ -141,7 +170,6 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
   <div class="end">
     <p>1분 14초, 세로 9:16</p>
     <p>Suno, Higgsfield, Premiere Pro, After Effects</p>
-    <p>2026 해양안전 콘텐츠 공모전 출품작</p>
     <a href="../../index.html#personal">다른 작업 보기</a>
   </div>
 </section>
