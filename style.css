@@ -299,6 +299,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   .logo { top: 16px; left: 16px; font-size: 12px; }
   .nav { gap: 2px; }
   .nav a { padding: 7px 11px; font-size: 12px; }
+  body:not(.detail-page) .nav a { font-size: 13.5px; }
   .about-grid { grid-template-columns: 1fr; row-gap: 36px; max-width: 100%; }
   .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }}
 
@@ -401,3 +402,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   .work-meta strong { font-size: 17px; }
 }
 .nav a { white-space: nowrap; }
+
+/* 고운밤은 가늘어서 메인의 메뉴와 하늘색 작은 글자를 더 밝게 */
+body:not(.detail-page) .nav a { color: #f3f8fc; }
+body:not(.detail-page) .night { --muted: #b4d8fa; }
