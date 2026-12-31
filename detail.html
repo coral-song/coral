@@ -425,6 +425,81 @@
       </section>
     </div>
 
+    <!-- 축제홍보 : 그림은 detail/festival/ 폴더에 있습니다. 회색 상자와 "자리"라고 적힌 글은 아직 비어 있는 곳입니다.
+         리플렛 그림의 아치 창은 투명해야 접었을 때 안쪽 별이 비칩니다 (webp로 저장). -->
+    <div id="item6" class="detail-item">
+      <h1>별자리 산책제</h1>
+      <p class="d-cmp-tag">축제홍보, 포스터와 3단 리플렛</p>
+
+      <section class="d-poster">
+        <img src="detail/festival/poster.webp" width="842" height="1191" alt="별자리 산책제 포스터. 밤하늘에서 위아래로 뻗은 두 손 사이에 물고기자리와 종이 물고기 두 마리가 떠 있음">
+        <div>
+          <div>
+            <h2>두 손 사이에 물고기자리를 띄웠어요.</h2>
+            <p class="d-empty">포스터 설명 자리. 왜 두 손과 물고기인지 한두 문장</p>
+          </div>
+          <figure>
+            <div class="d-cmp">
+              <img src="detail/festival/poster.webp" width="842" height="1191" loading="lazy" alt="완성한 포스터" draggable="false">
+              <b class="d-cmp-r">포스터</b>
+              <div class="d-cmp-before">
+                <img src="detail/festival/poster-hands.webp" width="842" height="1191" loading="lazy" alt="포스터에 쓴 두 손 사진" draggable="false">
+                <b>손 사진</b>
+              </div>
+              <input type="range" min="0" max="100" value="50" aria-label="손 사진과 완성한 포스터 비교">
+              <span class="d-cmp-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="d-leaflet" data-view="closed">
+        <h2>표지의 창으로 안쪽 별이 보이는 리플렛이에요.</h2>
+        <div class="d-leaf-views" role="group" aria-label="리플렛 보기">
+          <button type="button" data-view="closed" aria-pressed="true">접은 모습</button>
+          <button type="button" data-view="inside" aria-pressed="false">안쪽</button>
+          <button type="button" data-view="outside" aria-pressed="false">바깥쪽</button>
+        </div>
+        <div class="d-leaf-stage" role="img" aria-label="별자리 산책제 3단 리플렛. 접으면 표지의 아치 창으로 별 캐릭터가 보이고, 펼치면 축제 소개, 별자리 지도, 행사 소개가 나옴">
+          <div class="d-leaf">
+            <div class="d-leaf-panel is-left"><i></i><i></i></div>
+            <div class="d-leaf-panel is-mid"><i></i><i></i></div>
+            <div class="d-leaf-panel is-right"><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="d-leaf-links">크게 보기: <a href="detail/festival/leaflet-inside.webp" target="_blank" rel="noopener">안쪽</a><a href="detail/festival/leaflet-outside.webp" target="_blank" rel="noopener">바깥쪽</a></p>
+      </section>
+
+      <section class="d-stars">
+        <h2>별 캐릭터가 축제 안내를 맡았어요.</h2>
+        <p class="d-empty">캐릭터 이름과 한 줄 소개 자리</p>
+        <ul>
+          <li><img src="detail/festival/star-hello.webp" width="563" height="622" loading="lazy" decoding="async" alt="손을 흔드는 별"></li>
+          <li><img src="detail/festival/star-run.webp" width="544" height="640" loading="lazy" decoding="async" alt="달리는 별"></li>
+          <li><img src="detail/festival/star-scope.webp" width="624" height="624" loading="lazy" decoding="async" alt="망원경을 보는 별"></li>
+          <li><img src="detail/festival/star-view.webp" width="361" height="560" loading="lazy" decoding="async" alt="그림을 감상하는 별"></li>
+          <li><img src="detail/festival/star-wand.webp" width="606" height="622" loading="lazy" decoding="async" alt="별 지팡이를 든 별"></li>
+          <li><img src="detail/festival/star-phone.webp" width="537" height="640" loading="lazy" decoding="async" alt="스마트폰 밝기를 줄이는 별"></li>
+          <li><img src="detail/festival/star-flash.webp" width="701" height="640" loading="lazy" decoding="async" alt="플래시 금지 팻말을 든 별"></li>
+          <li><img src="detail/festival/star-coat.webp" width="506" height="640" loading="lazy" decoding="async" alt="겉옷을 껴입은 별"></li>
+        </ul>
+      </section>
+
+      <section class="d-uses">
+        <h2>축제장에서 만나는 모습</h2>
+        <ul>
+          <li class="is-wide"><div>거리 배너 그림 자리</div></li>
+          <li class=""><div>정류장 포스터 그림 자리</div></li>
+          <li class=""><div>야광 키링 그림 자리</div></li>
+          <li class=""><div>별 스티커 그림 자리</div></li>
+          <li class=""><div>마스코트 인형 그림 자리</div></li>
+        </ul>
+      </section>
+
+      <p class="d-cmp-tag d-cmp-credit">포토샵, 일러스트레이터 사용</p>
+      <p class="d-empty">작업 시기와 맡은 일 자리</p>
+    </div>
+
   </main>
 
   <footer class="footer">
