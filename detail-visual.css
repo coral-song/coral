@@ -409,10 +409,12 @@ body.detail-page .d-toon figcaption p { margin: 1px 0 0; font-size: 14px; line-h
 body.detail-page #item3 > .d-works { margin-top: clamp(56px, 7vw, 96px); }
 body.detail-page .d-works h2 { margin: 0; }
 .d-works ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin-top: 24px; }
-.d-works li > div { display: grid; place-items: center; aspect-ratio: 4 / 3; font-size: 16px; font-weight: 600; color: #222; background: #c9c9c9; }
-body.detail-page .d-works h3 { margin: 14px 0 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--d-ink); }
+.d-works li { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; align-items: start; }
+.d-works li > div { display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #222; background: #c9c9c9; }
+body.detail-page .d-works li > div, body.detail-page .d-works img { grid-row: 1 / 4; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: 0; border-radius: 0; }
+body.detail-page .d-works h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--d-ink); }
 body.detail-page .d-works li p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--d-sub); }
-body.detail-page .d-works a { margin-top: 12px; }
+body.detail-page .d-works a { justify-self: start; margin-top: 14px; }
 
 /* 좁은 화면 : 책 한 페이지를 먼저 보고, 웹툰은 화면 폭 그대로 */
 @media (max-width: 1000px) {
@@ -423,11 +425,5 @@ body.detail-page .d-works a { margin-top: 12px; }
   .d-toon-strip figcaption { left: 12px; bottom: 12px; width: auto; max-width: calc(100% - 24px); padding: 7px 11px 8px; border-width: 3px; }
   body.detail-page .d-toon h2 { font-size: 16px; }
 }
-@media (max-width: 640px) {
-  .d-works ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .d-works li { display: grid; grid-template-columns: 44% minmax(0, 1fr); column-gap: 16px; align-content: center; }
-  .d-works li > div { grid-row: 1 / 4; }
-  body.detail-page .d-works a { justify-self: start; }
-  body.detail-page .d-works h3 { margin: 0; align-self: end; }
-}
+@media (max-width: 1000px) { .d-works ul { grid-template-columns: minmax(0, 1fr); max-width: 480px; gap: 24px; } }
 @media (prefers-reduced-motion: reduce) { .d-toon-spot { transition: none; } }
