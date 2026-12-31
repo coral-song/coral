@@ -586,6 +586,38 @@ body.detail-page .d-motif p { margin: 0; font-size: 18px; line-height: 1.4; }
 body.detail-page .d-poses { margin: clamp(56px, 6vw, 88px) 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; color: var(--d-ink); }
 body.detail-page .d-stars li p { margin-top: 14px; font-size: 16px; line-height: 1.4; text-align: center; }
 
+/* 축제 이름 글자 */
+.d-name { display: grid; justify-items: center; gap: clamp(20px, 3vw, 40px); text-align: center; }
+body.detail-page #item6 .d-name img { display: block; width: min(100%, 860px); height: auto; }
+
+/* 스티커 모으기 : 화면 폭을 다 쓰는 밤 장면. --s는 무대 폭의 1%, --win은 창 폭 */
+.d-stamp { position: relative; padding: clamp(56px, 6vw, 88px) 0 clamp(40px, 4vw, 60px); text-align: center; isolation: isolate; }
+.d-stamp::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(#0a1730, #14284a); }
+body.is-item6 .d-stamp h2 { color: #fffdec; text-wrap: balance; }
+body.detail-page .d-stamp > p { max-width: none; margin: 12px 0 0; color: #d5e0f5; }
+.d-stamp-stage { container-type: inline-size; max-width: min(1080px, 104svh); margin: clamp(28px, 3vw, 44px) auto 0; }
+.d-stamp-window { --s: 1cqw; --win: min(86 * var(--s), 520px, 50svh); position: relative; width: var(--win); margin: 0 auto; }
+body.detail-page #item6 .d-stamp img { display: block; width: 100%; height: auto; }
+.d-stamp-window svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f3e7a4; stroke-width: 1; }
+.d-stamp-window path { stroke-dasharray: 1; }
+body.detail-page #item6 .d-stamp .d-stamp-face { position: absolute; left: 26.7%; top: 27%; width: 47.3%; }
+.d-stamp-window span { position: absolute; z-index: 1; left: calc(var(--n) * 100%); top: calc(var(--m) * 100%); width: calc(var(--w) * 100%); margin: calc(var(--w) * -50%) 0 0 calc(var(--w) * -50%); }
+body.detail-page #item6 .d-stamp .d-stamp-places { margin-top: clamp(60px, 6vw, 84px); }
+.d-stamp ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 14px 0 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.35; color: #fffdec; }
+/* 기다리는 동안 별은 건물 지붕 위에 있음. 가로와 세로를 따로 움직여 휘어서 날아감 */
+.is-wait span { translate: calc((var(--i) * 20 + 10) * var(--s) - 50 * var(--s) + var(--win) / 2 - var(--win) * var(--n)) 0; }
+.is-wait span img { translate: 0 calc(var(--win) * 1.0533 + clamp(28px, 3vw, 42px) - var(--win) * 1.0533 * var(--m)); scale: .62; }
+.is-wait path { stroke-dashoffset: 1; }
+.is-wait .d-stamp-face { opacity: 0; scale: .7; }
+.is-go span { transition: translate .9s cubic-bezier(.5, 0, .2, 1) calc(var(--i) * .38s); }
+.is-go span img { transition: translate .9s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * .38s), scale .9s ease-out calc(var(--i) * .38s); }
+.is-go path { transition: stroke-dashoffset .45s ease-out calc(1.1s + var(--i) * .38s); }
+.is-go .d-stamp-face { transition: opacity .4s ease-out 3.1s, scale .7s cubic-bezier(.16, 1, .3, 1) 3.1s; }
+@media (max-width: 780px) {
+  .d-stamp-stage { max-width: none; margin-inline: -12px; }
+  .d-stamp ul { font-size: 14px; }
+}
+
 /* ==========================================================
    [18] 학원 홍보 : EP.1 타이틀 장면의 도로가 페이지 바닥으로 이어집니다
    ========================================================== */

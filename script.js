@@ -289,6 +289,19 @@
   box.querySelector(".d-leaf").addEventListener("click", () => show(box.dataset.view === "closed" ? "inside" : "closed"));
 })();
 
+/* 축제홍보 : 건물 이름까지 화면에 들어오면 별이 한 번 모임 (detail.html 스티커 모으기) */
+(function () {
+  const stage = document.querySelector(".is-item6 .d-stamp-stage");
+  if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  stage.classList.add("is-wait");
+  const watch = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    stage.classList.replace("is-wait", "is-go");
+  }, { threshold: 1 });
+  watch.observe(stage.querySelector("ul"));
+})();
+
 /* 학원 홍보 : PRESS START를 누르거나 장면을 고르면 그 자리에서 영상을 재생 (detail.html 학원 홍보) */
 document.querySelectorAll(".is-item7 .d-quest").forEach((quest) => {
   const video = quest.querySelector("video");
