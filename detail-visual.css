@@ -585,3 +585,61 @@ body.detail-page .d-motif p { margin: 0; font-size: 18px; line-height: 1.4; }
 }
 body.detail-page .d-poses { margin: clamp(56px, 6vw, 88px) 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; color: var(--d-ink); }
 body.detail-page .d-stars li p { margin-top: 14px; font-size: 16px; line-height: 1.4; text-align: center; }
+
+/* ==========================================================
+   [18] 학원 홍보 : EP.1 타이틀 장면의 도로가 페이지 바닥으로 이어집니다
+   ========================================================== */
+@font-face { font-family: "NeoDunggeunmo"; src: url("detail/academy/neodgm-sub.woff2") format("woff2"); font-display: swap; }
+body.is-item7 { --d-ink: #fff; --d-text: #e6e8f2; --d-sub: #c9cde0; --d-moon: #ffc96b; background: #45485c; }
+body.is-item7 .detail-bar { margin-bottom: 20px; }
+body.is-item7 .detail-bar .back { color: #e6e8f2; }
+body.detail-page #item7 { word-break: keep-all; }
+body.detail-page #item7 :is(h1, h2, .d-cap) { font-family: "NeoDunggeunmo", sans-serif; font-weight: 400; color: #fff; }
+body.detail-page #item7 > * { max-width: 1240px; margin-inline: auto; }
+body.is-item7 .detail-bar { max-width: 1240px; margin-inline: auto; }
+body.detail-page #item7 h1 { margin-block: 0 20px; font-size: clamp(18px, 2vw, 28px); }
+/* PC : 돌아가기와 같은 줄에 놓아 첫 화면에 도로까지 보이게 */
+@media (min-width: 781px) { body.detail-page #item7 h1 { margin-top: -54px; text-align: right; } }
+body.detail-page #item7 h2 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); }
+body.detail-page #item7 img { display: block; height: auto; border: 0; border-radius: 0; background: none; }
+
+.d-quest-screen { position: relative; margin-inline: calc(50% - 50vw); background: #1a1c2b; }
+.d-quest-screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.d-quest-screen video[controls] { max-height: 100svh; }
+.d-quest-screen button { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; }
+/* 영상 속 PRESS START 글자 자리를 감싸는 테두리 */
+.d-quest-screen button::after { content: ""; position: absolute; left: 35.8%; top: 64.6%; width: 28.4%; height: 10.8%; }
+.d-quest-screen .is-ep2::after { top: 82%; height: 8.6%; }
+.d-quest-screen button:is(:hover, :focus-visible)::after { outline: 4px solid #ffc96b; }
+.d-quest button:focus-visible { outline: none; }
+body.detail-page #item7 .d-cap { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: none; margin: 20px 0 0; font-size: 18px; line-height: 1.5; }
+.d-cap strong { font-weight: 400; }
+.d-cap span { color: var(--d-sub); }
+.d-quest ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 28px calc(50% - 50vw) 0; padding: 0; list-style: none; }
+.d-quest li button { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+body.detail-page #item7 .d-quest li img { width: 100%; }
+.d-quest li button:is(:hover, :focus-visible)::after { content: ""; position: absolute; inset: 0; border: 6px solid #ffc96b; }
+
+/* 도로 : 버스가 스크롤을 따라 지나감. 지원하지 않는 브라우저에서는 가운데 서 있음 */
+.d-road { --px: clamp(3px, .32vw, 6px); position: relative; height: calc(var(--px) * 20);
+  background: repeating-linear-gradient(90deg, #f4f5fa 0 calc(var(--px) * 15), transparent 0 calc(var(--px) * 30)) 0 calc(var(--px) * 4) / 100% calc(var(--px) * 2) no-repeat; overflow: clip; }
+body.detail-page #item7 > .d-road { max-width: none; margin: clamp(72px, 9vw, 136px) calc(50% - 50vw); }
+body.detail-page #item7 .d-road img { position: absolute; left: calc(50% - var(--px) * 24.5); width: calc(var(--px) * 49); height: 100%; image-rendering: pixelated; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .d-road img { animation: bus-go linear both; animation-timeline: view(); }
+  }
+}
+@keyframes bus-go { from { translate: -60vw 0; } to { translate: 60vw 0; } }
+
+.d-flyer { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
+body.detail-page .d-flyer img { width: 100%; }
+.d-flyer > div { display: flex; flex-direction: column; justify-content: space-between; }
+body.detail-page .d-flyer p { margin: 10px 0 0; }
+
+@media (max-width: 780px) {
+  body.detail-page #item7 .d-cap { font-size: 16px; gap: 2px 16px; }
+  .d-quest ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-flyer { grid-template-columns: minmax(0, 1fr); }
+  .d-flyer > div { gap: 20px; }
+}
