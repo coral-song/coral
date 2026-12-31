@@ -390,7 +390,7 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 .work-card a:hover .work-thumb img { transform: scale(1.05); }
 .work-meta { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; }
 .work-tag { font-size: 15px; font-weight: 500; color: var(--moon); }
-.work-meta strong { font-size: 21px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
+.work-meta strong { font-size: 21px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; text-wrap: balance; }
 
 .landing .footer { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: var(--max); margin: 0 auto;
   padding: 0 var(--pad) clamp(24px, 3.2vw, 52px); border: 0; color: #0f1c2e; font-size: clamp(16px, 1.4vw, 20px); text-align: left; }
