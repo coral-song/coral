@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 244.91 257.95">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #265a82;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13, .st14, .st15, .st16, .st17, .st18, .st19, .st20, .st21, .st22, .st23, .st24, .st25, .st26, .st27, .st28, .st29, .st30, .st31, .st32 {
+        isolation: isolate;
+      }
+
+      .st0, .st2, .st21 {
+        opacity: .48;
+      }
+
+      .st33 {
+        fill: url(#_무제_그라디언트);
+      }
+
+      .st34 {
+        fill: #6888c2;
+      }
+
+      .st1 {
+        stroke: #3e679e;
+      }
+
+      .st1, .st35, .st36, .st6, .st13, .st15, .st16, .st37, .st20, .st21, .st23, .st24, .st25, .st38 {
+        stroke-miterlimit: 3.63;
+      }
+
+      .st1, .st35, .st6, .st39, .st13, .st15, .st16, .st40, .st20, .st21, .st22, .st23, .st24, .st25, .st41 {
+        fill: none;
+      }
+
+      .st1, .st13 {
+        opacity: .42;
+      }
+
+      .st1, .st15 {
+        stroke-width: .64px;
+      }
+
+      .st42 {
+        fill: #233863;
+      }
+
+      .st43, .st29 {
+        fill: #ffe88a;
+      }
+
+      .st2 {
+        fill: #2a638c;
+      }
+
+      .st3 {
+        fill: url(#_무제_그라디언트_5);
+        opacity: .62;
+      }
+
+      .st35 {
+        stroke: #6283bd;
+        stroke-width: 1.14px;
+      }
+
+      .st44 {
+        fill: #f6ce62;
+      }
+
+      .st45 {
+        fill: #262842;
+      }
+
+      .st46 {
+        fill: #1b3663;
+      }
+
+      .st47 {
+        fill: #2e2c4a;
+      }
+
+      .st48 {
+        fill: #2c4473;
+      }
+
+      .st4 {
+        fill: #f2d06b;
+      }
+
+      .st4, .st32 {
+        opacity: .88;
+      }
+
+      .st49, .st27 {
+        fill: #fffdf4;
+      }
+
+      .st5 {
+        fill: url(#_무제_그라디언트_8);
+        opacity: .86;
+      }
+
+      .st36 {
+        fill: #112242;
+        stroke: #c9a246;
+        stroke-width: .86px;
+      }
+
+      .st50 {
+        fill: #6283bd;
+      }
+
+      .st51 {
+        fill: #fff4b8;
+      }
+
+      .st6 {
+        stroke: #5384bf;
+      }
+
+      .st6, .st14 {
+        opacity: .45;
+      }
+
+      .st6, .st16, .st23 {
+        stroke-width: .82px;
+      }
+
+      .st52 {
+        fill: #4a689e;
+      }
+
+      .st7 {
+        opacity: .05;
+      }
+
+      .st7, .st11 {
+        fill: #fff;
+      }
+
+      .st8, .st10, .st20 {
+        opacity: .52;
+      }
+
+      .st8, .st14 {
+        fill: #040a17;
+      }
+
+      .st53 {
+        fill: #594f70;
+      }
+
+      .st54 {
+        fill: #5d7db5;
+      }
+
+      .st9 {
+        fill: #fff6c4;
+      }
+
+      .st9, .st22 {
+        opacity: .82;
+      }
+
+      .st55 {
+        fill: #fffdf6;
+      }
+
+      .st56 {
+        fill: #2d6585;
+      }
+
+      .st10 {
+        fill: url(#_무제_그라디언트_2);
+      }
+
+      .st11 {
+        opacity: .03;
+      }
+
+      .st57 {
+        fill: #18315c;
+      }
+
+      .st58 {
+        fill: #2a2640;
+      }
+
+      .st59 {
+        fill: #7290c4;
+      }
+
+      .st60 {
+        fill: #eef6ff;
+      }
+
+      .st12 {
+        fill: url(#_무제_그라디언트_6);
+      }
+
+      .st12, .st16, .st17, .st23 {
+        opacity: .65;
+      }
+
+      .st13 {
+        stroke: #7ba6de;
+      }
+
+      .st13, .st38 {
+        stroke-width: .5px;
+      }
+
+      .st61 {
+        fill: #235578;
+      }
+
+      .st62 {
+        fill: #173854;
+      }
+
+      .st63 {
+        fill: #183e5e;
+      }
+
+      .st64 {
+        fill: #214e6b;
+      }
+
+      .st65 {
+        fill: #0d203d;
+      }
+
+      .st15 {
+        opacity: .75;
+        stroke: #fff6c8;
+      }
+
+      .st66 {
+        fill: #fff8ce;
+      }
+
+      .st67 {
+        fill: #215073;
+      }
+
+      .st16 {
+        stroke: #7ba8e6;
+      }
+
+      .st16, .st21, .st23, .st24 {
+        stroke-linecap: round;
+      }
+
+      .st17 {
+        fill: #326e96;
+      }
+
+      .st18 {
+        fill: url(#_무제_그라디언트_12);
+      }
+
+      .st18, .st24 {
+        opacity: .8;
+      }
+
+      .st68 {
+        fill: #142c50;
+      }
+
+      .st69 {
+        fill: #6e6287;
+      }
+
+      .st19 {
+        fill: url(#_무제_그라디언트_19);
+      }
+
+      .st19, .st26, .st29, .st30 {
+        opacity: .78;
+      }
+
+      .st37 {
+        fill: #1c335e;
+        stroke: url(#_무제_그라디언트_21);
+        stroke-width: 1.23px;
+      }
+
+      .st40 {
+        stroke: #16294d;
+        stroke-width: 4.72px;
+      }
+
+      .st40, .st22, .st41 {
+        stroke-linejoin: round;
+      }
+
+      .st70 {
+        opacity: .38;
+      }
+
+      .st20, .st25 {
+        stroke: #f0ce69;
+        stroke-width: .59px;
+      }
+
+      .st21 {
+        stroke: url(#_무제_그라디언트_4);
+        stroke-width: 23.62px;
+      }
+
+      .st22 {
+        stroke-width: .77px;
+      }
+
+      .st22, .st24 {
+        stroke: #ffe896;
+      }
+
+      .st23 {
+        stroke: #6d9ae0;
+      }
+
+      .st71 {
+        fill: #1b4568;
+      }
+
+      .st24 {
+        stroke-width: .91px;
+      }
+
+      .st25 {
+        opacity: .68;
+      }
+
+      .st26 {
+        fill: url(#_무제_그라디언트_10);
+      }
+
+      .st72 {
+        opacity: .54;
+      }
+
+      .st73 {
+        opacity: .58;
+      }
+
+      .st27 {
+        opacity: .92;
+      }
+
+      .st41 {
+        stroke: url(#_무제_그라디언트_20);
+        stroke-width: 1.91px;
+      }
+
+      .st38 {
+        fill: #f6d568;
+        stroke: #fffce8;
+      }
+
+      .st28 {
+        fill: url(#_무제_그라디언트_22);
+        opacity: .85;
+      }
+
+      .st74 {
+        fill: #0a152b;
+      }
+
+      .st75 {
+        clip-path: url(#clippath);
+      }
+
+      .st30 {
+        fill: url(#_무제_그라디언트_11);
+      }
+
+      .st76 {
+        fill: url(#_무제_그라디언트_9);
+      }
+
+      .st31 {
+        fill: url(#_무제_그라디언트_3);
+        opacity: .46;
+      }
+
+      .st77 {
+        fill: #82769e;
+      }
+
+      .st32 {
+        fill: #ffe680;
+      }
+
+      .st78 {
+        fill: #18385e;
+      }
+    </style>
+    <clipPath id="clippath">
+      <path class="st39" d="M18.91,234.34v-115.35c0-53.18,46.36-96.28,103.55-96.28s103.54,43.1,103.54,96.28v115.35H18.91Z"/>
+    </clipPath>
+    <linearGradient id="_무제_그라디언트" data-name="무제 그라디언트" x1="-181.69" y1="524.84" x2="-181.69" y2="523.84" gradientTransform="translate(41048.4071 120141.6253) scale(225.2545 -228.8877)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07122b"/>
+      <stop offset=".52" stop-color="#132a54"/>
+      <stop offset="1" stop-color="#1e3f70"/>
+    </linearGradient>
+    <radialGradient id="_무제_그라디언트_2" data-name="무제 그라디언트 2" cx="-181.9" cy="521.63" fx="-181.9" fy="521.63" r=".5" gradientTransform="translate(27835.0138 41780.3678) scale(152.5918 -79.929)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3e96b8" stop-opacity=".46"/>
+      <stop offset=".55" stop-color="#20527d" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#07122b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_3" data-name="무제 그라디언트 3" cx="-180.9" cy="523.04" fx="-180.9" fy="523.04" r=".5" gradientTransform="translate(-43535.1578 28359.9105) rotate(90) scale(156.2249 -83.5622)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a64c4" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#34387a" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#07122b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="_무제_그라디언트_4" data-name="무제 그라디언트 4" x1="-182.23" y1="522.22" x2="-181.23" y2="523.22" gradientTransform="translate(41380.8392 49469.8353) scale(227.0711 -94.4616)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a96d6" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#8ec4f5" stop-opacity=".34"/>
+      <stop offset=".68" stop-color="#fff2b2" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#b996ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="_무제_그라디언트_5" data-name="무제 그라디언트 5" cx="-181.43" cy="523.94" fx="-181.43" fy="523.94" r=".5" gradientTransform="translate(31102.6933 89596.022) scale(170.7575 -170.7575)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4b8" stop-opacity=".54"/>
+      <stop offset=".48" stop-color="#5b8ad4" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#132a54" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_6" data-name="무제 그라디언트 6" cx="-176.74" cy="517.13" fx="-176.74" fy="517.13" r=".5" gradientTransform="translate(5678.4515 16508.6498) scale(31.79 -31.79)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffce6" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#ffe066" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="_무제_그라디언트_8" data-name="무제 그라디언트 8" x1="202.54" y1="186.98" x2="174.54" y2="176.98" gradientTransform="translate(-16.04 211.76) scale(.91 -.91)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4b8" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#ffe680" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fffdf4" stop-opacity=".96"/>
+    </linearGradient>
+    <linearGradient id="_무제_그라디언트_9" data-name="무제 그라디언트 9" x1="-174.18" y1="509.02" x2="-173.18" y2="510.02" gradientTransform="translate(3835.6335 8674.9337) scale(20.8905 -16.7124)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6c4" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff6c4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="_무제_그라디언트_10" data-name="무제 그라디언트 10" cx="-172.91" cy="511.55" fx="-172.91" fy="511.55" r=".5" gradientTransform="translate(3350.9728 9947.6577) scale(19.074 -19.074)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffce6" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#ffe066" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_11" data-name="무제 그라디언트 11" cx="-172.91" cy="511.55" fx="-172.91" fy="511.55" r=".5" gradientTransform="translate(3360.9639 9947.6577) scale(19.074 -19.074)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffce6" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#ffe066" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_12" data-name="무제 그라디언트 12" cx="-173.34" cy="512.19" fx="-173.34" fy="512.19" r=".5" gradientTransform="translate(3667.964 10422.6904) scale(19.9823 -19.9823)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffce6" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#ffe066" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_19" data-name="무제 그라디언트 19" cx="-166.51" cy="502.26" fx="-166.51" fy="502.26" r=".5" gradientTransform="translate(2118.8851 5915.1478) scale(11.4444 -11.4444)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffce6" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#ffe066" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="_무제_그라디언트_20" data-name="무제 그라디언트 20" x1="-182.23" y1="524.74" x2="-181.23" y2="523.74" gradientTransform="translate(39722.3119 117278.713) scale(217.9882 -223.438)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff5c2"/>
+      <stop offset=".45" stop-color="#f0ca62"/>
+      <stop offset=".78" stop-color="#d4a33a"/>
+      <stop offset="1" stop-color="#fff0a8"/>
+    </linearGradient>
+    <linearGradient id="_무제_그라디언트_21" data-name="무제 그라디언트 21" x1="-182.21" y1="469.68" x2="-181.21" y2="468.68" gradientTransform="translate(42042.9785 2454.0391) scale(230.7042 -4.7231)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff5c2"/>
+      <stop offset=".45" stop-color="#f0ca62"/>
+      <stop offset=".78" stop-color="#d4a33a"/>
+      <stop offset="1" stop-color="#fff0a8"/>
+    </linearGradient>
+    <radialGradient id="_무제_그라디언트_22" data-name="무제 그라디언트 22" cx="-175.04" cy="514.65" fx="-175.04" fy="514.65" r=".5" gradientTransform="translate(4415.0279 12636.6336) scale(24.5237 -24.5237)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffce6" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#ffe066" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="Layer_0_외곽그림자">
+    <path class="st8" d="M13.46,239.33v-118.07c0-56.19,48.8-101.73,109-101.73s108.99,45.54,108.99,101.73v118.07q0,3.64-3.63,3.64H17.1Q13.46,242.97,13.46,239.33Z"/>
+    <rect class="st14" x="6.2" y="240.24" width="232.52" height="7.72" rx="2.91" ry="2.91"/>
+  </g>
+  <g class="st75">
+    <g id="Layer_창문내부_클리핑">
+      <g id="Layer_1_밤하늘_은하수_달행성">
+        <rect class="st33" x="9.83" y="12.72" width="225.25" height="228.89"/>
+        <ellipse class="st10" cx="78.86" cy="87.2" rx="76.3" ry="39.96" transform="translate(-23.09 28.64) rotate(-18)"/>
+        <ellipse class="st31" cx="171.5" cy="98.09" rx="41.78" ry="78.11" transform="translate(29.94 235.92) rotate(-74)"/>
+        <path class="st21" d="M9.83,143.51q67.21-56.31,127.16-61.76t99.91-32.7"/>
+        <circle class="st3" cx="122.46" cy="128.98" r="85.38"/>
+        <circle class="st12" cx="59.79" cy="69.03" r="15.89"/>
+        <path class="st44" d="M62.4,61.51c-4.15-1.77-8.95.16-10.72,4.32s.16,8.95,4.31,10.72c2.05.87,4.36.87,6.41,0-3.84,0-6.96-3.37-6.96-7.52S58.56,61.51,62.4,61.51Z"/>
+        <path class="st49" d="M67.96,61.67l.58,2.24,2.24.58-2.24.58-.58,2.23-.58-2.23-2.24-.58,2.24-.58L67.96,61.67Z"/>
+        <polygon class="st5" points="167.87 41.78 142.44 49.96 143.35 51.77 167.87 41.78"/>
+        <path class="st27" d="M142.89,47.96l.58,2.32,2.33.58-2.33.59-.58,2.32-.58-2.32-2.32-.59,2.32-.58L142.89,47.96Z"/>
+        <g class="st73">
+          <path class="st46" d="M19.82,96.14c0-4.84,6.87-7.67,13.24-6.96,2.95-7.33,15.7-8.27,19.13-.95,7.85-.94,16.68,2.83,16.68,7.91H19.82Z"/>
+          <path class="st16" d="M24.23,92.25c4.42-3.31,8.83-3.07,11.29-4.49,3.92-5.2,12.75-5.91,15.69.23"/>
+        </g>
+        <g class="st72">
+          <path class="st46" d="M225.09,88.47c0-4.47-6.36-7.09-12.26-6.43-2.72-6.76-14.53-7.63-17.71-.88-7.27-.87-15.44,2.62-15.44,7.31H225.09Z"/>
+          <path class="st16" d="M221.01,84.87c-4.09-3.05-8.18-2.83-10.45-4.14-3.63-4.8-11.81-5.45-14.53.22"/>
+        </g>
+        <g class="st70">
+          <path class="st57" d="M112.47,73.53c0-4.1,5.84-6.5,11.28-5.9,2.5-6.19,13.37-6.99,16.29-.8,6.69-.8,14.21,2.4,14.21,6.7H112.47Z"/>
+          <path class="st23" d="M116.23,70.23c3.76-2.8,7.52-2.6,9.61-3.8,3.34-4.39,10.86-4.99,13.37.2"/>
+        </g>
+        <path class="st9" d="M80.68,55.22l.57,2.34,2.33.57-2.33.57-.57,2.34-.58-2.34-2.33-.57,2.33-.57L80.68,55.22Z"/>
+        <path class="st9" d="M166.05,49.59l.61,2.48,2.48.61-2.48.61-.61,2.48-.6-2.48-2.48-.61,2.48-.61L166.05,49.59Z"/>
+        <path class="st9" d="M213.29,108.09l.53,2.18,2.19.54-2.19.54-.53,2.19-.54-2.19-2.19-.54,2.19-.54L213.29,108.09Z"/>
+        <path class="st9" d="M33.44,97.37l.5,2.04,2.05.5-2.05.5-.5,2.04-.49-2.04-2.05-.5,2.05-.5L33.44,97.37Z"/>
+      </g>
+      <g id="Layer_2_밤공원_언덕_나무_전망대">
+        <path class="st68" d="M11.65,185.29q47.23-25.43,94.46-7.27,49.04-21.8,98.09-5.45,19.98-5.45,30.88,1.82v65.4H11.65V185.29Z"/>
+        <path class="st78" d="M11.65,196.19q58.13-23.62,118.07-9.08t105.36-9.09v61.77H11.65V196.19Z"/>
+        <path class="st6" d="M11.65,196.19q58.13-23.62,118.07-9.08t105.36-9.09"/>
+        <g>
+          <polygon class="st76" points="195.66 162.73 212.38 150.19 216.55 158.55 198.17 166.91 195.66 162.73"/>
+          <g>
+            <rect class="st34" x="194.29" y="161.27" width="9.19" height="3.34" rx=".84" ry=".84" transform="translate(-56.12 130.15) rotate(-32)"/>
+            <rect class="st51" x="201.18" y="158.47" width="2.51" height="4.51" rx=".67" ry=".67" transform="translate(-54.41 131.69) rotate(-32)"/>
+          </g>
+          <path class="st64" d="M181.04,170.25c0-5.77,4.68-10.45,10.45-10.45s10.44,4.68,10.44,10.45H181.04Z"/>
+          <path class="st56" d="M181.04,170.25c0-5.77,4.68-10.45,10.45-10.45v10.45H181.04Z"/>
+          <path class="st74" d="M192.32,160.05q3.34,3.51,4.18,10.2h2.51q-.84-6.69-4.18-9.86L192.32,160.05Z"/>
+          <rect class="st50" x="179.79" y="169.41" width="23.4" height="2.17" rx=".84" ry=".84"/>
+          <rect class="st48" x="182.71" y="171.59" width="17.55" height="5.35"/>
+          <rect class="st43" x="185.64" y="173.17" width="2.92" height="3.51" rx="1.25" ry="1.25"/>
+          <rect class="st43" x="190.02" y="173.17" width="2.92" height="3.51" rx="1.25" ry="1.25"/>
+          <rect class="st43" x="194.41" y="173.17" width="2.92" height="3.51" rx="1.25" ry="1.25"/>
+          <rect class="st59" x="179.37" y="176.77" width="24.23" height="1.84" rx=".75" ry=".75"/>
+          <polygon class="st42" points="183.13 178.61 199.84 178.61 202.35 185.29 180.62 185.29 183.13 178.61"/>
+          <path class="st43" d="M188.81,185.29v-3.51c0-1.48,1.2-2.67,2.68-2.67,1.47,0,2.67,1.19,2.67,2.67v3.51H188.81Z"/>
+        </g>
+        <g>
+          <rect class="st45" x="25.91" y="193.92" width="2.36" height="7.18"/>
+          <path class="st63" d="M27.09,167.12q7.35,18.99,5.63,28.16-5.63,3.27-11.26,0Q19.73,186.11,27.09,167.12Z"/>
+          <path class="st0" d="M27.09,167.12q-6.63,18.35-4.54,27.43Q26.36,196.55,27.09,167.12Z"/>
+        </g>
+        <g>
+          <rect class="st47" x="39.53" y="191.47" width="2.36" height="12.63"/>
+          <circle class="st67" cx="40.71" cy="190.74" r="9.08"/>
+          <circle class="st17" cx="38.35" cy="188.56" r="5.63"/>
+        </g>
+        <g>
+          <rect class="st45" x="52.25" y="197.73" width="2.36" height="4.81"/>
+          <path class="st71" d="M53.43,179.84q5.81,12.63,4.36,18.71-4.36,2.18-8.72,0Q47.61,192.47,53.43,179.84Z"/>
+          <path class="st2" d="M53.43,179.84q-5.18,12.17-3.64,18.35Q52.79,199.46,53.43,179.84Z"/>
+        </g>
+        <g>
+          <rect class="st45" x="216.65" y="188.65" width="2.36" height="6.99"/>
+          <path class="st63" d="M217.83,162.58q7.35,18.44,5.63,27.34-5.63,3.18-11.26,0Q210.47,181.02,217.83,162.58Z"/>
+          <path class="st0" d="M217.83,162.58q-6.63,17.81-4.54,26.71Q217.1,191.19,217.83,162.58Z"/>
+        </g>
+        <g>
+          <rect class="st47" x="205.75" y="191.65" width="2.36" height="10.54"/>
+          <circle class="st67" cx="206.93" cy="191.19" r="7.72"/>
+          <circle class="st17" cx="204.93" cy="189.38" r="4.81"/>
+        </g>
+        <path class="st65" d="M11.65,216.17q65.39-18.16,130.79-5.45t92.64-7.26v36.33H11.65V216.17Z"/>
+        <path class="st1" d="M11.65,216.17q65.39-18.16,130.79-5.45t92.64-7.26"/>
+        <g>
+          <rect class="st58" x="59.88" y="212.45" width="1.27" height="3.72"/>
+          <rect class="st58" x="71.14" y="212.45" width="1.27" height="3.72"/>
+          <rect class="st69" x="58.6" y="209.81" width="15.08" height="1.54" rx=".54" ry=".54"/>
+          <rect class="st53" x="58.6" y="211.81" width="15.08" height="1.54" rx=".54" ry=".54"/>
+          <rect class="st77" x="58.24" y="213.63" width="15.89" height="1.36" rx=".54" ry=".54"/>
+        </g>
+        <g>
+          <circle class="st62" cx="26.91" cy="218.53" r="4"/>
+          <circle class="st62" cx="36.35" cy="218.71" r="3.81"/>
+          <circle class="st61" cx="31.63" cy="216.44" r="4.72"/>
+          <circle class="st60" cx="28.81" cy="217.62" r="1"/>
+          <circle class="st51" cx="33.54" cy="215.9" r="1.09"/>
+          <circle class="st60" cx="35.44" cy="218.53" r=".82"/>
+        </g>
+        <g>
+          <circle class="st62" cx="45.98" cy="220.99" r="3.27"/>
+          <circle class="st62" cx="53.61" cy="221.08" r="3.09"/>
+          <circle class="st61" cx="49.79" cy="219.26" r="3.81"/>
+          <circle class="st60" cx="47.52" cy="220.17" r=".73"/>
+          <circle class="st51" cx="51.34" cy="218.81" r=".82"/>
+          <circle class="st60" cx="52.88" cy="220.99" r=".73"/>
+        </g>
+        <g>
+          <circle class="st62" cx="206.93" cy="215.08" r="3.81"/>
+          <circle class="st62" cx="216.01" cy="215.26" r="3.63"/>
+          <circle class="st61" cx="211.47" cy="213.08" r="4.54"/>
+          <circle class="st60" cx="208.74" cy="214.17" r=".91"/>
+          <circle class="st51" cx="213.29" cy="212.54" r="1"/>
+          <circle class="st60" cx="215.1" cy="215.08" r=".82"/>
+        </g>
+        <g>
+          <circle class="st62" cx="162.33" cy="221.08" r="3.09"/>
+          <circle class="st62" cx="169.78" cy="221.17" r="3"/>
+          <circle class="st61" cx="166.05" cy="219.44" r="3.72"/>
+          <circle class="st60" cx="163.78" cy="220.35" r=".73"/>
+          <circle class="st51" cx="167.51" cy="218.99" r=".82"/>
+          <circle class="st60" cx="169.05" cy="221.08" r=".64"/>
+        </g>
+      </g>
+      <g id="Layer_3_가로등_산책로_반딧불이">
+        <g>
+          <circle class="st26" cx="52.97" cy="190.29" r="9.54"/>
+          <circle class="st30" cx="62.96" cy="190.29" r="9.54"/>
+          <rect class="st52" x="57.06" y="188.92" width="1.82" height="21.8"/>
+          <path class="st35" d="M52.97,190.29q0-4.09,5,0,4.99-4.09,4.99,0"/>
+          <rect class="st54" x="55.61" y="208.72" width="4.72" height="2.18" rx=".73" ry=".73"/>
+          <circle class="st66" cx="52.97" cy="190.74" r="2.09"/>
+          <circle class="st66" cx="62.96" cy="190.74" r="2.09"/>
+        </g>
+        <g>
+          <circle class="st18" cx="204.2" cy="188.01" r="9.99"/>
+          <rect class="st52" x="203.38" y="189.83" width="1.73" height="19.07"/>
+          <rect class="st54" x="202.2" y="207.09" width="4" height="2" rx=".73" ry=".73"/>
+          <circle class="st66" cx="204.2" cy="188.01" r="2.27"/>
+          <path class="st50" d="M201.3,186.38l2.9-2.18,2.91,2.18H201.3Z"/>
+        </g>
+        <g>
+          <circle class="st19" cx="213.29" cy="167.12" r="5.72"/>
+          <circle class="st66" cx="213.29" cy="167.12" r="1.36"/>
+        </g>
+        <polygon class="st7" points="20.73 112.63 104.29 19.98 129.72 19.98 20.73 141.69 20.73 112.63"/>
+        <polygon class="st11" points="20.73 156.22 144.26 19.98 153.34 19.98 20.73 167.12 20.73 156.22"/>
+      </g>
+      <g id="Layer_3B_아치창문_내부창살">
+        <line class="st20" x1="18.91" y1="118.99" x2="28.9" y2="118.99"/>
+        <path class="st29" d="M22.55,116.08l.58,2.32,2.32.59-2.32.58-.58,2.32-.59-2.32-2.32-.58,2.32-.59L22.55,116.08Z"/>
+      </g>
+    </g>
+  </g>
+  <g id="Layer_4_아치창문_창틀_장식프레임">
+    <path class="st40" d="M13.46,236.15v-118.07c0-56.19,48.8-101.73,109-101.73s108.99,45.54,108.99,101.73v118.07q0,3.64-3.63,3.64H17.1Q13.46,239.79,13.46,236.15Z"/>
+    <path class="st41" d="M13.46,236.15v-118.07c0-56.19,48.8-101.73,109-101.73s108.99,45.54,108.99,101.73v118.07q0,3.64-3.63,3.64H17.1Q13.46,239.79,13.46,236.15Z"/>
+    <path class="st22" d="M18.91,234.34v-115.35c0-53.18,46.36-96.28,103.55-96.28s103.54,43.1,103.54,96.28v115.35H18.91Z"/>
+    <path class="st13" d="M16.19,235.25v-116.72c0-54.68,47.58-99,106.27-99s106.27,44.32,106.27,99v116.72H16.19Z"/>
+    <polygon class="st43" points="13.46 157.5 15.64 159.86 13.46 162.22 11.28 159.86 13.46 157.5"/>
+    <polygon class="st43" points="231.45 157.5 233.63 159.86 231.45 162.22 229.27 159.86 231.45 157.5"/>
+    <polygon class="st43" points="13.46 192.01 15.64 194.37 13.46 196.73 11.28 194.37 13.46 192.01"/>
+    <polygon class="st43" points="231.45 192.01 233.63 194.37 231.45 196.73 229.27 194.37 231.45 192.01"/>
+    <g id="_아치창문_하단창틀" data-name="아치창문_하단창틀">
+      <rect class="st37" x="7.1" y="235.7" width="230.7" height="4.72" rx="2.18" ry="2.18"/>
+      <line class="st15" x1="11.65" y1="237.24" x2="233.27" y2="237.24"/>
+      <rect class="st36" x="12.55" y="240.42" width="219.8" height="4.36" rx="1.63" ry="1.63"/>
+      <line class="st25" x1="29.81" y1="242.6" x2="104.29" y2="242.6"/>
+      <line class="st25" x1="140.62" y1="242.6" x2="215.1" y2="242.6"/>
+      <path class="st32" d="M20.73,240.06l.54,2,2,.54-2,.55-.54,2-.55-2-1.99-.55,1.99-.54L20.73,240.06Z"/>
+      <path class="st32" d="M224.18,240.06l.55,2,2,.54-2,.55-.55,2-.54-2-2-.55,2-.54L224.18,240.06Z"/>
+    </g>
+    <g id="_아치창문_상단별빛장식" data-name="아치창문_상단별빛장식">
+      <path class="st4" d="M122.46,16.35c-10.9-3.63-21.8-3.63-30.88,1.82,9.08-1.82,18.16-.91,30.88.9V16.35Z"/>
+      <path class="st4" d="M122.46,16.35c10.9-3.63,21.8-3.63,30.88,1.82-9.08-1.82-18.17-.91-30.88.9V16.35Z"/>
+      <path class="st24" d="M102.47,14.53q-10.89-5.45-18.16.91"/>
+      <path class="st24" d="M142.44,14.53q10.9-5.45,18.16.91"/>
+      <circle class="st51" cx="84.31" cy="15.44" r="1.27"/>
+      <circle class="st51" cx="160.6" cy="15.44" r="1.27"/>
+      <circle class="st28" cx="122.46" cy="15.44" r="12.26"/>
+      <path class="st38" d="M122.46,6.72l.76,6.88,2.71-1.63-1.63,2.71,6.88.76-6.88.76,1.63,2.71-2.71-1.63-.76,6.88-.77-6.88-2.7,1.63,1.62-2.71-6.87-.76,6.87-.76-1.62-2.71,2.7,1.63L122.46,6.72Z"/>
+      <path class="st55" d="M122.46,10.72l.9,3.82,3.82.9-3.82.9-.9,3.82-.9-3.82-3.83-.9,3.83-.9L122.46,10.72Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14.6 28 950 186">
+  <title>별자리 지도 건물 벡터 5종 모아보기 (전시관 · 체험관 · 전망대 · 기념품가게 · 음식부스)</title>
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7C8" stop-opacity="0.80" />
+      <stop offset="45%" stop-color="#F6CE62" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#F6CE62" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="windowGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF0" stop-opacity="1.0" />
+      <stop offset="55%" stop-color="#FFE88A" stop-opacity="1.0" />
+      <stop offset="100%" stop-color="#E8B84B" stop-opacity="1.0" />
+    </radialGradient>
+    <linearGradient id="skyGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7C2" />
+      <stop offset="55%" stop-color="#F6CE62" />
+      <stop offset="100%" stop-color="#D9A33A" />
+    </linearGradient>
+    <linearGradient id="domeBeam" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF6C4" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFF6C4" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+  <g id="Layer_1_전시관" transform="translate(20,57)">
+  <g id="건물_전시관">
+    <g id="전시관_그림자">
+      <ellipse cx="90" cy="148" rx="76" ry="7.5" fill="#060C1A" opacity="0.52" />
+    </g>
+    <g id="전시관_본체">
+      <rect x="20" y="66" width="140" height="78" rx="2" fill="#23365E" />
+      <rect x="28" y="62" width="124" height="82" fill="#2C4473" />
+      <rect x="28" y="62" width="124" height="6" fill="#1B2B4D" opacity="0.7" />
+      <rect x="20" y="132" width="140" height="12" fill="#3E5B8F" />
+      <rect x="20" y="132" width="140" height="2.5" fill="#5776AD" />
+      <rect x="64" y="140" width="52" height="4.5" rx="1" fill="#5776AD" />
+      <rect x="58" y="144" width="64" height="4.5" rx="1" fill="#7290C4" />
+      <rect x="58" y="144" width="64" height="1.5" fill="#9BB5DE" opacity="0.6" />
+    </g>
+    <g id="전시관_창문및전시액자">
+      <circle cx="48" cy="102" r="24" fill="url(#warmGlow)" opacity="0.55" />
+      <circle cx="132" cy="102" r="24" fill="url(#warmGlow)" opacity="0.55" />
+      <circle cx="90" cy="112" r="28" fill="url(#warmGlow)" opacity="0.62" />
+      <path d="M 36.00 124.00 L 36.00 92.00 A 12.00 12.00 0 0 1 60.00 92.00 L 60.00 124.00 Z" fill="#1B2B4D" />
+      <path d="M 38.50 121.50 L 38.50 92.00 A 9.50 9.50 0 0 1 57.50 92.00 L 57.50 121.50 Z" fill="url(#windowGlow)" />
+      <line x1="48" y1="88" x2="48" y2="95" stroke="#574C6B" stroke-width="0.9" />
+      <rect x="42" y="95" width="12" height="10" rx="1" fill="#132240" stroke="#9187A6" stroke-width="1.1" />
+      <circle cx="50" cy="99" r="1.8" fill="#FFF4B8" />
+      <circle cx="45.5" cy="101" r="0.9" fill="#F6CE62" />
+      <rect x="34" y="122" width="28" height="3.2" rx="1" fill="#5776AD" />
+      <path d="M 120.00 124.00 L 120.00 92.00 A 12.00 12.00 0 0 1 144.00 92.00 L 144.00 124.00 Z" fill="#1B2B4D" />
+      <path d="M 122.50 121.50 L 122.50 92.00 A 9.50 9.50 0 0 1 141.50 92.00 L 141.50 121.50 Z" fill="url(#windowGlow)" />
+      <line x1="132" y1="88" x2="132" y2="95" stroke="#574C6B" stroke-width="0.9" />
+      <rect x="126" y="95" width="12" height="10" rx="1" fill="#132240" stroke="#9187A6" stroke-width="1.1" />
+      <polygon points="132.00,97.00 132.82,98.87 134.85,99.07 133.33,100.43 133.76,102.43 132.00,101.40 130.24,102.43 130.67,100.43 129.15,99.07 131.18,98.87" fill="#FFE88A" />
+      <rect x="118" y="122" width="28" height="3.2" rx="1" fill="#5776AD" />
+      <path d="M 72.00 140.00 L 72.00 100.00 A 18.00 18.00 0 0 1 108.00 100.00 L 108.00 140.00 Z" fill="#423954" />
+      <path d="M 75.50 140.00 L 75.50 100.00 A 14.50 14.50 0 0 1 104.50 100.00 L 104.50 140.00 Z" fill="url(#skyGlass)" />
+      <line x1="75.5" y1="100" x2="104.5" y2="100" stroke="#423954" stroke-width="2.2" />
+      <line x1="90" y1="85.5" x2="90" y2="140" stroke="#423954" stroke-width="2.4" />
+      <line x1="90" y1="100" x2="80" y2="89.5" stroke="#423954" stroke-width="1.3" />
+      <line x1="90" y1="100" x2="100" y2="89.5" stroke="#423954" stroke-width="1.3" />
+      <rect x="75.5" y="127" width="29" height="13" fill="#574C6B" />
+      <line x1="90" y1="127" x2="90" y2="140" stroke="#332C42" stroke-width="1.8" />
+      <circle cx="87.2" cy="122" r="1.3" fill="#FFF4B8" />
+      <circle cx="92.8" cy="122" r="1.3" fill="#FFF4B8" />
+    </g>
+    <g id="전시관_기둥">
+      <rect x="27" y="66" width="8" height="66" fill="#5776AD" />
+      <rect x="32.2" y="66" width="2.8" height="66" fill="#3E5B8F" />
+      <rect x="28.2" y="66" width="1.6" height="66" fill="#7290C4" opacity="0.7" />
+      <rect x="25.2" y="64" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="25.2" y="129.5" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="63" y="66" width="8" height="66" fill="#5776AD" />
+      <rect x="68.2" y="66" width="2.8" height="66" fill="#3E5B8F" />
+      <rect x="64.2" y="66" width="1.6" height="66" fill="#7290C4" opacity="0.7" />
+      <rect x="61.2" y="64" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="61.2" y="129.5" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="109" y="66" width="8" height="66" fill="#5776AD" />
+      <rect x="114.2" y="66" width="2.8" height="66" fill="#3E5B8F" />
+      <rect x="110.2" y="66" width="1.6" height="66" fill="#7290C4" opacity="0.7" />
+      <rect x="107.2" y="64" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="107.2" y="129.5" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="145" y="66" width="8" height="66" fill="#5776AD" />
+      <rect x="150.2" y="66" width="2.8" height="66" fill="#3E5B8F" />
+      <rect x="146.2" y="66" width="1.6" height="66" fill="#7290C4" opacity="0.7" />
+      <rect x="143.2" y="64" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+      <rect x="143.2" y="129.5" width="11.6" height="3.5" rx="1" fill="#7290C4" />
+    </g>
+    <g id="전시관_지붕및박공">
+      <rect x="16" y="56" width="148" height="7" rx="1.5" fill="#3E5B8F" />
+      <rect x="16" y="56" width="148" height="2.4" rx="1" fill="#7290C4" />
+      <polygon points="14,57 90,20 166,57" fill="#214E6B" />
+      <polygon points="14,57 90,20 90,27 28,57" fill="#367594" />
+      <polygon points="166,57 90,20 90,27 152,57" fill="#183A52" />
+      <polygon points="32,54 90,26 148,54" fill="#132240" />
+      <rect x="75" y="37" width="30" height="14" rx="1.5" fill="#0B152B" stroke="#F6CE62" stroke-width="1.6" />
+      <path d="M 97.5 39.8 A 4.2 4.2 0 1 0 97.5 48.2 A 3.1 3.5 0 1 1 97.5 39.8 Z" fill="#FFF4B8" />
+      <path d="M83.20 40.70 L83.91 43.29 L86.50 44.00 L83.91 44.71 L83.20 47.30 L82.49 44.71 L79.90 44.00 L82.49 43.29 Z" fill="#F6CE62" />
+      <circle cx="88.8" cy="41.2" r="1.05" fill="#EEF4FF" />
+      <circle cx="90" cy="14" r="9" fill="url(#warmGlow)" />
+      <path d="M90.00 7.80 L91.41 12.59 L96.20 14.00 L91.41 15.41 L90.00 20.20 L88.59 15.41 L83.80 14.00 L88.59 12.59 Z" fill="#FFF4B8" />
+    </g>
+    <g id="전시관_조명및화단">
+<circle cx="67.00" cy="108.00" r="8.07" fill="url(#warmGlow)" />
+<rect x="65.81" y="110.12" width="2.38" height="2.72" rx="0.68" fill="#2C4473" />
+<circle cx="67.00" cy="108.00" r="2.63" fill="#F6CE62" />
+<circle cx="67.00" cy="107.75" r="1.78" fill="#FFF6C8" />
+<path d="M 63.94 105.96 L 67.00 103.75 L 70.06 105.96 Z" fill="#3E5B8F" />
+<circle cx="113.00" cy="108.00" r="8.07" fill="url(#warmGlow)" />
+<rect x="111.81" y="110.12" width="2.38" height="2.72" rx="0.68" fill="#2C4473" />
+<circle cx="113.00" cy="108.00" r="2.63" fill="#F6CE62" />
+<circle cx="113.00" cy="107.75" r="1.78" fill="#FFF6C8" />
+<path d="M 109.94 105.96 L 113.00 103.75 L 116.06 105.96 Z" fill="#3E5B8F" />
+<circle cx="17.70" cy="141.75" r="5.78" fill="#183A52" />
+<circle cx="30.30" cy="141.75" r="5.46" fill="#183A52" />
+<circle cx="24.00" cy="138.07" r="7.14" fill="#214E6B" />
+<circle cx="19.27" cy="142.28" r="5.04" fill="#295F7D" />
+<circle cx="28.73" cy="142.28" r="4.73" fill="#295F7D" />
+<circle cx="24.00" cy="139.12" r="4.73" fill="#367594" />
+<circle cx="19.80" cy="140.18" r="1.16" fill="#EEF4FF" />
+<circle cx="26.62" cy="137.55" r="1.26" fill="#FFF4B8" />
+<circle cx="28.73" cy="141.75" r="1.05" fill="#EEF4FF" />
+<circle cx="149.70" cy="141.75" r="5.78" fill="#183A52" />
+<circle cx="162.30" cy="141.75" r="5.46" fill="#183A52" />
+<circle cx="156.00" cy="138.07" r="7.14" fill="#214E6B" />
+<circle cx="151.28" cy="142.28" r="5.04" fill="#295F7D" />
+<circle cx="160.72" cy="142.28" r="4.73" fill="#295F7D" />
+<circle cx="156.00" cy="139.12" r="4.73" fill="#367594" />
+<circle cx="151.80" cy="140.18" r="1.16" fill="#EEF4FF" />
+<circle cx="158.62" cy="137.55" r="1.26" fill="#FFF4B8" />
+<circle cx="160.72" cy="141.75" r="1.05" fill="#EEF4FF" />
+    </g>
+  </g>
+  </g>
+  <g id="Layer_2_체험관" transform="translate(210,57)">
+  <g id="건물_체험관">
+    <g id="체험관_그림자">
+      <ellipse cx="90" cy="148" rx="74" ry="7.5" fill="#060C1A" opacity="0.52" />
+    </g>
+    <g id="체험관_별빛돔지붕">
+      <path d="M 42 74 A 48 44 0 0 1 138 74 Z" fill="#214E6B" />
+      <path d="M 42 74 A 48 44 0 0 1 90 30 L 90 74 Z" fill="#295F7D" />
+      <path d="M 56 74 Q 68 38 90 30 Q 112 38 124 74" fill="none" stroke="#367594" stroke-width="2.0" />
+      <path d="M 73 74 Q 80 42 90 30 Q 100 42 107 74" fill="none" stroke="#367594" stroke-width="1.6" />
+      <circle cx="64" cy="52" r="1.5" fill="#FFF4B8" opacity="0.85" />
+      <circle cx="78" cy="43" r="1.3" fill="#FFF4B8" opacity="0.85" />
+      <circle cx="105" cy="45" r="1.6" fill="#FFF4B8" opacity="0.85" />
+      <circle cx="118" cy="56" r="1.3" fill="#FFF4B8" opacity="0.85" />
+      <circle cx="90" cy="52" r="1.2" fill="#FFF4B8" opacity="0.85" />
+      <polyline points="64,52 78,43 90,52 105,45 118,56" fill="none" stroke="#FFF4B8" stroke-width="0.7" opacity="0.45" />
+      <rect x="88.5" y="19" width="3" height="12" rx="1" fill="#5776AD" />
+      <circle cx="90" cy="17" r="11" fill="url(#warmGlow)" />
+      <polygon points="90.00,9.80 92.00,14.25 96.85,14.78 93.23,18.05 94.23,22.82 90.00,20.40 85.77,22.82 86.77,18.05 83.15,14.78 88.00,14.25" fill="#FFF4B8" />
+      <polygon points="90.00,11.80 91.41,15.06 94.95,15.39 92.28,17.74 93.06,21.21 90.00,19.40 86.94,21.21 87.72,17.74 85.05,15.39 88.59,15.06" fill="#F6CE62" />
+    </g>
+    <g id="체험관_본체">
+      <rect x="22" y="80" width="136" height="65" rx="6" fill="#2C4473" />
+      <path d="M 18 82 Q 24 72 36 72 L 144 72 Q 156 72 162 82 Z" fill="#183A52" />
+      <rect x="20" y="79" width="140" height="4.5" rx="2" fill="#367594" />
+      <rect x="52" y="72" width="76" height="73" rx="3" fill="#3E5B8F" />
+      <rect x="52" y="72" width="4" height="73" fill="#23365E" opacity="0.45" />
+      <rect x="124" y="72" width="4" height="73" fill="#23365E" opacity="0.45" />
+      <path d="M 47 75 Q 90 61 133 75 L 130 80 Q 90 67 50 80 Z" fill="#5776AD" />
+      <path d="M 47 75 Q 90 61 133 75 L 132 77 Q 90 63 48 77 Z" fill="#7290C4" />
+      <rect x="22" y="136" width="136" height="9" rx="2" fill="#23365E" />
+      <rect x="64" y="142" width="52" height="5" rx="1.5" fill="#7290C4" />
+    </g>
+    <g id="체험관_창문및입구">
+      <circle cx="90" cy="112" r="32" fill="url(#warmGlow)" opacity="0.65" />
+      <circle cx="38" cy="108" r="16" fill="url(#warmGlow)" opacity="0.52" />
+      <circle cx="142" cy="108" r="16" fill="url(#warmGlow)" opacity="0.52" />
+      <path d="M 65.00 142.00 L 65.00 107.00 A 25.00 25.00 0 0 1 115.00 107.00 L 115.00 142.00 Z" fill="#1B2B4D" />
+      <path d="M 68.50 142.00 L 68.50 107.00 A 21.50 21.50 0 0 1 111.50 107.00 L 111.50 142.00 Z" fill="url(#windowGlow)" />
+      <path d="M 68.5 110 L 111.5 110" stroke="#2C4473" stroke-width="2.2" />
+      <path d="M 90 85.5 L 90 142" stroke="#2C4473" stroke-width="2.0" />
+      <line x1="90" y1="110" x2="75" y2="92" stroke="#2C4473" stroke-width="1.3" />
+      <line x1="90" y1="110" x2="105" y2="92" stroke="#2C4473" stroke-width="1.3" />
+      <path d="M 78 110 A 12 12 0 0 1 102 110" fill="none" stroke="#2C4473" stroke-width="1.4" />
+      <rect x="74" y="128" width="32" height="14" fill="#574C6B" />
+      <line x1="90" y1="128" x2="90" y2="142" stroke="#332C42" stroke-width="1.8" />
+      <circle cx="38" cy="108" r="10.5" fill="#1B2B4D" />
+      <circle cx="38" cy="108" r="8.0" fill="url(#windowGlow)" />
+      <line x1="30" y1="108" x2="46" y2="108" stroke="#2C4473" stroke-width="1.3" />
+      <line x1="38" y1="100" x2="38" y2="116" stroke="#2C4473" stroke-width="1.3" />
+      <circle cx="38" cy="108" r="8.0" fill="none" stroke="#5776AD" stroke-width="1.2" />
+      <circle cx="142" cy="108" r="10.5" fill="#1B2B4D" />
+      <circle cx="142" cy="108" r="8.0" fill="url(#windowGlow)" />
+      <line x1="134" y1="108" x2="150" y2="108" stroke="#2C4473" stroke-width="1.3" />
+      <line x1="142" y1="100" x2="142" y2="116" stroke="#2C4473" stroke-width="1.3" />
+      <circle cx="142" cy="108" r="8.0" fill="none" stroke="#5776AD" stroke-width="1.2" />
+    </g>
+    <g id="체험관_장식및화단">
+      <path d="M90.00 69.50 L90.99 73.01 L94.50 74.00 L90.99 74.99 L90.00 78.50 L89.01 74.99 L85.50 74.00 L89.01 73.01 Z" fill="#FFF4B8" />
+<circle cx="58.00" cy="118.00" r="7.41" fill="url(#warmGlow)" />
+<rect x="56.91" y="119.95" width="2.18" height="2.50" rx="0.62" fill="#2C4473" />
+<circle cx="58.00" cy="118.00" r="2.42" fill="#F6CE62" />
+<circle cx="58.00" cy="117.77" r="1.64" fill="#FFF6C8" />
+<path d="M 55.19 116.13 L 58.00 114.10 L 60.81 116.13 Z" fill="#3E5B8F" />
+<circle cx="122.00" cy="118.00" r="7.41" fill="url(#warmGlow)" />
+<rect x="120.91" y="119.95" width="2.18" height="2.50" rx="0.62" fill="#2C4473" />
+<circle cx="122.00" cy="118.00" r="2.42" fill="#F6CE62" />
+<circle cx="122.00" cy="117.77" r="1.64" fill="#FFF6C8" />
+<path d="M 119.19 116.13 L 122.00 114.10 L 124.81 116.13 Z" fill="#3E5B8F" />
+<circle cx="20.00" cy="142.00" r="5.50" fill="#183A52" />
+<circle cx="32.00" cy="142.00" r="5.20" fill="#183A52" />
+<circle cx="26.00" cy="138.50" r="6.80" fill="#214E6B" />
+<circle cx="21.50" cy="142.50" r="4.80" fill="#295F7D" />
+<circle cx="30.50" cy="142.50" r="4.50" fill="#295F7D" />
+<circle cx="26.00" cy="139.50" r="4.50" fill="#367594" />
+<circle cx="22.00" cy="140.50" r="1.10" fill="#EEF4FF" />
+<circle cx="28.50" cy="138.00" r="1.20" fill="#FFF4B8" />
+<circle cx="30.50" cy="142.00" r="1.00" fill="#EEF4FF" />
+<circle cx="148.00" cy="142.00" r="5.50" fill="#183A52" />
+<circle cx="160.00" cy="142.00" r="5.20" fill="#183A52" />
+<circle cx="154.00" cy="138.50" r="6.80" fill="#214E6B" />
+<circle cx="149.50" cy="142.50" r="4.80" fill="#295F7D" />
+<circle cx="158.50" cy="142.50" r="4.50" fill="#295F7D" />
+<circle cx="154.00" cy="139.50" r="4.50" fill="#367594" />
+<circle cx="150.00" cy="140.50" r="1.10" fill="#EEF4FF" />
+<circle cx="156.50" cy="138.00" r="1.20" fill="#FFF4B8" />
+<circle cx="158.50" cy="142.00" r="1.00" fill="#EEF4FF" />
+    </g>
+  </g>
+  </g>
+  <g id="Layer_3_전망대" transform="translate(400,37)">
+  <g id="건물_전망대">
+    <g id="전망대_그림자">
+      <ellipse cx="90" cy="168" rx="64" ry="7.5" fill="#060C1A" opacity="0.54" />
+    </g>
+    <g id="전망대_망원경">
+      <polygon points="108,35 154,6 164,28 114,45" fill="url(#domeBeam)" />
+      <g transform="rotate(-34 106 42)">
+        <rect x="96" y="36" width="28" height="10" rx="2" fill="#5776AD" />
+        <rect x="96" y="42" width="28" height="4" rx="1" fill="#3E5B8F" />
+        <rect x="120" y="34.5" width="7" height="13" rx="1.5" fill="#7290C4" />
+        <rect x="124.5" y="35.5" width="3" height="11" rx="1" fill="#FFF4B8" />
+        <rect x="108" y="36" width="3.2" height="10" fill="#F6CE62" />
+      </g>
+      <path d="M142.00 14.20 L143.06 17.94 L146.80 19.00 L143.06 20.06 L142.00 23.80 L140.94 20.06 L137.20 19.00 L140.94 17.94 Z" fill="#FFF4B8" />
+      <circle cx="152" cy="30" r="1.6" fill="#F6CE62" />
+      <circle cx="131" cy="13" r="1.2" fill="#EEF4FF" />
+    </g>
+    <g id="전망대_천문대돔">
+      <path d="M 52 72 A 38 38 0 0 1 128 72 Z" fill="#214E6B" />
+      <path d="M 52 72 A 38 38 0 0 1 90 34 L 90 72 Z" fill="#2D6585" />
+      <path d="M 108 38 A 38 38 0 0 1 128 72 L 108 72 Z" fill="#183A52" />
+      <path d="M 88 34.2 Q 100 44 103 72 L 112 72 Q 109 42 97 35 Z" fill="#0B152B" />
+      <path d="M 93 40 Q 102 48 104.5 72 L 109.5 72 Q 107 47 98 39 Z" fill="#F6CE62" opacity="0.55" />
+      <rect x="48" y="69" width="84" height="6" rx="2.5" fill="#5776AD" />
+      <rect x="48" y="69" width="84" height="2.2" rx="1" fill="#7290C4" />
+      <rect x="88.5" y="25" width="2.8" height="10" rx="1" fill="#7290C4" />
+      <circle cx="90" cy="24" r="7" fill="url(#warmGlow)" />
+      <circle cx="90" cy="24" r="2.8" fill="#FFF4B8" />
+    </g>
+    <g id="전망대_관측테라스">
+      <rect x="54" y="75" width="72" height="26" fill="#2C4473" />
+      <rect x="54" y="75" width="20" height="26" fill="#3E5B8F" />
+      <rect x="108" y="75" width="18" height="26" fill="#23365E" />
+      <circle cx="70" cy="87" r="12" fill="url(#warmGlow)" opacity="0.45" />
+      <path d="M 64.00 95.00 L 64.00 85.00 A 6.00 6.00 0 0 1 76.00 85.00 L 76.00 95.00 Z" fill="url(#windowGlow)" />
+      <circle cx="90" cy="87" r="12" fill="url(#warmGlow)" opacity="0.45" />
+      <path d="M 84.00 95.00 L 84.00 85.00 A 6.00 6.00 0 0 1 96.00 85.00 L 96.00 95.00 Z" fill="url(#windowGlow)" />
+      <circle cx="110" cy="87" r="12" fill="url(#warmGlow)" opacity="0.45" />
+      <path d="M 104.00 95.00 L 104.00 85.00 A 6.00 6.00 0 0 1 116.00 85.00 L 116.00 95.00 Z" fill="url(#windowGlow)" />
+      <rect x="42" y="99" width="96" height="5.5" rx="2" fill="#5776AD" />
+      <rect x="42" y="99" width="96" height="2" rx="1" fill="#829FD1" />
+      <rect x="44" y="91" width="92" height="1.8" rx="0.8" fill="#7290C4" />
+      <rect x="46" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="55" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="64" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="73" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="82" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="91" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="100" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="109" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="118" y="91" width="1.6" height="8.5" fill="#5776AD" />
+      <rect x="127" y="91" width="1.6" height="8.5" fill="#5776AD" />
+<circle cx="45.00" cy="88.00" r="6.84" fill="url(#warmGlow)" />
+<rect x="43.99" y="89.80" width="2.02" height="2.30" rx="0.58" fill="#2C4473" />
+<circle cx="45.00" cy="88.00" r="2.23" fill="#F6CE62" />
+<circle cx="45.00" cy="87.78" r="1.51" fill="#FFF6C8" />
+<path d="M 42.41 86.27 L 45.00 84.40 L 47.59 86.27 Z" fill="#3E5B8F" />
+<circle cx="135.00" cy="88.00" r="6.84" fill="url(#warmGlow)" />
+<rect x="133.99" y="89.80" width="2.02" height="2.30" rx="0.58" fill="#2C4473" />
+<circle cx="135.00" cy="88.00" r="2.23" fill="#F6CE62" />
+<circle cx="135.00" cy="87.78" r="1.51" fill="#FFF6C8" />
+<path d="M 132.41 86.27 L 135.00 84.40 L 137.59 86.27 Z" fill="#3E5B8F" />
+    </g>
+    <g id="전망대_타워하단">
+      <polygon points="56,104.5 124,104.5 132,164 48,164" fill="#2C4473" />
+      <polygon points="56,104.5 76,104.5 74,164 48,164" fill="#3E5B8F" />
+      <polygon points="108,104.5 124,104.5 132,164 112,164" fill="#1F3157" />
+      <rect x="52" y="128" width="76" height="3.5" rx="1" fill="#5776AD" />
+      <circle cx="90" cy="116" r="13" fill="url(#warmGlow)" opacity="0.50" />
+      <circle cx="90" cy="116" r="7.5" fill="#1B2B4D" />
+      <circle cx="90" cy="116" r="5.5" fill="url(#windowGlow)" />
+      <line x1="84.5" y1="116" x2="95.5" y2="116" stroke="#2C4473" stroke-width="1.1" />
+      <line x1="90" y1="110.5" x2="90" y2="121.5" stroke="#2C4473" stroke-width="1.1" />
+      <path d="M 77.00 164.00 L 77.00 149.00 A 13.00 13.00 0 0 1 103.00 149.00 L 103.00 164.00 Z" fill="#332C42" />
+      <path d="M 79.50 164.00 L 79.50 149.00 A 10.50 10.50 0 0 1 100.50 149.00 L 100.50 164.00 Z" fill="#574C6B" />
+      <path d="M 83.00 152.50 L 83.00 148.50 A 7.00 7.00 0 0 1 97.00 148.50 L 97.00 152.50 Z" fill="url(#windowGlow)" />
+      <line x1="90" y1="138.5" x2="90" y2="164" stroke="#332C42" stroke-width="1.6" />
+      <circle cx="87.5" cy="155" r="1.2" fill="#F6CE62" />
+      <circle cx="92.5" cy="155" r="1.2" fill="#F6CE62" />
+      <rect x="44" y="161" width="92" height="5" rx="1.5" fill="#5776AD" />
+      <rect x="68" y="164" width="44" height="4" rx="1" fill="#7290C4" />
+<circle cx="36.30" cy="162.25" r="5.22" fill="#183A52" />
+<circle cx="47.70" cy="162.25" r="4.94" fill="#183A52" />
+<circle cx="42.00" cy="158.93" r="6.46" fill="#214E6B" />
+<circle cx="37.73" cy="162.72" r="4.56" fill="#295F7D" />
+<circle cx="46.27" cy="162.72" r="4.27" fill="#295F7D" />
+<circle cx="42.00" cy="159.88" r="4.27" fill="#367594" />
+<circle cx="38.20" cy="160.82" r="1.04" fill="#EEF4FF" />
+<circle cx="44.38" cy="158.45" r="1.14" fill="#FFF4B8" />
+<circle cx="46.27" cy="162.25" r="0.95" fill="#EEF4FF" />
+<circle cx="132.30" cy="162.25" r="5.22" fill="#183A52" />
+<circle cx="143.70" cy="162.25" r="4.94" fill="#183A52" />
+<circle cx="138.00" cy="158.93" r="6.46" fill="#214E6B" />
+<circle cx="133.72" cy="162.72" r="4.56" fill="#295F7D" />
+<circle cx="142.28" cy="162.72" r="4.27" fill="#295F7D" />
+<circle cx="138.00" cy="159.88" r="4.27" fill="#367594" />
+<circle cx="134.20" cy="160.82" r="1.04" fill="#EEF4FF" />
+<circle cx="140.38" cy="158.45" r="1.14" fill="#FFF4B8" />
+<circle cx="142.28" cy="162.25" r="0.95" fill="#EEF4FF" />
+    </g>
+  </g>
+  </g>
+  <g id="Layer_4_기념품가게" transform="translate(590,57)">
+  <g id="건물_기념품가게">
+    <g id="기념품가게_그림자">
+      <ellipse cx="90" cy="148" rx="72" ry="7.5" fill="#060C1A" opacity="0.52" />
+    </g>
+    <g id="기념품가게_행잉간판">
+      <rect x="11" y="92" width="22" height="2.4" rx="1" fill="#5776AD" />
+      <line x1="16" y1="94" x2="16" y2="100" stroke="#7290C4" stroke-width="1.3" />
+      <line x1="24" y1="94" x2="24" y2="100" stroke="#7290C4" stroke-width="1.3" />
+      <circle cx="20" cy="107" r="12" fill="url(#warmGlow)" opacity="0.65" />
+      <circle cx="20" cy="107" r="8.2" fill="#132240" stroke="#F6CE62" stroke-width="1.6" />
+      <polygon points="20.00,102.00 21.41,105.06 24.76,105.45 22.28,107.74 22.94,111.05 20.00,109.40 17.06,111.05 17.72,107.74 15.24,105.45 18.59,105.06" fill="#FFF4B8" />
+    </g>
+    <g id="기념품가게_본체">
+      <rect x="32" y="64" width="116" height="81" rx="2" fill="#2C4473" />
+      <line x1="42" y1="64" x2="42" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="54" y1="64" x2="54" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="66" y1="64" x2="66" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="78" y1="64" x2="78" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="90" y1="64" x2="90" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="102" y1="64" x2="102" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="114" y1="64" x2="114" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="126" y1="64" x2="126" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <line x1="138" y1="64" x2="138" y2="145" stroke="#23365E" stroke-width="1.0" opacity="0.65" />
+      <rect x="32" y="124" width="116" height="21" fill="#423954" />
+      <rect x="32" y="124" width="116" height="3" fill="#695E7D" />
+      <rect x="28" y="142" width="124" height="5.5" rx="1.5" fill="#5776AD" />
+    </g>
+    <g id="기념품가게_지붕">
+      <rect x="118" y="28" width="13" height="28" rx="1" fill="#423954" />
+      <rect x="116" y="26" width="17" height="4.5" rx="1" fill="#695E7D" />
+      <polygon points="22,68 90,22 158,68" fill="#214E6B" />
+      <polygon points="22,68 90,22 90,32 35,68" fill="#367594" />
+      <polygon points="158,68 90,22 90,32 145,68" fill="#183A52" />
+      <polygon points="38,66 90,31 142,66" fill="#354F80" />
+      <circle cx="90" cy="51" r="14" fill="url(#warmGlow)" opacity="0.55" />
+      <circle cx="90" cy="51" r="8.5" fill="#423954" />
+      <circle cx="90" cy="51" r="6.5" fill="url(#windowGlow)" />
+      <line x1="83.5" y1="51" x2="96.5" y2="51" stroke="#423954" stroke-width="1.2" />
+      <line x1="90" y1="44.5" x2="90" y2="57.5" stroke="#423954" stroke-width="1.2" />
+      <polyline points="22,68 90,22 158,68" fill="none" stroke="#9187A6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M90.00 11.80 L91.13 15.87 L95.20 17.00 L91.13 18.13 L90.00 22.20 L88.87 18.13 L84.80 17.00 L88.87 15.87 Z" fill="#FFF4B8" />
+    </g>
+    <g id="기념품가게_쇼윈도및출입문">
+      <circle cx="66" cy="108" r="28" fill="url(#warmGlow)" opacity="0.60" />
+      <rect x="42" y="90" width="48" height="34" rx="2.5" fill="#332C42" />
+      <rect x="45" y="93" width="42" height="28" rx="1.5" fill="url(#windowGlow)" />
+      <rect x="45" y="114" width="42" height="2.5" fill="#7A6F8F" />
+      <rect x="50" y="104" width="12" height="10" rx="1" fill="#5776AD" />
+      <rect x="55" y="104" width="2.2" height="10" fill="#FFF4B8" />
+      <rect x="50" y="108" width="12" height="2.0" fill="#FFF4B8" />
+      <circle cx="54.2" cy="103" r="1.8" fill="#F6CE62" />
+      <circle cx="57.8" cy="103" r="1.8" fill="#F6CE62" />
+      <polygon points="75.00,100.80 77.23,104.93 81.85,105.78 78.61,109.17 79.23,113.82 75.00,111.80 70.77,113.82 71.39,109.17 68.15,105.78 72.77,104.93" fill="#E0A632" />
+      <circle cx="73.3" cy="107.2" r="0.8" fill="#23365E" />
+      <circle cx="76.7" cy="107.2" r="0.8" fill="#23365E" />
+      <polygon points="48,93 56,93 48,108" fill="#FFFFFF" opacity="0.28" />
+      <rect x="40" y="122" width="52" height="4" rx="1.2" fill="#7A6F8F" />
+      <rect x="104" y="90" width="30" height="52" rx="2" fill="#332C42" />
+      <rect x="107" y="93" width="24" height="49" rx="1" fill="#574C6B" />
+      <path d="M 111.00 118.00 L 111.00 105.00 A 8.00 8.00 0 0 1 127.00 105.00 L 127.00 118.00 Z" fill="url(#skyGlass)" />
+      <line x1="119" y1="97" x2="119" y2="118" stroke="#574C6B" stroke-width="1.4" />
+      <line x1="111" y1="108" x2="127" y2="108" stroke="#574C6B" stroke-width="1.4" />
+      <rect x="111" y="123" width="16" height="14" rx="1" fill="#423954" />
+      <circle cx="110.5" cy="121" r="1.6" fill="#F6CE62" />
+    </g>
+    <g id="기념품가게_스트라이프어닝">
+      <polygon points="34,71 48,71 45,86 30,86" fill="#695E7D" />
+      <path d="M 30 86 A 7.5 5.5 0 0 0 45 86 Z" fill="#574C6B" />
+      <polygon points="48,71 62,71 60,86 45,86" fill="#F2CE68" />
+      <path d="M 45 86 A 7.5 5.5 0 0 0 60 86 Z" fill="#D9B043" />
+      <polygon points="62,71 76,71 75,86 60,86" fill="#695E7D" />
+      <path d="M 60 86 A 7.5 5.5 0 0 0 75 86 Z" fill="#574C6B" />
+      <polygon points="76,71 90,71 90,86 75,86" fill="#F2CE68" />
+      <path d="M 75 86 A 7.5 5.5 0 0 0 90 86 Z" fill="#D9B043" />
+      <polygon points="90,71 104,71 105,86 90,86" fill="#695E7D" />
+      <path d="M 90 86 A 7.5 5.5 0 0 0 105 86 Z" fill="#574C6B" />
+      <polygon points="104,71 118,71 120,86 105,86" fill="#F2CE68" />
+      <path d="M 105 86 A 7.5 5.5 0 0 0 120 86 Z" fill="#D9B043" />
+      <polygon points="118,71 132,71 135,86 120,86" fill="#695E7D" />
+      <path d="M 120 86 A 7.5 5.5 0 0 0 135 86 Z" fill="#574C6B" />
+      <polygon points="132,71 146,71 150,86 135,86" fill="#F2CE68" />
+      <path d="M 135 86 A 7.5 5.5 0 0 0 150 86 Z" fill="#D9B043" />
+      <rect x="32" y="88" width="116" height="3.5" fill="#0B152B" opacity="0.35" />
+    </g>
+    <g id="기념품가게_화단">
+<circle cx="142.30" cy="142.25" r="5.22" fill="#183A52" />
+<circle cx="153.70" cy="142.25" r="4.94" fill="#183A52" />
+<circle cx="148.00" cy="138.93" r="6.46" fill="#214E6B" />
+<circle cx="143.72" cy="142.72" r="4.56" fill="#295F7D" />
+<circle cx="152.28" cy="142.72" r="4.27" fill="#295F7D" />
+<circle cx="148.00" cy="139.88" r="4.27" fill="#367594" />
+<circle cx="144.20" cy="140.82" r="1.04" fill="#EEF4FF" />
+<circle cx="150.38" cy="138.45" r="1.14" fill="#FFF4B8" />
+<circle cx="152.28" cy="142.25" r="0.95" fill="#EEF4FF" />
+    </g>
+  </g>
+  </g>
+  <g id="Layer_5_음식부스" transform="translate(780,57)">
+  <g id="건물_음식부스">
+    <g id="음식부스_그림자">
+      <ellipse cx="90" cy="148" rx="74" ry="7.5" fill="#060C1A" opacity="0.52" />
+    </g>
+    <g id="음식부스_내부공간">
+      <rect x="28" y="64" width="124" height="82" rx="2" fill="#332C42" />
+      <circle cx="90" cy="88" r="38" fill="url(#warmGlow)" opacity="0.65" />
+      <rect x="36" y="68" width="108" height="44" fill="#23365E" />
+      <rect x="38" y="70" width="104" height="40" fill="url(#skyGlass)" opacity="0.92" />
+      <rect x="46" y="90" width="88" height="2.8" rx="1" fill="#574C6B" />
+      <polygon points="56,101 62,101 59,109" fill="#9E714A" />
+      <circle cx="59" cy="99" r="3.4" fill="#E692A8" />
+      <circle cx="60" cy="96.8" r="2.2" fill="#FFF4B8" />
+      <polygon points="78,100 86,100 85,109 79,109" fill="#5776AD" />
+      <rect x="77.2" y="99" width="9.6" height="2" rx="0.8" fill="#EEF4FF" />
+      <line x1="83" y1="99" x2="85" y2="94" stroke="#FFF4B8" stroke-width="1.3" stroke-linecap="round" />
+      <polygon points="90,100 98,100 97,109 91,109" fill="#367594" />
+      <rect x="89.2" y="99" width="9.6" height="2" rx="0.8" fill="#EEF4FF" />
+      <line x1="95" y1="99" x2="97" y2="94" stroke="#FFF4B8" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M 110 106 A 9 9 0 0 1 128 106 Z" fill="#EEF4FF" opacity="0.55" />
+      <circle cx="119" cy="96.5" r="1.5" fill="#EEF4FF" />
+      <rect x="108" y="106" width="22" height="2.5" rx="1" fill="#695E7D" />
+      <rect x="28" y="64" width="9" height="82" fill="#574C6B" />
+      <rect x="34" y="64" width="3" height="82" fill="#423954" />
+      <rect x="143" y="64" width="9" height="82" fill="#574C6B" />
+      <rect x="149" y="64" width="3" height="82" fill="#423954" />
+    </g>
+    <g id="음식부스_목재카운터">
+      <rect x="28" y="110" width="124" height="36" fill="#423954" />
+      <rect x="33" y="115" width="114" height="4.8" rx="1" fill="#695E7D" />
+      <rect x="33" y="115" width="114" height="1.4" fill="#9187A6" opacity="0.6" />
+      <rect x="33" y="122" width="114" height="4.8" rx="1" fill="#695E7D" />
+      <rect x="33" y="122" width="114" height="1.4" fill="#9187A6" opacity="0.6" />
+      <rect x="33" y="129" width="114" height="4.8" rx="1" fill="#695E7D" />
+      <rect x="33" y="129" width="114" height="1.4" fill="#9187A6" opacity="0.6" />
+      <rect x="33" y="136" width="114" height="4.8" rx="1" fill="#695E7D" />
+      <rect x="33" y="136" width="114" height="1.4" fill="#9187A6" opacity="0.6" />
+      <rect x="22" y="107" width="136" height="6" rx="2" fill="#9187A6" />
+      <rect x="22" y="107" width="136" height="2" rx="1" fill="#ADA4C2" />
+      <rect x="25" y="143" width="130" height="4.5" rx="1.5" fill="#332C42" />
+      <circle cx="90" cy="128" r="9.5" fill="#23365E" stroke="#F6CE62" stroke-width="1.3" />
+      <polygon points="90.00,122.50 91.53,125.90 95.23,126.30 92.47,128.80 93.23,132.45 90.00,130.60 86.77,132.45 87.53,128.80 84.77,126.30 88.47,125.90" fill="#FFF4B8" />
+    </g>
+    <g id="음식부스_지붕및간판아이콘">
+      <rect x="82" y="34" width="3" height="12" fill="#574C6B" />
+      <rect x="95" y="34" width="3" height="12" fill="#574C6B" />
+      <circle cx="90" cy="24" r="19" fill="url(#warmGlow)" opacity="0.55" />
+      <circle cx="90" cy="24" r="14" fill="#132240" stroke="#F6CE62" stroke-width="2.0" />
+      <polygon points="84.5,24.5 95.5,24.5 90,34.2" fill="#E8B84B" />
+      <circle cx="87.2" cy="22.5" r="4.0" fill="#F29BB2" />
+      <circle cx="92.8" cy="22.5" r="4.0" fill="#FFF4B8" />
+      <circle cx="90" cy="18.2" r="3.6" fill="#FFE082" />
+      <polygon points="30,43 45,43 36,64 18,64" fill="#214E6B" />
+      <path d="M 18 64 A 9 6.5 0 0 0 36 64 Z" fill="#183A52" />
+      <polygon points="45,43 60,43 54,64 36,64" fill="#F2CE68" />
+      <path d="M 36 64 A 9 6.5 0 0 0 54 64 Z" fill="#D6AB3E" />
+      <polygon points="60,43 75,43 72,64 54,64" fill="#214E6B" />
+      <path d="M 54 64 A 9 6.5 0 0 0 72 64 Z" fill="#183A52" />
+      <polygon points="75,43 90,43 90,64 72,64" fill="#F2CE68" />
+      <path d="M 72 64 A 9 6.5 0 0 0 90 64 Z" fill="#D6AB3E" />
+      <polygon points="90,43 105,43 108,64 90,64" fill="#214E6B" />
+      <path d="M 90 64 A 9 6.5 0 0 0 108 64 Z" fill="#183A52" />
+      <polygon points="105,43 120,43 126,64 108,64" fill="#F2CE68" />
+      <path d="M 108 64 A 9 6.5 0 0 0 126 64 Z" fill="#D6AB3E" />
+      <polygon points="120,43 135,43 144,64 126,64" fill="#214E6B" />
+      <path d="M 126 64 A 9 6.5 0 0 0 144 64 Z" fill="#183A52" />
+      <polygon points="135,43 150,43 162,64 144,64" fill="#F2CE68" />
+      <path d="M 144 64 A 9 6.5 0 0 0 162 64 Z" fill="#D6AB3E" />
+      <rect x="28" y="40.5" width="124" height="3.5" rx="1.5" fill="#367594" />
+    </g>
+    <g id="음식부스_줄전구">
+      <path d="M 35 71 Q 62 81 90 72 Q 118 81 145 71" fill="none" stroke="#423954" stroke-width="1.2" />
+      <circle cx="47" cy="75.5" r="7.5" fill="url(#warmGlow)" />
+      <circle cx="47" cy="75.5" r="2.4" fill="#FFFDF0" stroke="#F6CE62" stroke-width="0.6" />
+      <circle cx="63" cy="77.2" r="7.5" fill="url(#warmGlow)" />
+      <circle cx="63" cy="77.2" r="2.4" fill="#FFFDF0" stroke="#F6CE62" stroke-width="0.6" />
+      <circle cx="77" cy="75.2" r="7.5" fill="url(#warmGlow)" />
+      <circle cx="77" cy="75.2" r="2.4" fill="#FFFDF0" stroke="#F6CE62" stroke-width="0.6" />
+      <circle cx="103" cy="75.2" r="7.5" fill="url(#warmGlow)" />
+      <circle cx="103" cy="75.2" r="2.4" fill="#FFFDF0" stroke="#F6CE62" stroke-width="0.6" />
+      <circle cx="117" cy="77.2" r="7.5" fill="url(#warmGlow)" />
+      <circle cx="117" cy="77.2" r="2.4" fill="#FFFDF0" stroke="#F6CE62" stroke-width="0.6" />
+      <circle cx="133" cy="75.5" r="7.5" fill="url(#warmGlow)" />
+      <circle cx="133" cy="75.5" r="2.4" fill="#FFFDF0" stroke="#F6CE62" stroke-width="0.6" />
+<circle cx="151.90" cy="142.75" r="4.67" fill="#183A52" />
+<circle cx="162.10" cy="142.75" r="4.42" fill="#183A52" />
+<circle cx="157.00" cy="139.78" r="5.78" fill="#214E6B" />
+<circle cx="153.18" cy="143.18" r="4.08" fill="#295F7D" />
+<circle cx="160.82" cy="143.18" r="3.82" fill="#295F7D" />
+<circle cx="157.00" cy="140.62" r="3.82" fill="#367594" />
+<circle cx="153.60" cy="141.47" r="0.94" fill="#EEF4FF" />
+<circle cx="159.12" cy="139.35" r="1.02" fill="#FFF4B8" />
+<circle cx="160.82" cy="142.75" r="0.85" fill="#EEF4FF" />
+    </g>
+  </g>
+  </g>
+</svg>
