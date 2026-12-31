@@ -474,10 +474,10 @@ body.detail-page .d-leaf-links a { font-size: 15px; color: var(--d-ink); text-un
 .d-stars li { display: grid; place-items: end center; }
 body.detail-page .d-stars img { width: auto; max-width: 100%; height: clamp(150px, 19vw, 260px); object-fit: contain; }
 
-.d-uses ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
-.d-uses li > div { display: grid; place-items: center; height: 100%; aspect-ratio: 4 / 5; padding: 12px; text-align: center; font-size: 16px; font-weight: 600; color: #222; background: #c9c9c9; }
+.d-uses ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) 20px; margin-top: 24px; }
+body.detail-page .d-uses li > img { display: block; width: 100%; height: auto; }
+body.detail-page .d-uses li p { margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
 .d-uses .is-wide { grid-column: 1 / -1; }
-.d-uses .is-wide > div { width: 100%; aspect-ratio: 21 / 8; }
 
 @media (max-width: 780px) {
   .d-poster { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
@@ -485,7 +485,8 @@ body.detail-page .d-stars img { width: auto; max-width: 100%; height: clamp(150p
   .d-leaf-stage { width: calc(100% + 40px); margin: 24px -20px 0; grid-template-columns: 100%; overflow: hidden; }
   [data-view="closed"] .d-leaf-stage { --w: 195%; }
   .d-stars ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
-  .d-uses ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .d-uses ul { gap: 24px 12px; }
+  body.detail-page .d-uses .is-wide > img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 72% 50%; }
 }
 @media (prefers-reduced-motion: reduce) { .d-leaf, .d-leaf-panel { transition: none; } }
 
@@ -542,7 +543,7 @@ body.is-item6 { --d-ink: #10224a; --d-text: #1d3158; --d-sub: #3a5079; --d-moon:
 body.is-item6 .detail-bar .back { color: #dfe9fa; }
 body.is-item6 .detail-bar .back:hover { color: #fcfdb3; }
 body.is-item6 h2 { color: #10224a; }
-body.is-item6 #item6 .d-empty, body.is-item6 .d-uses li > div { color: #10224a; background: #e6effc; }
+body.is-item6 #item6 .d-empty { color: #10224a; background: #e6effc; }
 body.is-item6 .d-leaf-views button:hover, body.is-item6 .d-leaf-views [aria-pressed="true"] { color: #fff; }
 body.is-item6 .footer { color: #10224a; border-color: rgba(16, 34, 74, .25); }
 
