@@ -22,15 +22,12 @@ img,svg{display:block}
 .w svg{height:1.12em;flex:none;overflow:visible}
 svg{fill:currentColor}
 
-.btn{--b:var(--u);display:flex;flex-direction:column;align-items:center;color:#3a4347;font:700 max(19px,calc(29*var(--b)))/1.2 Suite,sans-serif;text-decoration:none;white-space:nowrap}
-.btn .ott{width:calc(184*var(--b));height:calc(105*var(--b));margin-bottom:calc(-15*var(--b))}
-.btn .wl{position:relative;width:calc(290*var(--b));height:calc(19*var(--b));margin-bottom:calc(10*var(--b));fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
 .mascot{display:block;color:#3a4347;text-decoration:none;border-radius:50%}
 .mascot .veil{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
 .mascot .ott{position:absolute;left:16.2%;top:20.5%;width:67.7%;height:48.3%}
 .mascot span{position:absolute;left:0;right:0;top:75%;text-align:center;font:700 max(19px,calc(34*var(--u)))/1.2 Suite,sans-serif}
 .mascot:hover .veil{opacity:.62}
-.btn:focus-visible,.mascot:focus-visible{outline:3px solid #e46d24;outline-offset:6px}
+.mascot:focus-visible{outline:3px solid #e46d24;outline-offset:6px}
 /* 물에 뜬 해달 : 마우스를 올리면 둥둥. 떼면 그 자리에서 멈춰 튀지 않음. 마우스가 없는 휴대폰에서는 늘 떠다님 */
 @keyframes bob{0%,100%{transform:none}25%{transform:translate(1.2%,-5%) rotate(-2.5deg)}50%{transform:translate(0,1.5%) rotate(0)}75%{transform:translate(-1.2%,-4%) rotate(2.5deg)}}
 .ott{animation:bob 4.5s ease-in-out infinite paused}
@@ -50,7 +47,8 @@ a:hover>.ott,a:focus-visible>.ott{animation-play-state:running}
   .s{isolation:isolate}
 }
 .ln{background:#e7f1fa}
-.hero img{clip-path:inset(0 0 .92%)} /* 물결 아래로 사진이 한 줄 비치는 것 방지 */
+.hero img{clip-path:inset(0 0 1.2%)}
+.herosea{clip-path:inset(0 0 .4%)} /* 물결 아래로 사진이 한 줄 비치는 것 방지 */
 .veil{opacity:.45}
 
 /* 휴대폰과 태블릿 : 같은 조각을 한 줄 흐름으로 */
@@ -71,7 +69,6 @@ a:hover>.ott,a:focus-visible>.ott{animation-play-state:running}
   .info{padding-top:72px;display:grid;gap:12px}
   .w svg.sep{display:none}
   .meta .w{flex-direction:column;align-items:center}
-  .btn{--b:.72px;width:max-content;margin:28px auto 0;font-size:19px}
   .back,.pain{padding-top:80px}
   h2.t{margin-bottom:18px}
   .cmp{position:relative;margin:28px -24px 0}
@@ -157,7 +154,6 @@ a:hover>.ott,a:focus-visible>.ott{animation-play-state:running}
 <p class="t r " style="--x:1760;--y:1132.2;--s:25;--m:15;color:#3a85c7"><span class="sr">해달의 손에서 시작한 데일리 보습 마스크</span><span class="w" aria-hidden="true"><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g26" x="0"/><use href="#g27" x="900"/><use href="#g28" x="1800"/></svg><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g29" x="0"/><use href="#g30" x="900"/><use href="#g31" x="1800"/></svg><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g32" x="0"/><use href="#g33" x="900"/><use href="#g34" x="1800"/></svg><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g35" x="0"/><use href="#g36" x="900"/><use href="#g37" x="1800"/></svg><svg style="width:1.8em" viewBox="0 -880 1800 1120"><use href="#g38" x="0"/><use href="#g39" x="900"/></svg><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g40" x="0"/><use href="#g41" x="900"/><use href="#g42" x="1800"/></svg></span></p>
 <h2 class="t r " style="--x:1760;--y:1176.4;--s:60;--m:34;color:#377eba"><span class="sr">TRAVO</span><span class="w" aria-hidden="true"><svg style="width:3.33em" viewBox="0 -880 3330 1120"><use href="#g43" x="0"/><use href="#g44" x="628"/><use href="#g45" x="1348"/><use href="#g46" x="2001"/><use href="#g47" x="2621"/></svg></span></h2>
 <p class="t r meta" style="--x:1760;--y:1262.1;--s:25;--m:14;color:#3a85c7"><span class="sr">분야┃브랜딩ㆍ패키지ㆍ상세페이지 ㆍ키워드┃조약돌ㆍ해달ㆍ베타글루칸</span><span class="w" aria-hidden="true"><svg style="width:14.4em" viewBox="0 -880 14400 1120"><use href="#g48" x="0"/><use href="#g49" x="900"/><use href="#g50" x="1800"/><use href="#g51" x="2700"/><use href="#g52" x="3600"/><use href="#g53" x="4500"/><use href="#g54" x="5400"/><use href="#g55" x="6300"/><use href="#g56" x="7200"/><use href="#g57" x="8100"/><use href="#g54" x="9000"/><use href="#g58" x="9900"/><use href="#g59" x="10800"/><use href="#g60" x="11700"/><use href="#g61" x="12600"/><use href="#g57" x="13500"/></svg><svg class="sep" style="width:0.9em" viewBox="0 -880 900 1120"><use href="#g54" x="0"/></svg><svg style="width:14.4em" viewBox="0 -880 14400 1120"><use href="#g56" x="0"/><use href="#g62" x="900"/><use href="#g63" x="1800"/><use href="#g50" x="2700"/><use href="#g64" x="3600"/><use href="#g65" x="4500"/><use href="#g66" x="5400"/><use href="#g54" x="6300"/><use href="#g26" x="7200"/><use href="#g27" x="8100"/><use href="#g54" x="9000"/><use href="#g67" x="9900"/><use href="#g68" x="10800"/><use href="#g69" x="11700"/><use href="#g70" x="12600"/><use href="#g71" x="13500"/></svg></span></p>
-<a class="a btn " href="product.html" style="--x:116;--y:1128;--w:300;--h:176"><svg class="ott" aria-hidden="true"><use href="#otter"/></svg><svg class="wl" viewBox="0 0 210 14" aria-hidden="true"><path d="M2 7c17-7 34-7 51 0s35 7 52 0 35-7 52 0 34 7 51 0"/></svg>제품 상세보기</a>
 </section>
 
 <section class="s back" style="--o:1330;--sh:480">
