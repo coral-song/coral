@@ -532,8 +532,8 @@ body.detail-page #item6 .s-stars-far { left: calc(780 * var(--u)); top: calc(-24
 @keyframes fish-drift { to { transform: translateY(calc(9 * var(--u))) rotate(.7deg); } }
 @keyframes twinkle { to { opacity: .35; } }
 
-/* 밝은 바탕 : 남색 포스터와 리플렛이 묻히지 않게 이 페이지만 하늘색 */
-body.is-item6 { --d-ink: #10224a; --d-text: #1d3158; --d-sub: #3a5079; --d-moon: #10224a; background: #c4dbfa; }
+/* 밝은 바탕 : 남색 포스터와 리플렛이 묻히지 않게 이 페이지만 새벽 안개 사진. 페이지 길이만큼 늘려 깜 */
+body.is-item6 { --d-ink: #10224a; --d-text: #1d3158; --d-sub: #3a5079; --d-moon: #10224a; background: #d6d4dd url("detail/festival/mist.webp") 0 0 / 100% 100% no-repeat; }
 @media (min-width: 781px) { body.is-item6 .detail-bar { max-width: none; padding-left: max(0px, 6vw - max(20px, (100vw - 1600px) / 2 + 20px)); } }
 body.is-item6 .detail-bar .back { color: #dfe9fa; }
 body.is-item6 .detail-bar .back:hover { color: #fcfdb3; }
