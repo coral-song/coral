@@ -408,10 +408,9 @@ body.detail-page .d-toon figcaption p { margin: 1px 0 0; font-size: 14px; line-h
 
 body.detail-page #item3 > .d-works { margin-top: clamp(56px, 7vw, 96px); }
 body.detail-page .d-works h2 { margin: 0; }
-.d-works ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin-top: 24px; }
+.d-works ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 24px; }
 .d-works li { display: grid; grid-template-columns: 44% minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; align-items: start; }
-.d-works li > div { display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #222; background: #c9c9c9; }
-body.detail-page .d-works li > div, body.detail-page .d-works img { grid-row: 1 / 4; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: 0; border-radius: 0; }
+body.detail-page .d-works img { grid-row: 1 / 4; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: 0; border-radius: 0; }
 body.detail-page .d-works h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--d-ink); }
 body.detail-page .d-works li p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--d-sub); }
 body.detail-page .d-works a { justify-self: start; margin-top: 14px; }
