@@ -442,10 +442,8 @@ body.detail-page #item6 > .d-empty { margin-left: max(0px, (100% - var(--d-col))
 body.detail-page #item6 > .d-cmp-credit { margin-top: 48px; }
 
 .d-poster { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); margin-top: 36px; }
-.d-poster > div { display: grid; align-content: space-between; }
+.d-poster > div { align-self: end; }
 body.detail-page .d-poster > img { display: block; height: auto; }
-.d-poster figure { margin: 32px 0 0; }
-.d-poster .d-cmp { height: auto; aspect-ratio: 842 / 1191; }
 
 /* 3단 리플렛 : 가운데 면은 그대로 있고 양쪽 면이 접힙니다. 각 면의 앞은 안쪽 그림, 뒤는 바깥쪽 그림 */
 .d-leaf-views { display: flex; gap: 10px; margin-top: 20px; }
