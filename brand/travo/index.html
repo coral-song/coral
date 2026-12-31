@@ -36,7 +36,7 @@ svg{fill:currentColor}
 .ott{animation:bob 4.5s ease-in-out infinite paused}
 a:hover>.ott,a:focus-visible>.ott{animation-play-state:running}
 @media (hover:none){.ott{animation-play-state:running}}
-@media (prefers-reduced-motion:reduce){.ott{animation:none}}
+@media (prefers-reduced-motion:reduce){.ott{animation:none}.herosea{display:none}}
 
 @media (min-width:901px){
   .s{position:relative;height:calc(var(--sh)*var(--u))}
@@ -64,6 +64,7 @@ a:hover>.ott,a:focus-visible>.ott{animation-play-state:running}
   .hero,.shots{padding:0}
   .hero .pic{position:relative}
   .hero .pic img{aspect-ratio:4/5;object-fit:cover;object-position:80% 0}
+  .hero .pic .herosea{position:absolute;inset:0;width:100%;height:99.08%;margin:0;object-fit:cover;object-position:80% 0} /* 사진과 똑같이 잘라 겹침 */
   .wave{position:absolute;left:0;bottom:-1px;width:100%;height:auto;aspect-ratio:1920/140}
   .hero .lg{width:56%;aspect-ratio:889/205;height:auto;margin:20px 24px 14px}
   .hero .t{margin:0 24px 6px}
@@ -146,7 +147,7 @@ a:hover>.ott,a:focus-visible>.ott{animation-play-state:running}
 <main>
 
 <header class="s hero" style="--o:0;--sh:1090">
-<div class="pic"><img class="a " style="--x:0;--y:0;--w:1920;--h:1090" src="img/hero.webp" width="2688" height="1526" alt="바닷가 바위 위에 뚜껑이 열린 채 놓인 조약돌 모양 마스크 케이스. 해달 손 모양 받침대가 받치고 있음" fetchpriority="high"><svg class="a wave" style="--x:0;--y:950;--w:1920;--h:140;color:#fff" aria-hidden="true"><use href="#wave"/></svg></div>
+<div class="pic"><img class="a " style="--x:0;--y:0;--w:1920;--h:1090" src="img/hero.webp" width="2688" height="1526" alt="바닷가 바위 위에 뚜껑이 열린 채 놓인 조약돌 모양 마스크 케이스. 해달 손 모양 받침대가 받치고 있음" fetchpriority="high"><video class="a herosea" style="--x:0;--y:0;--w:1920;--h:1080" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4" media="(prefers-reduced-motion:no-preference)"></video><svg class="a wave" style="--x:0;--y:950;--w:1920;--h:140;color:#fff" aria-hidden="true"><use href="#wave"/></svg></div>
 <h1><svg class="a lg" style="--x:114;--y:343;--w:484;--h:112;color:#e46d24" role="img" aria-label="TRAVO"><use href="#logo"/></svg></h1>
 <p class="t l " style="--x:116;--y:490.5;--s:60.8;--m:27;color:#3b4147"><span class="sr">매일 한 장, 당기는 습관</span><span class="w" aria-hidden="true"><svg style="width:1.8em" viewBox="0 -880 1800 1120"><use href="#g0" x="0"/><use href="#g1" x="900"/></svg><svg style="width:0.9em" viewBox="0 -880 900 1120"><use href="#g2" x="0"/></svg><svg style="width:1.246em" viewBox="0 -880 1246 1120"><use href="#g3" x="0"/><use href="#g4" x="900"/></svg><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g5" x="0"/><use href="#g6" x="900"/><use href="#g7" x="1800"/></svg><svg style="width:1.821em" viewBox="0 -880 1821 1120"><use href="#g8" x="0"/><use href="#g9" x="900"/></svg></span></p>
 <p class="t l " style="--x:116;--y:567.8;--s:41.1;--m:18;color:#3b4147"><span class="sr">TRAVO 베타글루칸 데일리 마스크</span><span class="w" aria-hidden="true"><svg style="width:3.236em" viewBox="0 -880 3236 1120"><use href="#g10" x="0"/><use href="#g11" x="621"/><use href="#g12" x="1302"/><use href="#g13" x="1943"/><use href="#g14" x="2535"/></svg><svg style="width:4.5em" viewBox="0 -880 4500 1120"><use href="#g15" x="0"/><use href="#g16" x="900"/><use href="#g17" x="1800"/><use href="#g18" x="2700"/><use href="#g19" x="3600"/></svg><svg style="width:2.7em" viewBox="0 -880 2700 1120"><use href="#g20" x="0"/><use href="#g21" x="900"/><use href="#g22" x="1800"/></svg><svg style="width:2.677em" viewBox="0 -880 2677 1120"><use href="#g23" x="0"/><use href="#g24" x="900"/><use href="#g25" x="1800"/></svg></span></p>
