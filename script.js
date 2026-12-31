@@ -288,3 +288,31 @@
   buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
   box.querySelector(".d-leaf").addEventListener("click", () => show(box.dataset.view === "closed" ? "inside" : "closed"));
 })();
+
+/* 학원 홍보 : PRESS START를 누르거나 장면을 고르면 그 자리에서 영상을 재생 (detail.html 학원 홍보) */
+document.querySelectorAll(".is-item7 .d-quest").forEach((quest) => {
+  const video = quest.querySelector("video");
+  const start = quest.querySelector(".d-quest-screen button");
+  // 타이틀 장면은 화면에 보일 때만 움직임
+  const watch = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  });
+  if (video.loop && !matchMedia("(prefers-reduced-motion: reduce)").matches) watch.observe(video);
+
+  quest.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-at]");
+    if (!button) return;
+    if (start.isConnected) {
+      watch.disconnect();
+      start.remove();
+      video.src = start.dataset.src;
+      video.loop = video.muted = false;
+      video.controls = true;
+    }
+    video.currentTime = Number(button.dataset.at);
+    video.play().catch(() => {});
+    video.focus({ preventScroll: true });
+    video.scrollIntoView({ block: "center" });
+  });
+});
