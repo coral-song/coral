@@ -275,3 +275,16 @@
   }, { rootMargin: "-50% 0px -50% 0px" });
   document.querySelectorAll(".d-toon-strip [data-at]").forEach((cut) => io.observe(cut));
 })();
+
+/* 축제홍보 : 리플렛 접기와 펴기. 리플렛을 누르면 접은 모습과 안쪽이 번갈아 나옵니다 */
+(() => {
+  const box = document.querySelector(".d-leaflet");
+  if (!box) return;
+  const buttons = box.querySelectorAll("button[data-view]");
+  const show = (view) => {
+    box.dataset.view = view;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+  box.querySelector(".d-leaf").addEventListener("click", () => show(box.dataset.view === "closed" ? "inside" : "closed"));
+})();
