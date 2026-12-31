@@ -57,6 +57,16 @@
     font-display: swap;
 }
 
+/* 메인 페이지 글자 : 카페24 고운밤 (Cafe24, SIL Open Font License 1.1). 굵기는 한 가지.
+   원본에서 모양 없이 비어 있는 글자를 빼서, 그 글자는 Sweet로 나옴 */
+@font-face {
+    font-family: 'Gowoonbam';
+    src: url('./fonts/Cafe24Oneprettynight.woff2') format('woff2');
+    font-display: swap;
+}
+/* 획이 가늘어 기본 글자색을 조금 밝게 */
+body:not(.detail-page) { --ink: #e6edf5; font-family: 'Gowoonbam', 'Sweet', system-ui, sans-serif; }
+
 /* [1] 색과 기준값 : 여기 값만 바꾸면 전체 톤이 바뀝니다 --------- */
 :root {
   --top: #0f1d31;              /* 히어로 바로 아래 색 */
@@ -307,15 +317,15 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
    ========================================================== */
 .about-grid { column-gap: clamp(32px, 4vw, 72px); row-gap: 0; max-width: none; } /* 세로 간격은 제목과 목록의 여백이 만듦 */
 .about-grid article + article { margin-top: clamp(32px, 3vw, 44px); }
-.sub { max-width: none; margin-bottom: 10px; padding-bottom: 14px; font-size: clamp(19px, 1.45vw, 23px); }
+.sub { max-width: none; margin-bottom: 10px; padding-bottom: 14px; font-size: clamp(21px, 1.6vw, 25px); }
 
 .timeline li { position: relative; padding: 8px 0; gap: 2px; }
-.timeline span { font-size: clamp(14px, 1vw, 16px); line-height: 1.5; white-space: nowrap; }
-.timeline strong { font-size: clamp(16.5px, 1.2vw, 19px); line-height: 1.4; word-break: keep-all; }
-.timeline em { margin: 3px 0 0; font-size: clamp(14px, 1vw, 16px); line-height: 1.4; }
+.timeline span { font-size: clamp(15.5px, 1.1vw, 17.5px); line-height: 1.5; white-space: nowrap; }
+.timeline strong { font-size: clamp(18px, 1.3vw, 20.5px); line-height: 1.4; word-break: keep-all; }
+.timeline em { margin: 3px 0 0; font-size: clamp(15.5px, 1.1vw, 17.5px); line-height: 1.4; }
 
 .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 8px; }
-.skills li { position: relative; gap: 10px; font-size: clamp(14px, 1vw, 16px); }
+.skills li { position: relative; gap: 10px; font-size: clamp(15px, 1.05vw, 17px); }
 .skills img { width: clamp(48px, 4.2vw, 60px); height: auto; }
 
 @media (min-width: 768px) {
@@ -378,8 +388,8 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
   transition: transform .6s ease; }
 .work-card a:hover .work-thumb img { transform: scale(1.05); }
 .work-meta { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; }
-.work-tag { font-size: 13px; font-weight: 500; color: var(--moon); }
-.work-meta strong { font-size: 19px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
+.work-tag { font-size: 15px; font-weight: 500; color: var(--moon); }
+.work-meta strong { font-size: 21px; font-weight: 600; line-height: 1.4; color: #eef3f9; word-break: keep-all; }
 
 .landing .footer { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: var(--max); margin: 0 auto;
   padding: 0 var(--pad) clamp(24px, 3.2vw, 52px); border: 0; color: #0f1c2e; font-size: clamp(16px, 1.4vw, 20px); text-align: left; }
@@ -388,6 +398,6 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
 @media (max-width: 767px) {
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .work-meta { padding: 12px 12px 16px; }
-  .work-meta strong { font-size: 15px; }
+  .work-meta strong { font-size: 17px; }
 }
 .nav a { white-space: nowrap; }
