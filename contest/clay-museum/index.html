@@ -83,21 +83,33 @@ main>section{scroll-margin-top:52px}
 
 
 /* 편집 */
-.edit{padding:clamp(72px,8vw,120px) var(--pad);background:#17386f url(m/bg-navy.jpg) 50% 0/cover}
-.edit>h2,.edit>p,.edit ul{max-width:1320px;margin-inline:auto}
-.edit>h2{font-size:clamp(32px,4vw,60px)}
-.edit>p{margin-top:14px;color:#d6e2f5;font-size:18px}
-.edit ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:44px;padding:0;list-style:none}
-.edit img{width:100%;height:auto}
-.edit li p{margin-top:12px;text-wrap:balance}
+.edit{padding:clamp(72px,8vw,120px) var(--pad) 0;background:#17386f url(m/bg-navy.jpg) 50% 0/cover;overflow:clip}
+.edit-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(320px,34vw,480px));gap:clamp(32px,4vw,64px);max-width:1320px;margin-inline:auto}
+.edit-text{align-self:center;padding-bottom:clamp(72px,8vw,120px)}
+.edit-title{display:flex;align-items:center;gap:20px}
+.edit h2{font-size:clamp(32px,4vw,60px)}
+.edit-text>p{max-width:36em;margin-top:14px;color:#d6e2f5;font-size:18px;text-wrap:pretty}
+.faces{display:flex;gap:4px;flex:none}
+.faces i{width:clamp(48px,7vw,100px);aspect-ratio:1;background:url(m/face-fox.webp) 0 0/200% 100%;animation:nod 1.2s step-end infinite}
+.faces i+i{background-image:url(m/face-pen.webp);animation-duration:1.34s}
+@keyframes nod{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.faces i{animation:none}}
+.edit ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px;padding:0;list-style:none}
+.edit li img{display:block;width:100%;height:auto}
+.edit li p{margin-top:12px;font-size:16px;text-wrap:balance}
+.phone{display:block;width:100%;height:auto;align-self:end;margin-bottom:-9%}
 
 @media(max-width:1100px) and (min-width:761px){.award{grid-template-columns:auto minmax(0,1fr)}.sheet{grid-column:1/-1;justify-self:center;width:min(70vw,520px)}}
 @media(max-width:760px){
  .nav{justify-content:flex-start}
  .edit{padding-inline:0;background-size:auto 130%;background-position:50% 100%}
- .edit>h2,.edit>p{padding-inline:var(--pad)}
+ .edit-in{display:flow-root}
+ .edit-text{padding-bottom:44px}
+ .edit-title,.edit-text>p{padding-inline:var(--pad)}
+ .edit-title{gap:8px}
  .edit ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad)}
  .edit li{flex:0 0 52vw;scroll-snap-align:center}
+ .phone{width:min(84vw,440px);margin-inline:auto}
  .hall::after{background:linear-gradient(rgba(30,16,8,.72),transparent 34% 66%,rgba(30,16,8,.85))}
  .back{top:12px}
  .hall h2{top:64px;bottom:auto;font-size:clamp(44px,12.5vw,60px)}
@@ -177,9 +189,14 @@ main>section{scroll-margin-top:52px}
 </section>
 
 <section class="edit" id="edit">
-  <h2>46초로 엮은 순서</h2>
-  <p>Google Flow로 만든 장면을 Premiere Pro에서 이어 붙이고 자막을 넣었어요.</p>
-  <ul><li><img src="m/s1.jpg" width="480" height="853" alt="미술관에 놀러 온 펭이와 귀요미와 찢은 종이 제목" loading="lazy"><p>제목과 얼굴을 찢은 종이처럼 붙였어요.</p></li><li><img src="m/s2.jpg" width="480" height="853" alt="화면 가득한 별이 빛나는 밤" loading="lazy"><p>그림 속으로 들어가며 장면이 바뀌어요.</p></li><li><img src="m/s3.jpg" width="480" height="853" alt="쓰레기통에 쓰레기를 넣는 귀요미에게 그려진 빨간 동그라미" loading="lazy"><p>실천하는 순간에 빨간 동그라미를 쳐요.</p></li><li><img src="m/s4.jpg" width="480" height="853" alt="개인컵에 그려진 빨간 동그라미" loading="lazy"><p>개인컵도 같은 방법으로 짚어 줘요.</p></li><li><img src="m/s5.jpg" width="480" height="853" alt="자전거를 탄 나폴레옹 귀요미와 ring 글자" loading="lazy"><p>자전거에는 따릉 소리도 글자로 넣었어요.</p></li><li><img src="m/s6.jpg" width="480" height="853" alt="정면을 보며 걸어오는 귀요미와 펭이" loading="lazy"><p>둘이 돌아서서 걸어 나오며 끝나요.</p></li></ul>
+  <div class="edit-in">
+    <div class="edit-text">
+      <div class="edit-title"><h2>46초로 엮은 순서</h2><span class="faces" aria-hidden="true"><i></i><i></i></span></div>
+      <p>Google Flow로 만든 장면을 Premiere Pro에서 이어 붙이고 자막을 넣었어요. 제목과 얼굴은 찢은 종이처럼 붙였어요.</p>
+      <ul><li><img src="m/s2.jpg" width="480" height="853" alt="화면 가득한 별이 빛나는 밤" loading="lazy"><p>그림 속으로 들어가며 장면이 바뀌어요.</p></li><li><img src="m/s3.jpg" width="480" height="853" alt="쓰레기통에 쓰레기를 넣는 귀요미에게 그려진 빨간 동그라미" loading="lazy"><p>실천하는 순간에 빨간 동그라미를 쳐요.</p></li><li><img src="m/s4.jpg" width="480" height="853" alt="개인컵에 그려진 빨간 동그라미" loading="lazy"><p>개인컵도 같은 방법으로 짚어 줘요.</p></li><li><img src="m/s5.jpg" width="480" height="853" alt="자전거를 탄 나폴레옹 귀요미와 ring 글자" loading="lazy"><p>자전거에는 따릉 소리도 글자로 넣었어요.</p></li><li><img src="m/s6.jpg" width="480" height="853" alt="정면을 보며 걸어오는 귀요미와 펭이" loading="lazy"><p>둘이 돌아서서 걸어 나오며 끝나요.</p></li></ul>
+    </div>
+    <img class="phone" src="m/phone.webp" width="1000" height="1712" alt="클레이 손이 든 휴대폰에서 명화로 보는 환경 실천 영상의 첫 장면이 나오는 모습" loading="lazy">
+  </div>
 </section>
 </main>
 
