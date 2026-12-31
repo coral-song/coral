@@ -305,21 +305,26 @@ body.detail-page img { width: 100%; border-radius: 10px; border: 1px solid var(-
    [18] 소개 영역 (연락처·학력·기술·자격증·경력)
    · 글자 크기와 간격은 여기서 조절
    ========================================================== */
-.about-grid { column-gap: clamp(48px, 6vw, 112px); max-width: none; }
-.about-grid article + article { margin-top: clamp(40px, 4vw, 60px); }
-.sub { max-width: none; margin-bottom: 18px; padding-bottom: 18px; font-size: clamp(23px, 2vw, 30px); }
+.about-grid { column-gap: clamp(32px, 4vw, 72px); row-gap: 0; max-width: none; } /* 세로 간격은 제목과 목록의 여백이 만듦 */
+.about-grid article + article { margin-top: clamp(32px, 3vw, 44px); }
+.sub { max-width: none; margin-bottom: 10px; padding-bottom: 14px; font-size: clamp(19px, 1.45vw, 23px); }
 
-.timeline li { position: relative; padding: 11px 0; gap: 2px; }
-.timeline span { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.5; white-space: nowrap; }
-.timeline strong { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; word-break: keep-all; }
-.timeline em { margin: 5px 0 0; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.4; }
+.timeline li { position: relative; padding: 8px 0; gap: 2px; }
+.timeline span { font-size: clamp(14px, 1vw, 16px); line-height: 1.5; white-space: nowrap; }
+.timeline strong { font-size: clamp(16.5px, 1.2vw, 19px); line-height: 1.4; word-break: keep-all; }
+.timeline em { margin: 3px 0 0; font-size: clamp(14px, 1vw, 16px); line-height: 1.4; }
 
-.skills { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 16px; }
-.skills li { position: relative; gap: 14px; font-size: clamp(15px, 1.2vw, 18px); }
-.skills img { width: 60px; height: 60px; }
+.skills { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 8px; }
+.skills li { position: relative; gap: 10px; font-size: clamp(14px, 1vw, 16px); }
+.skills img { width: clamp(48px, 4.2vw, 60px); height: auto; }
 
 @media (min-width: 768px) {
-  .timeline li { grid-template-columns: clamp(100px, 8.4vw, 128px) minmax(0, 1fr); gap: 0 clamp(16px, 2vw, 32px); }}
+  .timeline li { grid-template-columns: clamp(84px, 6.4vw, 104px) minmax(0, 1fr); gap: 0 clamp(12px, 1.2vw, 20px); }}
+/* 넓은 화면은 3열, 태블릿은 2열(경력은 아래 한 줄), 휴대폰은 한 줄 */
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-grid > :last-child { grid-column: 1 / -1; }}
 
 /* ==========================================================
    [20] 작품 중심 레이아웃 (밤하늘 유지)
