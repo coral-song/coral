@@ -428,7 +428,25 @@
     <!-- 축제홍보 : 그림은 detail/festival/ 폴더에 있습니다. 회색 상자와 "자리"라고 적힌 글은 아직 비어 있는 곳입니다.
          리플렛 그림의 아치 창은 투명해야 접었을 때 안쪽 별이 비칩니다 (webp로 저장). -->
     <div id="item6" class="detail-item">
-      <h1>별자리 산책제</h1>
+      <!-- 첫 화면 : 포스터에서 나눈 그림을 가로로 다시 놓고 한 번 움직입니다. 별자리 선은 마스크가 길을 따라 드러냅니다 -->
+      <header class="d-sky">
+        <div class="d-sky-scene">
+          <img class="s-stars" src="detail/festival/hero/stars.webp" alt="">
+          <img class="s-stars s-stars-far" src="detail/festival/hero/stars.webp" alt="">
+          <div class="s-fish">
+            <img class="s-gray" src="detail/festival/hero/fish-gray.webp" alt="">
+            <img class="s-blue" src="detail/festival/hero/fish-blue.webp" alt="">
+            <svg class="s-line" viewBox="0 0 842 1191" aria-hidden="true">
+              <mask id="s-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="842" height="1191"><polyline pathLength="100" points="242 628.3 169.3 642.7 146.7 586 192.7 541.7 256 577.3 242 628.3 273.3 653.3 333.3 696.7 427.3 746.7 486.7 691.7 520 663.3 566.7 636.7 586.7 621.7 613.3 596.7 647.3 567.3 682 508.3 710.7 563.3 647.3 567.3"/></mask>
+              <image href="detail/festival/hero/line.webp" x="126" y="485" width="605" height="284" mask="url(#s-draw)"/>
+            </svg>
+          </div>
+          <img class="s-hand-bottom" src="detail/festival/hero/hand-bottom.webp" alt="">
+          <img class="s-hand-top" src="detail/festival/hero/hand-top.webp" alt="">
+          <h1 class="s-logo"><img src="detail/festival/hero/logo.svg" width="368" height="248" alt="별자리 산책제"></h1>
+          <img class="s-words" src="detail/festival/hero/words.webp" alt="망원경으로 만나고, 손끝으로 완성하는 별자리. 2026년 2월 19일부터 3월 20일까지, 18시부터 23시">
+        </div>
+      </header>
       <p class="d-cmp-tag">축제홍보, 포스터와 3단 리플렛</p>
 
       <section class="d-poster">
@@ -497,7 +515,7 @@
     const id = params.get("id") || "1";
     if (id === "1") window.location.replace("contest/clay-museum/index.html"); // 생태이야기는 따로 만든 페이지로
     const target = document.getElementById("item" + id);
-    if (target) target.style.display = "block";
+    if (target) { target.style.display = "block"; document.body.classList.add("is-item" + id); }
     else if (id !== "1") window.location.replace("index.html#work"); // 숨긴 작업이나 없는 번호는 메인으로
   </script>
 
